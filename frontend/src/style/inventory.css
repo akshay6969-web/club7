@@ -1,0 +1,525 @@
+
+/* CLUB 7 - INVENTORY & VAULT STOCK */
+
+.c7-inventory {
+  width: 100%;
+  min-width: 0;
+  color: #e5e2e1;
+  font-family: "Montserrat", sans-serif;
+}
+
+.c7-inventory * {
+  box-sizing: border-box;
+}
+
+/* Inventory header */
+
+.c7-inv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.c7-inv-eyebrow {
+  color: #f2ca50;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.c7-inv-header h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  color: #f1ece1;
+  margin: 8px 0;
+}
+
+.c7-inv-header p {
+  color: #a99d83;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Add Kit button */
+
+.c7-inv-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f2ca50;
+  color: #17130a;
+  border: none;
+  border-radius: 4px;
+  padding: 15px 24px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.c7-inv-add:hover {
+  background: #d4af37;
+}
+
+/* Statistics cards */
+
+.c7-inv-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.c7-inv-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #201f1e;
+  border: 1px solid #49402f;
+  border-radius: 6px;
+  padding: 22px;
+  min-height: 145px;
+}
+
+.c7-inv-stat > span:first-child {
+  color: #b6a47d;
+  font-size: 10px;
+  font-weight: 700;
+  padding-right: 25px;
+  letter-spacing: 0.5px;
+}
+
+.c7-inv-stat .material-symbols-outlined {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  color: #f2ca50;
+  font-size: 23px;
+}
+
+.c7-inv-stat strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: #f1ece1;
+  overflow-wrap: anywhere;
+}
+
+.c7-inv-stat small {
+  color: #d6b858;
+  font-size: 11px;
+}
+
+/* Inventory panel */
+
+.c7-inv-panel {
+  background: #1b1a1a;
+  border: 1px solid #3c3427;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Search and filter toolbar */
+
+.c7-inv-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 22px;
+  border-bottom: 1px solid #3c3427;
+}
+
+.c7-inv-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+  background: #101010;
+  border: 1px solid #49402f;
+  border-radius: 4px;
+  padding: 0 13px;
+}
+
+.c7-inv-search .material-symbols-outlined {
+  color: #f2ca50;
+  font-size: 20px;
+}
+
+.c7-inv-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: #f1ece1;
+  border: none;
+  outline: none;
+  padding: 13px 0;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.c7-inv-search input::placeholder {
+  color: #8c8474;
+}
+
+.c7-inv-search:focus-within {
+  border-color: #f2ca50;
+}
+
+.c7-inv-toolbar select {
+  background: #101010;
+  border: 1px solid #49402f;
+  color: #d9d0bc;
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.c7-inv-toolbar select:focus {
+  border-color: #f2ca50;
+}
+
+.c7-inv-reset {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: #d6b858;
+  border: 1px solid #49402f;
+  border-radius: 4px;
+  padding: 10px 13px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.c7-inv-reset:hover {
+  background: #302819;
+}
+
+/* Product table */
+
+.c7-inv-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.c7-inv-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.c7-inv-table thead {
+  background: #151515;
+}
+
+.c7-inv-table th {
+  color: #b6a47d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 18px;
+  border-bottom: 1px solid #3c3427;
+  white-space: nowrap;
+}
+
+.c7-inv-table td {
+  padding: 18px;
+  border-bottom: 1px solid #302b23;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.c7-inv-table tbody tr {
+  transition: background 0.2s;
+}
+
+.c7-inv-table tbody tr:hover {
+  background: #25221b;
+}
+
+/* Jersey image and details */
+
+.c7-inv-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 200px;
+}
+
+.c7-inv-product img {
+  width: 65px;
+  height: 75px;
+  object-fit: contain;
+  background: #111111;
+  border: 1px solid #49402f;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.c7-inv-product > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.c7-inv-product strong {
+  color: #f1ece1;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.c7-inv-product small {
+  color: #a99d83;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.c7-inv-featured {
+  width: fit-content;
+  background: #3a3018;
+  color: #f2ca50;
+  border: 1px solid #665632;
+  border-radius: 3px;
+  padding: 4px 7px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Category */
+
+.c7-inv-category {
+  display: inline-block;
+  background: #29251c;
+  border: 1px solid #49402f;
+  color: #d6b858;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* Stock information */
+
+.c7-inv-stock {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.c7-inv-stock strong {
+  color: #e5e2e1;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.c7-inv-stock-label {
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.c7-inv-stock-label.optimal {
+  color: #35d49a;
+}
+
+.c7-inv-stock-label.low {
+  color: #f2ca50;
+}
+
+.c7-inv-stock-label.out {
+  color: #ff7777;
+}
+
+/* Selling price */
+
+.c7-inv-price {
+  color: #f2ca50;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Product status */
+
+.c7-inv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.c7-inv-status .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.c7-inv-status.active {
+  background: rgba(53, 212, 154, 0.08);
+  border: 1px solid rgba(53, 212, 154, 0.25);
+  color: #35d49a;
+}
+
+.c7-inv-status.inactive {
+  background: rgba(255, 119, 119, 0.08);
+  border: 1px solid rgba(255, 119, 119, 0.25);
+  color: #ff7777;
+}
+
+/* Edit and delete buttons */
+
+.c7-inv-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.c7-inv-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.c7-inv-actions .material-symbols-outlined {
+  font-size: 19px;
+}
+
+.c7-inv-edit {
+  border: 1px solid #665632;
+  color: #f2ca50;
+}
+
+.c7-inv-edit:hover {
+  background: #3a3018;
+}
+
+.c7-inv-delete {
+  border: 1px solid #633737;
+  color: #ff7777;
+}
+
+.c7-inv-delete:hover {
+  background: #402020;
+}
+
+.c7-inventory button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Empty inventory */
+
+.c7-inv-empty {
+  text-align: center;
+  padding: 60px 20px !important;
+  color: #a99d83;
+}
+
+.c7-inv-empty .material-symbols-outlined {
+  color: #f2ca50;
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.c7-inv-empty h3 {
+  color: #e5e2e1;
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.c7-inv-empty p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Table footer */
+
+.c7-inv-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 22px;
+  color: #a99d83;
+  font-size: 11px;
+}
+
+.c7-inv-footer span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d6b858;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.c7-inv-footer .material-symbols-outlined {
+  font-size: 17px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1200px) {
+  .c7-inv-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .c7-inv-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .c7-inv-header h2 {
+    font-size: 30px;
+  }
+
+  .c7-inv-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .c7-inv-search {
+    min-width: 0;
+  }
+
+  .c7-inv-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .c7-inv-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .c7-inv-add {
+    width: 100%;
+  }
+}

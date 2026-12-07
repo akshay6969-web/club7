@@ -1,0 +1,1178 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+/* =========================================
+   GLOBAL PAGE
+========================================= */
+
+.au-page {
+  --au-gold: #f5cb4d;
+  --au-dark: #101010;
+  --au-panel: #191919;
+  --au-border: #303030;
+  --au-muted: #a5a5a5;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--au-dark);
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+.au-page * {
+  box-sizing: border-box;
+}
+
+.au-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.au-page h1,
+.au-page h2,
+.au-page h3,
+.au-page h4,
+.au-page p {
+  margin: 0;
+}
+
+.au-page h1,
+.au-page h2,
+.au-page h3 {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.au-page em {
+  color: var(--au-gold);
+  font-style: normal;
+}
+
+.au-page img {
+  display: block;
+  width: 100%;
+}
+
+.au-page a:focus-visible,
+.au-page summary:focus-visible {
+  outline: 2px solid var(--au-gold);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   ANNOUNCEMENT BAR
+========================================= */
+
+.au-announcement {
+  padding: 10px 20px;
+  background: var(--au-gold);
+  color: #111111;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.au-header {
+  min-height: 85px;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #111111;
+  border-bottom: 1px solid var(--au-border);
+}
+
+.au-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 1px;
+}
+
+.au-logo-seven {
+  color: var(--au-gold);
+  font-size: 65px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.9;
+}
+
+.au-logo small {
+  display: block;
+  margin-top: 6px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--au-muted);
+}
+
+.au-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.au-nav a {
+  position: relative;
+  padding: 10px 0;
+  color: #c5c5c5;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.au-nav a:hover,
+.au-nav a.active {
+  color: var(--au-gold);
+}
+
+.au-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--au-gold);
+}
+
+.au-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  font-size: 23px;
+}
+
+.au-cart span {
+  position: absolute;
+  top: -3px;
+  right: -7px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 50px;
+  background: var(--au-gold);
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================================
+   COMMON ELEMENTS
+========================================= */
+
+.au-eyebrow {
+  display: inline-block;
+  color: var(--au-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  line-height: 1.7;
+}
+
+.au-page .au-gold-button,
+.au-page .au-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 16px 27px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.au-page .au-gold-button {
+  background: var(--au-gold);
+  border: 1px solid var(--au-gold);
+  color: #111111;
+}
+
+.au-page .au-gold-button:hover {
+  background: #ffdf78;
+  border-color: #ffdf78;
+  transform: translateY(-2px);
+}
+
+.au-page .au-outline-button {
+  border: 1px solid #777777;
+  color: #ffffff;
+}
+
+.au-page .au-outline-button:hover {
+  border-color: var(--au-gold);
+  color: var(--au-gold);
+}
+
+.au-page .au-text-link {
+  display: inline-block;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--au-gold);
+  color: var(--au-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.au-page .au-text-link:hover {
+  color: #ffffff;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.au-hero {
+  position: relative;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  padding: 80px 8%;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    #151515
+    url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=2000&q=85")
+    center center / cover no-repeat;
+}
+
+.au-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.78) 40%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+}
+
+.au-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.au-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  color: #aaaaaa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.au-breadcrumb a:hover {
+  color: var(--au-gold);
+}
+
+.au-breadcrumb span:last-child {
+  color: var(--au-gold);
+}
+
+.au-hero h1 {
+  margin: 20px 0 25px;
+  font-size: clamp(65px, 9vw, 145px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -1px;
+}
+
+.au-hero p {
+  max-width: 520px;
+  margin-bottom: 35px;
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.au-hero-seven {
+  position: absolute;
+  right: 4%;
+  bottom: -15%;
+  z-index: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(350px, 50vw, 800px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: rgba(245, 203, 77, 0.09);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================
+   BUSINESS INTRODUCTION
+========================================= */
+
+.au-introduction {
+  max-width: 1600px;
+  margin: auto;
+  padding: 100px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+  scroll-margin-top: 25px;
+}
+
+.au-intro-image {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+  background: #222222;
+}
+
+.au-intro-image img {
+  height: 500px;
+  object-fit: cover;
+  filter: brightness(0.75) saturate(0.75);
+  transition: transform 0.5s ease;
+}
+
+.au-intro-image:hover img {
+  transform: scale(1.04);
+}
+
+.au-image-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 50px 28px 28px;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.95)
+  );
+}
+
+.au-image-caption span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--au-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.au-image-caption strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.au-intro-content h2 {
+  margin: 18px 0 28px;
+  font-size: clamp(48px, 5.5vw, 88px);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.au-intro-content p {
+  margin-bottom: 22px;
+  color: var(--au-muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.au-intro-content .au-text-link {
+  margin-top: 12px;
+}
+
+/* =========================================
+   MISSION SECTION
+========================================= */
+
+.au-mission {
+  padding: 95px 6%;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #292316,
+    #151515 70%
+  );
+  border-top: 1px solid var(--au-border);
+  border-bottom: 1px solid var(--au-border);
+}
+
+.au-mission h2 {
+  margin: 20px 0;
+  font-size: clamp(45px, 6.5vw, 105px);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.au-mission p {
+  max-width: 720px;
+  margin: 25px auto 0;
+  color: var(--au-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   COLLECTIONS SECTION
+========================================= */
+
+.au-collections {
+  max-width: 1600px;
+  margin: auto;
+  padding: 100px 7%;
+}
+
+.au-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.au-section-heading h2 {
+  margin-top: 12px;
+  font-size: clamp(45px, 5.5vw, 85px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.au-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.au-collection-card {
+  position: relative;
+  display: block;
+  min-height: 400px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #222222;
+  border: 1px solid var(--au-border);
+  transition: border-color 0.3s ease;
+}
+
+.au-collection-card:hover {
+  border-color: var(--au-gold);
+}
+
+.au-collection-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.au-collection-card:hover img {
+  transform: scale(1.08);
+}
+
+.au-collection-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.98) 100%
+  );
+}
+
+.au-collection-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 25px;
+}
+
+.au-collection-content > span {
+  color: var(--au-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.au-collection-content h3 {
+  margin: 12px 0;
+  font-size: clamp(30px, 3vw, 45px);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.au-collection-content p {
+  margin-bottom: 20px;
+  color: #cccccc;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.au-collection-content strong {
+  color: var(--au-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CUSTOMER EXPERIENCE
+========================================= */
+
+.au-services {
+  padding: 90px 7%;
+  background: #171717;
+  border-top: 1px solid var(--au-border);
+  border-bottom: 1px solid var(--au-border);
+}
+
+.au-services-heading {
+  max-width: 850px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.au-services-heading h2 {
+  margin: 15px 0;
+  font-size: clamp(45px, 5.5vw, 85px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.au-services-heading p {
+  color: var(--au-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.au-services-grid {
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.au-service-card {
+  min-height: 250px;
+  padding: 30px 25px;
+  background: #111111;
+  border: 1px solid var(--au-border);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.au-service-card:hover {
+  border-color: var(--au-gold);
+  transform: translateY(-4px);
+}
+
+.au-service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 25px;
+  border: 1px solid var(--au-gold);
+  color: var(--au-gold);
+  font-size: 30px;
+}
+
+.au-service-card h3 {
+  margin-bottom: 15px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.au-service-card p {
+  color: var(--au-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   SHOPPING JOURNEY
+========================================= */
+
+.au-shopping {
+  max-width: 1600px;
+  margin: auto;
+  padding: 100px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.au-shopping-content h2 {
+  margin: 20px 0 25px;
+  font-size: clamp(48px, 5.5vw, 88px);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.au-shopping-content p {
+  max-width: 480px;
+  margin-bottom: 30px;
+  color: var(--au-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.au-shopping-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.au-shopping-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--au-border);
+}
+
+.au-shopping-step:first-child {
+  border-top: 1px solid var(--au-border);
+}
+
+.au-shopping-step > span {
+  min-width: 55px;
+  color: var(--au-gold);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.au-shopping-step h3 {
+  margin-bottom: 10px;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.au-shopping-step p {
+  color: var(--au-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   FREQUENTLY ASKED QUESTIONS
+========================================= */
+
+.au-faq {
+  padding: 90px 7%;
+  background: #171717;
+  border-top: 1px solid var(--au-border);
+  border-bottom: 1px solid var(--au-border);
+}
+
+.au-faq .au-section-heading {
+  max-width: 1000px;
+  margin: 0 auto 40px;
+}
+
+.au-faq-list {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.au-faq-item {
+  background: #111111;
+  border: 1px solid var(--au-border);
+  transition: border-color 0.25s ease;
+}
+
+.au-faq-item:hover,
+.au-faq-item[open] {
+  border-color: var(--au-gold);
+}
+
+.au-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 25px;
+  color: #eeeeee;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.au-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.au-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--au-gold);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.au-faq-item[open] summary {
+  color: var(--au-gold);
+}
+
+.au-faq-item[open] summary::after {
+  content: "−";
+}
+
+.au-faq-item p {
+  margin: 0 25px;
+  padding: 20px 0 25px;
+  border-top: 1px solid var(--au-border);
+  color: var(--au-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FINAL CALL TO ACTION
+========================================= */
+
+.au-join {
+  padding: 100px 6%;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #292316,
+    #101010 70%
+  );
+}
+
+.au-join h2 {
+  margin: 20px 0;
+  font-size: clamp(65px, 9vw, 140px);
+  font-weight: 900;
+  line-height: 0.88;
+}
+
+.au-join p {
+  margin-top: 25px;
+  color: var(--au-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.au-join-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.au-footer {
+  padding: 65px 7% 0;
+  background: #0b0b0b;
+  border-top: 1px solid var(--au-border);
+}
+
+.au-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 50px;
+}
+
+.au-footer-brand p {
+  max-width: 300px;
+  margin-top: 25px;
+  color: #929292;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.au-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.au-footer-links h4 {
+  margin-bottom: 8px;
+  color: var(--au-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.au-footer-links a {
+  color: #aaaaaa;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.au-footer-links a:hover {
+  color: var(--au-gold);
+}
+
+.au-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 25px 0;
+  border-top: 1px solid var(--au-border);
+  color: #777777;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.au-footer-bottom span:last-child {
+  color: var(--au-gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .au-header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .au-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 8px 0;
+    gap: 25px;
+  }
+
+  .au-hero {
+    min-height: 600px;
+  }
+
+  .au-introduction {
+    gap: 40px;
+    padding: 75px 5%;
+  }
+
+  .au-intro-image,
+  .au-intro-image img {
+    min-height: 420px;
+    height: 420px;
+  }
+
+  .au-collections {
+    padding: 75px 5%;
+  }
+
+  .au-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .au-services {
+    padding: 75px 5%;
+  }
+
+  .au-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .au-shopping {
+    gap: 40px;
+    padding: 75px 5%;
+  }
+
+  .au-footer-grid {
+    gap: 35px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .au-announcement {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    line-height: 1.6;
+  }
+
+  .au-header {
+    padding: 15px 5%;
+  }
+
+  .au-logo {
+    font-size: 25px;
+  }
+
+  .au-logo-seven {
+    font-size: 52px;
+  }
+
+  .au-nav {
+    gap: 20px;
+  }
+
+  .au-nav a {
+    font-size: 10px;
+  }
+
+  .au-hero {
+    min-height: 570px;
+    padding: 65px 6%;
+  }
+
+  .au-hero h1 {
+    font-size: clamp(55px, 12vw, 85px);
+  }
+
+  .au-hero p {
+    font-size: 13px;
+  }
+
+  .au-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.9),
+      rgba(0, 0, 0, 0.55)
+    );
+  }
+
+  .au-hero-seven {
+    right: -10%;
+    bottom: -5%;
+  }
+
+  .au-introduction {
+    grid-template-columns: 1fr;
+    padding: 60px 6%;
+    gap: 35px;
+  }
+
+  .au-intro-image,
+  .au-intro-image img {
+    min-height: 330px;
+    height: 330px;
+  }
+
+  .au-intro-content h2,
+  .au-shopping-content h2 {
+    font-size: 58px;
+  }
+
+  .au-mission {
+    padding: 65px 6%;
+  }
+
+  .au-mission h2 {
+    font-size: 48px;
+  }
+
+  .au-collections {
+    padding: 60px 6%;
+  }
+
+  .au-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .au-collection-grid {
+    gap: 15px;
+  }
+
+  .au-collection-card {
+    min-height: 350px;
+  }
+
+  .au-collection-content {
+    padding: 18px;
+  }
+
+  .au-collection-content h3 {
+    font-size: 32px;
+  }
+
+  .au-services {
+    padding: 60px 6%;
+  }
+
+  .au-services-grid {
+    gap: 15px;
+  }
+
+  .au-service-card {
+    padding: 25px 20px;
+  }
+
+  .au-shopping {
+    grid-template-columns: 1fr;
+    padding: 60px 6%;
+    gap: 35px;
+  }
+
+  .au-shopping-step {
+    gap: 18px;
+  }
+
+  .au-faq {
+    padding: 60px 6%;
+  }
+
+  .au-faq-item summary {
+    padding: 18px;
+    font-size: 13px;
+  }
+
+  .au-faq-item p {
+    margin: 0 18px;
+  }
+
+  .au-join {
+    padding: 75px 6%;
+  }
+
+  .au-footer {
+    padding: 45px 6% 0;
+  }
+
+  .au-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .au-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .au-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .au-hero h1 {
+    font-size: 55px;
+  }
+
+  .au-intro-content h2,
+  .au-shopping-content h2 {
+    font-size: 48px;
+  }
+
+  .au-mission h2 {
+    font-size: 40px;
+  }
+
+  .au-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .au-collection-grid,
+  .au-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .au-collection-card {
+    min-height: 370px;
+  }
+
+  .au-service-card {
+    min-height: auto;
+  }
+
+  .au-shopping-step > span {
+    min-width: 42px;
+    font-size: 40px;
+  }
+
+  .au-join-buttons {
+    flex-direction: column;
+  }
+
+  .au-join-buttons a {
+    width: 100%;
+  }
+
+  .au-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .au-footer-brand {
+    grid-column: auto;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .au-page *,
+  .au-page *::before,
+  .au-page *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}

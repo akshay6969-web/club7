@@ -1,0 +1,622 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   CLUB 7 GLOBAL HEADER VARIABLES
+======================================== */
+
+.club7-header-wrapper {
+  --c7-header-gold: #d6ad35;
+  --c7-header-gold-light: #f0cf62;
+  --c7-header-background: #080808;
+  --c7-header-white: #f4f1e9;
+  --c7-header-border: #292929;
+
+  width: 100%;
+  position: relative;
+  z-index: 100;
+
+  background: var(--c7-header-background);
+  color: var(--c7-header-white);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   HEADER STYLE ISOLATION
+======================================== */
+
+.club7-header-wrapper,
+.club7-header-wrapper * {
+  box-sizing: border-box;
+}
+
+.club7-header-wrapper a {
+  text-decoration: none;
+}
+
+.club7-header-wrapper button {
+  font-family: "DM Sans", sans-serif;
+}
+
+.club7-header-wrapper a,
+.club7-header-wrapper button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   ANNOUNCEMENT BAR
+======================================== */
+
+.club7-header-wrapper .club7-header-announcement {
+  width: 100%;
+  min-height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  background: #080808;
+  color: var(--c7-header-gold);
+
+  border-bottom: 1px solid #242424;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+/* ========================================
+   MAIN GLOBAL HEADER
+======================================== */
+
+.club7-header-wrapper .club7-header {
+  width: 100%;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+  padding: 0 5%;
+
+  background: var(--c7-header-background);
+  border-bottom: 1px solid var(--c7-header-border);
+}
+
+/* ========================================
+   CLUB 7 LOGO
+======================================== */
+
+.club7-header-wrapper .club7-header-logo {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+  gap: 8px;
+
+  color: var(--c7-header-white);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: 0.5px;
+
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ========================================
+   LOGO NUMBER SEVEN
+======================================== */
+
+.club7-header-wrapper .club7-header-seven {
+  width: 27px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--c7-header-gold);
+
+  color: var(--c7-header-gold);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ========================================
+   LOGO BRAND TEXT
+======================================== */
+
+.club7-header-wrapper .club7-header-brand {
+  display: block;
+
+  color: var(--c7-header-white);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: inherit;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: 0.5px;
+}
+
+.club7-header-wrapper .club7-header-brand small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--c7-header-white);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 7px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 3px;
+}
+
+/* ========================================
+   GLOBAL NAVIGATION
+======================================== */
+
+.club7-header-wrapper .club7-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: clamp(12px, 2vw, 30px);
+
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
+
+.club7-header-wrapper .club7-header-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 10px 0;
+
+  color: #dddddd;
+  background: transparent;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+/* ========================================
+   NAVIGATION HOVER AND ACTIVE PAGE
+======================================== */
+
+.club7-header-wrapper .club7-header-nav-link:hover,
+.club7-header-wrapper .club7-header-nav-link.active {
+  color: var(--c7-header-gold);
+}
+
+/* ========================================
+   HEADER ACTIONS
+======================================== */
+
+.club7-header-wrapper .club7-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-shrink: 0;
+
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   HEADER ACTION BUTTONS AND LINKS
+======================================== */
+
+.club7-header-wrapper .club7-header-action {
+  position: relative;
+
+  width: 28px;
+  height: 32px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: #eeeeee;
+
+  font-size: 16px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.club7-header-wrapper .club7-header-action:hover,
+.club7-header-wrapper .club7-header-action.active {
+  color: var(--c7-header-gold);
+}
+
+/* ========================================
+   SVG HEADER ICONS
+======================================== */
+
+.club7-header-wrapper .club7-header-icon {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   SEARCH BUTTON
+======================================== */
+
+.club7-header-wrapper .club7-header-search:disabled {
+  color: #eeeeee;
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+/* ========================================
+   WISHLIST ICON
+======================================== */
+
+.club7-header-wrapper .club7-header-wishlist-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: inherit;
+}
+
+.club7-header-wrapper .club7-header-wishlist-icon.filled {
+  color: #ef4444;
+}
+
+/* ========================================
+   WISHLIST AND CART COUNT BADGES
+======================================== */
+
+.club7-header-wrapper .club7-header-count {
+  position: absolute;
+
+  top: -3px;
+  right: -6px;
+
+  min-width: 17px;
+  height: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 4px;
+
+  border: 1px solid #080808;
+  border-radius: 20px;
+
+  background: var(--c7-header-gold);
+  color: #111111;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ========================================
+   LOGOUT BUTTON
+======================================== */
+
+.club7-header-wrapper .club7-header-logout {
+  min-height: 30px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 8px 12px;
+
+  border: 1px solid #6f5920;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--c7-header-gold);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.club7-header-wrapper .club7-header-logout:hover {
+  background: var(--c7-header-gold);
+  border-color: var(--c7-header-gold);
+  color: #080808;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.club7-header-wrapper a:focus-visible,
+.club7-header-wrapper button:focus-visible {
+  outline: 2px solid var(--c7-header-gold);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   SMALL DESKTOP AND LAPTOP
+======================================== */
+
+@media (max-width: 1100px) {
+
+  .club7-header-wrapper .club7-header {
+    padding: 0 3%;
+    gap: 16px;
+  }
+
+  .club7-header-wrapper .club7-header-nav {
+    gap: 14px;
+  }
+
+  .club7-header-wrapper .club7-header-actions {
+    gap: 8px;
+  }
+
+  .club7-header-wrapper .club7-header-action {
+    width: 25px;
+  }
+
+}
+
+/* ========================================
+   TABLET RESPONSIVE HEADER
+======================================== */
+
+@media (max-width: 900px) {
+
+  .club7-header-wrapper .club7-header {
+    height: auto;
+    min-height: 68px;
+
+    flex-wrap: wrap;
+
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  .club7-header-wrapper .club7-header-nav {
+    order: 3;
+
+    flex: 0 0 100%;
+    width: 100%;
+
+    justify-content: center;
+
+    gap: 24px;
+
+    padding: 8px 0 2px;
+
+    border-top: 1px solid #242424;
+  }
+
+  .club7-header-wrapper .club7-header-nav-link {
+    font-size: 11px;
+    padding: 6px 0;
+  }
+
+  .club7-header-wrapper .club7-header-actions {
+    margin-left: auto;
+    gap: 10px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE HEADER
+======================================== */
+
+@media (max-width: 600px) {
+
+  .club7-header-wrapper .club7-header-announcement {
+    min-height: 28px;
+
+    padding: 6px 10px;
+
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .club7-header-wrapper .club7-header {
+    min-height: 65px;
+
+    padding: 12px 5%;
+    gap: 10px;
+  }
+
+  .club7-header-wrapper .club7-header-logo {
+    font-size: 16px;
+    gap: 6px;
+  }
+
+  .club7-header-wrapper .club7-header-seven {
+    width: 25px;
+    height: 27px;
+
+    font-size: 22px;
+  }
+
+  .club7-header-wrapper .club7-header-brand small {
+    font-size: 6px;
+    letter-spacing: 2.5px;
+  }
+
+  .club7-header-wrapper .club7-header-actions {
+    gap: 6px;
+  }
+
+  .club7-header-wrapper .club7-header-action {
+    width: 26px;
+    height: 32px;
+  }
+
+  .club7-header-wrapper .club7-header-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .club7-header-wrapper .club7-header-count {
+    min-width: 15px;
+    height: 15px;
+
+    top: -2px;
+    right: -4px;
+
+    font-size: 8px;
+  }
+
+  .club7-header-wrapper .club7-header-logout {
+    padding: 7px;
+
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .club7-header-wrapper .club7-header-nav {
+    justify-content: flex-start;
+
+    gap: 20px;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    padding: 10px 3px 6px;
+
+    scrollbar-width: none;
+  }
+
+  .club7-header-wrapper .club7-header-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .club7-header-wrapper .club7-header-nav-link {
+    flex-shrink: 0;
+
+    font-size: 10px;
+    padding: 6px 0;
+  }
+
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 380px) {
+
+  .club7-header-wrapper .club7-header {
+    padding: 10px 3%;
+    gap: 8px;
+  }
+
+  .club7-header-wrapper .club7-header-actions {
+    gap: 4px;
+  }
+
+  .club7-header-wrapper .club7-header-action {
+    width: 23px;
+  }
+
+  .club7-header-wrapper .club7-header-logo {
+    font-size: 15px;
+  }
+
+  .club7-header-wrapper .club7-header-logout {
+    padding: 6px;
+    font-size: 7px;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .club7-header-wrapper *,
+  .club7-header-wrapper *::before,
+  .club7-header-wrapper *::after {
+    transition: none;
+    animation: none;
+  }
+
+}

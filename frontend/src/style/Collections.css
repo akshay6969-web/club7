@@ -1,0 +1,1280 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+/* =========================
+   GLOBAL COLLECTION STYLES
+========================= */
+
+.collections-page {
+  --collection-gold: #d4af37;
+  --collection-bg: #090909;
+  --collection-panel: #111111;
+  --collection-border: #292929;
+  --collection-text: #f5f3ed;
+  --collection-muted: #929292;
+
+  min-height: 100vh;
+  background: var(--collection-bg);
+  color: var(--collection-text);
+  font-family: "Montserrat", sans-serif;
+}
+
+.collections-page * {
+  box-sizing: border-box;
+}
+
+.collections-page button,
+.collections-page input,
+.collections-page select {
+  font-family: inherit;
+}
+
+.collections-page button {
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.collections-page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.collections-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.collections-page h1,
+.collections-page h2,
+.collections-page h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  margin: 0;
+}
+
+.collections-page button:focus-visible,
+.collections-page a:focus-visible,
+.collections-page input:focus-visible,
+.collections-page select:focus-visible {
+  outline: 2px solid var(--collection-gold);
+  outline-offset: 3px;
+}
+
+/* =========================
+   NAVIGATION HEADER
+========================= */
+
+.collections-header {
+  min-height: 82px;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #0b0b0b;
+  border-bottom: 1px solid var(--collection-border);
+}
+
+.collections-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.collections-logo span {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--collection-gold);
+  color: #090909;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.collections-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.collections-nav a {
+  color: #b0b0b0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.collections-nav a:hover,
+.collections-nav a.active {
+  color: var(--collection-gold);
+}
+
+.collections-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.collections-header-actions input {
+  width: 220px;
+  padding: 13px 15px;
+  border: 1px solid #303030;
+  background: #151515;
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.collections-header-actions input::placeholder {
+  color: #777777;
+}
+
+.collections-cart-button {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--collection-gold);
+  font-size: 23px;
+}
+
+.collections-cart-button span {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--collection-gold);
+  color: #000000;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================
+   COLLECTION HERO
+========================= */
+
+.collections-hero {
+  padding: 40px 6% 55px;
+  background: linear-gradient(
+    115deg,
+    #14130f 0%,
+    #0b0b0b 65%,
+    #090909 100%
+  );
+  border-bottom: 1px solid var(--collection-border);
+}
+
+.collections-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+  color: #858585;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.collections-breadcrumb a:hover {
+  color: var(--collection-gold);
+}
+
+.collections-breadcrumb strong {
+  color: var(--collection-gold);
+}
+
+.collections-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--collection-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.collections-hero h1 {
+  max-width: 1100px;
+  font-size: clamp(48px, 6.5vw, 100px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+
+.collections-hero p {
+  max-width: 650px;
+  margin: 25px 0 30px;
+  color: #a3a3a3;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.collections-all-button {
+  padding: 15px 25px;
+  background: var(--collection-gold);
+  border: 1px solid var(--collection-gold);
+  color: #090909;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.collections-all-button:hover {
+  background: #e7c45a;
+}
+
+/* =========================
+   FILTER AND SORT TOOLBAR
+========================= */
+
+.collections-toolbar {
+  padding: 22px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--collection-border);
+}
+
+.collections-toolbar p {
+  margin: 0;
+  color: #8d8d8d;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.collections-toolbar p strong {
+  color: var(--collection-gold);
+}
+
+.collections-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.collections-toolbar-actions > button {
+  padding: 12px 18px;
+  background: #151515;
+  border: 1px solid #353535;
+  color: #eeeeee;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.collections-toolbar-actions > button:hover {
+  border-color: var(--collection-gold);
+  color: var(--collection-gold);
+}
+
+.collections-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #999999;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.collections-sort select {
+  padding: 12px;
+  border: 1px solid #333333;
+  background: #151515;
+  color: #eeeeee;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================
+   MAIN COLLECTION LAYOUT
+========================= */
+
+.collections-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+  padding: 35px 6% 80px;
+}
+
+.collections-layout.no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* =========================
+   FILTER SIDEBAR
+========================= */
+
+.collections-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.collections-filter-panel {
+  background: var(--collection-panel);
+  border: 1px solid var(--collection-border);
+  padding: 22px;
+}
+
+.collections-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #303030;
+}
+
+.collections-filter-heading h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.collections-filter-heading button {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--collection-gold);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.collections-filter-heading button:hover {
+  text-decoration: underline;
+}
+
+.collections-filter-group {
+  padding: 25px 0;
+  border-bottom: 1px solid #292929;
+}
+
+.collections-filter-group:last-child {
+  padding-bottom: 5px;
+  border-bottom: none;
+}
+
+.collections-filter-group h3 {
+  margin-bottom: 20px;
+  color: var(--collection-gold);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.collections-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: #c2c2c2;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.collections-checkbox:last-child {
+  margin-bottom: 0;
+}
+
+.collections-checkbox input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--collection-gold);
+  cursor: pointer;
+}
+
+.collections-checkbox span {
+  flex: 1;
+}
+
+.collections-checkbox small {
+  color: #777777;
+  font-size: 10px;
+}
+
+.collections-price-range {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #b7b7b7;
+  font-size: 12px;
+}
+
+.collections-filter-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--collection-gold);
+  cursor: pointer;
+}
+
+/* =========================
+   VIP CONCIERGE
+========================= */
+
+.collections-concierge {
+  padding: 25px;
+  background: linear-gradient(
+    145deg,
+    #211b0c,
+    #101010
+  );
+  border: 1px solid #514421;
+}
+
+.collections-concierge > span {
+  color: var(--collection-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.collections-concierge h2 {
+  margin-top: 15px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.collections-concierge p {
+  margin: 15px 0 20px;
+  color: #a4a4a4;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.collections-concierge small {
+  color: var(--collection-gold);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.collections-results {
+  min-width: 0;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.collection-product {
+  min-width: 0;
+  overflow: hidden;
+  background: #111111;
+  border: 1px solid #292929;
+  transition: border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.collection-product:hover {
+  border-color: #8c7430;
+  transform: translateY(-3px);
+}
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.collection-product-image {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+.collection-product-image img {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.collection-product:hover img {
+  transform: scale(1.04);
+}
+
+.collection-product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 8px 12px;
+  background: var(--collection-gold);
+  color: #090909;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================
+   PRODUCT INFORMATION
+========================= */
+
+.collection-product-details {
+  padding: 20px;
+}
+
+.collection-product-details > small {
+  color: #888888;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.collection-product-details h3 {
+  margin: 9px 0 12px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.collection-product-price {
+  display: block;
+  color: var(--collection-gold);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.collection-in-stock {
+  color: #4caf50;
+  font-size: 12px;
+  margin: 13px 0 18px;
+}
+
+.collection-out-stock {
+  color: #ff6262;
+  font-size: 12px;
+  margin: 13px 0 18px;
+}
+
+/* =========================
+   JERSEY SIZE SELECTOR
+========================= */
+
+.collection-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.collection-sizes button {
+  min-width: 36px;
+  height: 38px;
+  padding: 0 8px;
+  background: #191919;
+  border: 1px solid #3b3526;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.collection-sizes button:hover {
+  border-color: var(--collection-gold);
+  color: var(--collection-gold);
+}
+
+.collection-sizes button.selected {
+  background: var(--collection-gold);
+  border-color: var(--collection-gold);
+  color: #090909;
+}
+
+/* =========================
+   ADD TO CART
+========================= */
+
+.collection-add-cart {
+  width: 100%;
+  min-height: 43px;
+  padding: 12px 8px;
+  background: transparent;
+  border: 1px solid #6b5828;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.collection-add-cart:hover:not(:disabled) {
+  background: var(--collection-gold);
+  border-color: var(--collection-gold);
+  color: #090909;
+}
+
+.collection-cart-message {
+  margin: 12px 0 0;
+  color: var(--collection-gold);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================
+   LOADING AND EMPTY STATES
+========================= */
+
+.collections-notice,
+.collections-error {
+  padding: 50px 25px;
+  background: #111111;
+  border: 1px solid #292929;
+  text-align: center;
+  color: #999999;
+  font-size: 14px;
+}
+
+.collections-notice h2 {
+  margin-bottom: 15px;
+  color: #eeeeee;
+  font-size: 35px;
+}
+
+.collections-notice p {
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+.collections-error {
+  border-color: #663333;
+  color: #ff7777;
+}
+
+/* =========================
+   LOAD MORE
+========================= */
+
+.collections-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 55px;
+  gap: 20px;
+}
+
+.collections-load-more p {
+  color: #999999;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.collections-progress {
+  width: 220px;
+  max-width: 100%;
+  height: 3px;
+  background: #292929;
+}
+
+.collections-progress > div {
+  height: 100%;
+  background: var(--collection-gold);
+  transition: width 0.3s ease;
+}
+
+.collections-load-more button {
+  padding: 16px 30px;
+  background: transparent;
+  border: 1px solid var(--collection-gold);
+  color: var(--collection-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.collections-load-more button:hover {
+  background: var(--collection-gold);
+  color: #090909;
+}
+
+/* =========================
+   STORE BENEFITS
+========================= */
+
+.collections-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  padding: 35px 6%;
+  background: #111111;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+}
+
+.collections-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.collections-benefits > div > span {
+  color: var(--collection-gold);
+  font-size: 30px;
+}
+
+.collections-benefits h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.collections-benefits p {
+  margin: 6px 0 0;
+  color: #888888;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+
+.collections-newsletter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 60px 6%;
+  background: #15130e;
+  border-bottom: 1px solid #332c1b;
+}
+
+.collections-newsletter span {
+  color: var(--collection-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.collections-newsletter h2 {
+  margin: 12px 0;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+}
+
+.collections-newsletter p {
+  color: #999999;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.collections-newsletter > small {
+  color: var(--collection-gold);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.collections-footer {
+  padding: 60px 6% 25px;
+  background: #080808;
+}
+
+.collections-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.collections-footer-grid h2 {
+  margin-bottom: 20px;
+  color: var(--collection-gold);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.collections-footer-grid h3 {
+  margin-bottom: 20px;
+  color: #eeeeee;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.collections-footer-grid p {
+  max-width: 320px;
+  color: #888888;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.collections-footer-grid a,
+.collections-footer-grid > div > span {
+  display: block;
+  margin-bottom: 14px;
+  color: #888888;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.collections-footer-grid a:hover {
+  color: var(--collection-gold);
+}
+
+.collections-footer-brand {
+  margin-top: 50px;
+  color: #1b1b1b;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(50px, 15vw, 220px);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.collections-footer-bottom {
+  margin-top: 20px;
+  padding-top: 25px;
+  border-top: 1px solid #252525;
+  color: #777777;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+  .collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collections-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .collections-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collections-header {
+    gap: 20px;
+  }
+
+  .collections-nav {
+    gap: 18px;
+  }
+}
+
+/* =========================
+   SMALL TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .collections-header {
+    flex-wrap: wrap;
+  }
+
+  .collections-header-actions {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .collections-header-actions input {
+    width: 180px;
+  }
+
+  .collections-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .collections-filter-panel {
+    padding: 16px;
+  }
+
+  .collection-product-image {
+    height: 240px;
+  }
+
+  .collection-product-details {
+    padding: 15px;
+  }
+
+  .collections-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 650px) {
+  .collections-header {
+    padding: 18px 5%;
+    gap: 18px;
+  }
+
+  .collections-logo {
+    font-size: 21px;
+  }
+
+  .collections-logo span {
+    width: 34px;
+    height: 34px;
+    font-size: 27px;
+  }
+
+  .collections-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 15px;
+    border-top: 1px solid #292929;
+  }
+
+  .collections-header-actions {
+    gap: 12px;
+  }
+
+  .collections-header-actions input {
+    width: 120px;
+    font-size: 9px;
+    padding: 10px;
+  }
+
+  .collections-hero {
+    padding: 30px 5% 40px;
+  }
+
+  .collections-breadcrumb {
+    margin-bottom: 25px;
+    gap: 8px;
+    font-size: 8px;
+  }
+
+  .collections-eyebrow {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+
+  .collections-hero h1 {
+    font-size: 46px;
+  }
+
+  .collections-hero p {
+    font-size: 12px;
+  }
+
+  .collections-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 5%;
+  }
+
+  .collections-toolbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .collections-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 25px 5% 45px;
+  }
+
+  .collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .collection-product-image {
+    height: 190px;
+  }
+
+  .collection-product-image img {
+    padding: 12px;
+  }
+
+  .collection-product-tag {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .collection-product-details {
+    padding: 12px;
+  }
+
+  .collection-product-details h3 {
+    font-size: 21px;
+  }
+
+  .collection-product-price {
+    font-size: 14px;
+  }
+
+  .collection-sizes {
+    gap: 5px;
+  }
+
+  .collection-sizes button {
+    min-width: 29px;
+    height: 32px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .collection-add-cart {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .collections-benefits {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 30px 5%;
+  }
+
+  .collections-newsletter {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 5%;
+  }
+
+  .collections-footer {
+    padding: 40px 5% 20px;
+  }
+
+  .collections-footer-grid {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .collections-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collection-product-image {
+    height: 260px;
+  }
+
+  .collections-hero h1 {
+    font-size: 39px;
+  }
+
+  .collections-header-actions input {
+    width: 100px;
+  }
+}
+
+
+
+
+/* ========================================
+   COLLECTIONS WISHLIST BUTTON
+======================================== */
+
+.collection-product-image {
+  position: relative;
+}
+
+.collection-wishlist-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #151515;
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+
+  font-size: 25px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.collection-wishlist-button:hover:not(:disabled) {
+  color: #ef4444;
+  border-color: #ef4444;
+  transform: scale(1.08);
+}
+
+.collection-wishlist-button.wishlist-saved {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.collection-wishlist-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.collection-wishlist-button:focus-visible {
+  outline: 2px solid #f5cb4d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .collection-wishlist-button {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+    top: 8px;
+    right: 8px;
+  }
+}
+
+
+/* ========================================
+   COLLECTIONS GLOBAL HEADER INTEGRATION
+   PAGE LEVEL SEARCH BOX
+======================================== */
+
+.collections-page .collections-toolbar {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.collections-page .collections-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.collections-page .collections-page-search {
+  display: flex;
+  align-items: center;
+
+  width: 240px;
+  min-width: 0;
+  min-height: 40px;
+
+  gap: 10px;
+  padding: 0 12px;
+
+  background: #1b1b1b;
+  border: 1px solid #333333;
+
+  color: #d6ad35;
+
+  transition: border-color 0.2s ease;
+}
+
+.collections-page .collections-page-search svg {
+  flex-shrink: 0;
+}
+
+.collections-page .collections-page-search:focus-within {
+  border-color: #d6ad35;
+}
+
+.collections-page .collections-page-search input {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 10px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #f4f1e9;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+}
+
+.collections-page .collections-page-search input::placeholder {
+  color: #888888;
+}
+
+.collections-page .collections-page-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* ========================================
+   TABLET RESPONSIVE SEARCH
+======================================== */
+
+@media (max-width: 900px) {
+
+  .collections-page .collections-toolbar-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .collections-page .collections-page-search {
+    width: 220px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE SEARCH
+======================================== */
+
+@media (max-width: 600px) {
+
+  .collections-page .collections-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .collections-page .collections-toolbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .collections-page .collections-page-search {
+    width: 100%;
+    flex: 1 0 100%;
+  }
+
+  .collections-page .collections-page-search input {
+    font-size: 16px;
+  }
+
+}

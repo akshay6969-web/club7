@@ -1,0 +1,269 @@
+
+/* CLUB 7 - ADD JERSEY PAGE */
+
+.c7-add-jersey {
+  background: #1b1a1a;
+  border: 1px solid #493f2b;
+  border-radius: 7px;
+  padding: 28px;
+  color: #e5e2e1;
+}
+
+/* Header */
+
+.c7-add-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #3c3427;
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+}
+
+.c7-add-eyebrow {
+  color: #f2ca50;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.c7-add-header h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 9px 0;
+  color: #f1ece1;
+}
+
+.c7-add-header p {
+  color: #a99d83;
+  font-size: 13px;
+}
+
+.c7-add-header button {
+  background: transparent;
+  border: 1px solid #665632;
+  color: #f2ca50;
+  padding: 12px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.c7-add-header button:hover {
+  background: #302819;
+}
+
+/* Form layout */
+
+.c7-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(250px, 1fr);
+  gap: 32px;
+}
+
+.c7-add-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.c7-add-fields label,
+.c7-image-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #d6b858;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Input fields */
+
+.c7-add-fields input:not([type="checkbox"]),
+.c7-add-fields select,
+.c7-add-fields textarea {
+  width: 100%;
+  background: #101010;
+  border: 1px solid #49402f;
+  color: #f1ece1;
+  padding: 14px;
+  border-radius: 4px;
+  outline: none;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+
+.c7-add-fields input::placeholder,
+.c7-add-fields textarea::placeholder {
+  color: #777268;
+}
+
+.c7-add-fields input:focus,
+.c7-add-fields select:focus,
+.c7-add-fields textarea:focus {
+  border-color: #f2ca50;
+}
+
+.c7-add-fields textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.c7-add-fields select {
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+/* Price and stock */
+
+.c7-add-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Featured checkbox */
+
+.c7-feature-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px !important;
+  cursor: pointer;
+}
+
+.c7-feature-check input {
+  accent-color: #f2ca50;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Image upload */
+
+.c7-add-image-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.c7-image-upload input {
+  width: 100%;
+  color: #ddd;
+  font-size: 11px;
+}
+
+.c7-image-upload input::file-selector-button {
+  background: #29251b;
+  color: #f2ca50;
+  border: 1px solid #665632;
+  padding: 10px 14px;
+  margin-right: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.c7-image-upload img {
+  width: 100%;
+  height: 290px;
+  object-fit: contain;
+  background: #101010;
+  border: 1px solid #594b2f;
+  border-radius: 4px;
+}
+
+.c7-image-placeholder {
+  height: 290px;
+  background: #101010;
+  border: 2px dashed #594b2f;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #f2ca50;
+  text-align: center;
+  padding: 20px;
+}
+
+.c7-image-placeholder .material-symbols-outlined {
+  font-size: 48px;
+  color: #f2ca50;
+}
+
+.c7-image-placeholder small {
+  color: #9e947f;
+  font-size: 10px;
+}
+
+/* Save button */
+
+.c7-save-jersey {
+  width: 100%;
+  background: #f2ca50;
+  color: #211900;
+  border: none;
+  padding: 17px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.c7-save-jersey:hover {
+  background: #d4af37;
+}
+
+.c7-save-jersey:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Error message */
+
+.c7-add-error {
+  background: #351b1b;
+  border: 1px solid #8c4141;
+  color: #ff9d9d;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Responsive design */
+
+@media (max-width: 850px) {
+  .c7-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .c7-add-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .c7-add-jersey {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .c7-add-two {
+    grid-template-columns: 1fr;
+  }
+
+  .c7-add-header h2 {
+    font-size: 28px;
+  }
+
+  .c7-image-placeholder,
+  .c7-image-upload img {
+    height: 220px;
+  }
+}

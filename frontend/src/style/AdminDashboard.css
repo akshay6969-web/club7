@@ -1,0 +1,1251 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&family=Material+Symbols+Outlined&display=swap");
+
+.c7-admin {
+  --gold: #f2ca50;
+  --gold-dark: #d4af37;
+  --background: #131313;
+  --panel: #1c1b1b;
+  --line: #4d4635;
+  --text: #e5e2e1;
+  --muted: #99907c;
+
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+}
+
+.c7-admin * {
+  box-sizing: border-box;
+}
+
+.c7-admin button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.c7-admin .material-symbols-outlined {
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+.c7-sidebar {
+  width: 255px;
+  flex-shrink: 0;
+  background: #0e0e0e;
+  border-right: 1px solid #29251e;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 15px;
+  min-height: 100vh;
+}
+
+.c7-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.c7-brand-symbol {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gold-dark);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font: 800 26px "Barlow Condensed", sans-serif;
+}
+
+.c7-brand strong {
+  color: var(--gold);
+  font: 800 27px "Barlow Condensed", sans-serif;
+  letter-spacing: 1px;
+}
+
+.c7-brand small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.c7-new-drop,
+.c7-gold-button {
+  background: var(--gold);
+  color: #241a00;
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.c7-new-drop {
+  padding: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.c7-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.c7-nav-item {
+  background: transparent;
+  border: none;
+  color: #bdb6a5;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.c7-nav-item:hover,
+.c7-nav-item.active {
+  color: var(--gold);
+  background: #2b2615;
+}
+
+.c7-nav-item.active {
+  border-left: 3px solid var(--gold);
+}
+
+.c7-active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-left: auto;
+}
+
+.c7-sidebar-bottom {
+  margin-top: auto;
+}
+
+.c7-system-status,
+.c7-admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px;
+  border-top: 1px solid #262626;
+}
+
+.c7-system-status strong {
+  color: #22c58b;
+  margin-left: auto;
+  font-size: 10px;
+}
+
+.c7-admin-profile {
+  background: #201f1f;
+  border: 1px solid #2b2b2b;
+  margin-top: 10px;
+}
+
+.c7-admin-profile > .material-symbols-outlined {
+  color: var(--gold);
+}
+
+.c7-admin-profile strong,
+.c7-admin-profile small {
+  display: block;
+}
+
+.c7-admin-profile small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.c7-logout {
+  background: transparent;
+  border: 1px solid #3c3530;
+  color: #e5e2e1;
+  width: 100%;
+  padding: 11px;
+  margin-top: 12px;
+}
+
+.c7-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.c7-topbar {
+  min-height: 75px;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+
+.c7-search,
+.c7-vault-status,
+.c7-top-actions button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #201f1f;
+  border: 1px solid #303030;
+  border-radius: 4px;
+  padding: 11px 14px;
+  color: #ddd5c5;
+  font-size: 11px;
+}
+
+.c7-green-dot {
+  background: #20c58a;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+
+.c7-muted {
+  color: var(--muted);
+}
+
+.c7-top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.c7-top-actions .c7-gold-button {
+  background: var(--gold);
+  color: #241a00;
+  border: none;
+}
+
+.c7-content {
+  padding: 30px;
+  flex: 1;
+}
+
+.c7-eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.c7-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #302b22;
+  padding-bottom: 24px;
+  margin-bottom: 30px;
+}
+
+.c7-page-heading h1 {
+  font: 800 clamp(34px, 4vw, 56px)/1
+    "Barlow Condensed", sans-serif;
+  letter-spacing: 1px;
+  max-width: 750px;
+  margin: 10px 0;
+}
+
+.c7-page-heading p,
+.c7-panel p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.c7-security {
+  border: 1px solid var(--line);
+  color: var(--gold);
+  padding: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.c7-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.c7-stat {
+  background: #201f1f;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 20px;
+  min-height: 155px;
+}
+
+.c7-stat-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.c7-stat-top .material-symbols-outlined {
+  color: var(--gold);
+}
+
+.c7-stat > strong {
+  display: block;
+  font: 700 36px "Barlow Condensed", sans-serif;
+  margin: 16px 0 9px;
+}
+
+.c7-stat > small {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.c7-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.c7-right-column {
+  display: grid;
+  gap: 22px;
+}
+
+.c7-panel {
+  background: #1b1a1a;
+  border: 1px solid #383126;
+  border-radius: 7px;
+  padding: 22px;
+}
+
+.c7-panel h2 {
+  font: 700 27px/1.1 "Barlow Condensed", sans-serif;
+  letter-spacing: 0.5px;
+  margin: 12px 0;
+}
+
+.c7-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #383126;
+  padding-bottom: 16px;
+  margin-bottom: 10px;
+}
+
+.c7-panel-heading button {
+  background: var(--gold);
+  border: 0;
+  border-radius: 3px;
+  padding: 10px 14px;
+  color: #241a00;
+  font-weight: 700;
+}
+
+.c7-product-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.c7-product {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid #35302a;
+}
+
+.c7-product img {
+  width: 65px;
+  height: 70px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #303030;
+}
+
+.c7-product-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.c7-product-details strong,
+.c7-product-details small,
+.c7-product-price strong,
+.c7-product-price small {
+  display: block;
+}
+
+.c7-product-details strong {
+  font-size: 12px;
+}
+
+.c7-product-details small,
+.c7-product-price small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.c7-product-price {
+  text-align: right;
+}
+
+.c7-product-price strong {
+  color: var(--gold);
+}
+
+.c7-featured,
+.c7-stock-alert {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #101010;
+  padding: 15px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.c7-featured span {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.c7-stock-alert span {
+  color: #ffb4ab;
+  white-space: nowrap;
+}
+
+.c7-empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.c7-empty .material-symbols-outlined {
+  font-size: 40px;
+  color: var(--gold);
+}
+
+.c7-empty h3 {
+  color: var(--text);
+}
+
+.c7-error {
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #411d1d;
+  color: #ffb4ab;
+  border: 1px solid #a64a4a;
+}
+
+.c7-footer {
+  border-top: 1px solid #302b22;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 30px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.c7-footer span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1100px) {
+  .c7-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .c7-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .c7-topbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .c7-admin {
+    display: block;
+  }
+
+  .c7-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .c7-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .c7-sidebar-bottom {
+    display: none;
+  }
+
+  .c7-content {
+    padding: 18px;
+  }
+
+  .c7-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .c7-page-heading {
+    display: block;
+  }
+
+  .c7-security {
+    display: inline-flex;
+  }
+
+  .c7-footer {
+    flex-direction: column;
+  }
+}
+
+
+/* ========================================
+   CLUB 7 ADMIN - ORDER FULFILLMENT
+   SPRINT MODULE 4.1
+======================================== */
+
+.c7-admin {
+  --ord-gold: #d4af37;
+  --ord-border: #383124;
+  --ord-muted: #999999;
+}
+
+/* ========================================
+   GENERAL ORDER LAYOUT
+======================================== */
+
+.c7-ord-page,
+.c7-ord-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.c7-ord-overview {
+  margin-bottom: 25px;
+}
+
+/* ========================================
+   RECENT ORDERS
+======================================== */
+
+.c7-ord-recent-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.c7-ord-recent-item {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ord-border);
+}
+
+.c7-ord-recent-item:last-child {
+  border-bottom: none;
+}
+
+.c7-ord-recent-item > div {
+  min-width: 0;
+}
+
+.c7-ord-recent-item strong {
+  color: #f5f5f5;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.c7-ord-recent-item > strong {
+  color: var(--ord-gold);
+}
+
+.c7-ord-recent-item small {
+  display: block;
+  margin-top: 8px;
+  color: var(--ord-muted);
+  font-size: 11px;
+}
+
+/* ========================================
+   ORDER TOOLBAR
+======================================== */
+
+.c7-ord-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.c7-ord-toolbar h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.c7-ord-toolbar p {
+  color: var(--ord-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.c7-ord-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border: 1px solid var(--ord-gold);
+  background: transparent;
+  color: var(--ord-gold);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.c7-ord-button:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* ========================================
+   SEARCH AND FILTERS
+======================================== */
+
+.c7-ord-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 15px;
+}
+
+.c7-ord-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  background: #111111;
+  border: 1px solid var(--ord-border);
+}
+
+.c7-ord-search .material-symbols-outlined {
+  color: var(--ord-gold);
+  flex-shrink: 0;
+}
+
+.c7-ord-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.c7-ord-search:focus-within {
+  border-color: var(--ord-gold);
+}
+
+.c7-ord-filters select,
+.c7-ord-update-form select,
+.c7-ord-update-form input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 14px;
+  background: #101010;
+  border: 1px solid var(--ord-border);
+  color: #f5f5f5;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  color-scheme: dark;
+}
+
+.c7-ord-filters select:focus,
+.c7-ord-update-form select:focus,
+.c7-ord-update-form input:focus {
+  border-color: var(--ord-gold);
+}
+
+.c7-ord-result-count {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ord-muted);
+}
+
+/* ========================================
+   SUCCESS MESSAGE
+======================================== */
+
+.c7-ord-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(34, 197, 94, 0.07);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  padding: 15px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   INDIVIDUAL ORDER CARD
+======================================== */
+
+.c7-ord-card {
+  padding: 25px;
+  background: #151515;
+  border: 1px solid var(--ord-border);
+  min-width: 0;
+}
+
+.c7-ord-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ord-border);
+}
+
+.c7-ord-card-header > div {
+  min-width: 0;
+}
+
+.c7-ord-card-header small {
+  color: var(--ord-gold);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.c7-ord-card-header h3 {
+  color: #ffffff;
+  font-size: 19px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.c7-ord-card-header p {
+  font-size: 12px;
+  color: var(--ord-muted);
+  margin: 0;
+}
+
+/* ========================================
+   ORDER STATUS BADGES
+======================================== */
+
+.c7-ord-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 8px 12px;
+  background: #252525;
+  border: 1px solid #444444;
+  color: #aaaaaa;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.c7-ord-status-dot {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.c7-ord-status-pending {
+  color: #eab308;
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.25);
+}
+
+.c7-ord-status-confirmed {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.08);
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+.c7-ord-status-processing {
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.08);
+  border-color: rgba(192, 132, 252, 0.25);
+}
+
+.c7-ord-status-shipped {
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.25);
+}
+
+.c7-ord-status-delivered {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+.c7-ord-status-cancelled {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.25);
+}
+
+/* ========================================
+   ORDER SUMMARY
+======================================== */
+
+.c7-ord-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding: 25px 0;
+}
+
+.c7-ord-summary-grid > div {
+  min-width: 0;
+}
+
+.c7-ord-summary-grid small {
+  display: block;
+  color: var(--ord-muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.c7-ord-summary-grid strong {
+  font-size: 14px;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.c7-ord-summary-grid p {
+  font-size: 12px;
+  color: var(--ord-muted);
+  line-height: 1.7;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.c7-ord-summary-grid .c7-ord-total {
+  color: var(--ord-gold);
+  font-size: 23px;
+}
+
+.c7-ord-summary-grid .c7-ord-payment-paid {
+  color: #4ade80;
+  text-transform: capitalize;
+}
+
+.c7-ord-summary-grid .c7-ord-payment-pending {
+  color: #eab308;
+  text-transform: capitalize;
+}
+
+/* ========================================
+   VIEW ORDER DETAILS
+======================================== */
+
+.c7-ord-details-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  background: #111111;
+  border: 1px solid var(--ord-border);
+  color: var(--ord-gold);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.c7-ord-details-toggle:hover {
+  border-color: var(--ord-gold);
+}
+
+.c7-ord-expanded {
+  margin-top: 18px;
+  padding: 20px;
+  background: #101010;
+  border: 1px solid var(--ord-border);
+}
+
+.c7-ord-expanded h4 {
+  color: var(--ord-gold);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin: 0 0 20px;
+}
+
+/* ========================================
+   ORDER PRODUCT LIST
+======================================== */
+
+.c7-ord-product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ord-border);
+}
+
+.c7-ord-product img,
+.c7-ord-placeholder {
+  width: 70px;
+  height: 80px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.c7-ord-placeholder {
+  display: grid;
+  place-items: center;
+  background: #222222;
+  color: var(--ord-gold);
+}
+
+.c7-ord-product > div:not(.c7-ord-placeholder) {
+  flex: 1;
+  min-width: 0;
+}
+
+.c7-ord-product strong {
+  color: #ffffff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.c7-ord-product > strong {
+  color: var(--ord-gold);
+}
+
+.c7-ord-product small {
+  display: block;
+  color: var(--ord-muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.c7-ord-product p {
+  color: #aaaaaa;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+/* ========================================
+   DELIVERY INFORMATION
+======================================== */
+
+.c7-ord-address {
+  margin-top: 20px;
+  padding: 20px;
+  background: #171717;
+  border: 1px solid var(--ord-border);
+  overflow-wrap: anywhere;
+}
+
+.c7-ord-address strong {
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.c7-ord-address p {
+  color: #aaaaaa;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 5px 0;
+}
+
+/* ========================================
+   PRICE BREAKDOWN
+======================================== */
+
+.c7-ord-price-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 20px;
+}
+
+.c7-ord-price-details > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 13px;
+  color: #aaaaaa;
+}
+
+.c7-ord-price-details strong {
+  color: #ffffff;
+}
+
+.c7-ord-price-details > div:last-child {
+  border-top: 1px solid var(--ord-border);
+  padding-top: 15px;
+}
+
+.c7-ord-price-details > div:last-child strong {
+  color: var(--ord-gold);
+  font-size: 18px;
+}
+
+/* ========================================
+   SHIPMENT TRACKING DISPLAY
+======================================== */
+
+.c7-ord-tracking-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid var(--ord-border);
+  background: #101010;
+  color: #aaaaaa;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.c7-ord-tracking-display .material-symbols-outlined,
+.c7-ord-tracking-display strong {
+  color: var(--ord-gold);
+}
+
+/* ========================================
+   ORDER UPDATE FORM
+======================================== */
+
+.c7-ord-update-form {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    auto;
+  align-items: end;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.c7-ord-update-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ord-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.c7-ord-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 12px 20px;
+  background: var(--ord-gold);
+  border: 1px solid var(--ord-gold);
+  color: #111111;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.c7-ord-save:hover:not(:disabled) {
+  background: #f0cb50;
+}
+
+.c7-ord-save:disabled,
+.c7-ord-button:disabled,
+.c7-ord-update-form input:disabled,
+.c7-ord-update-form select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   COMPLETED AND CANCELLED ORDERS
+======================================== */
+
+.c7-ord-terminal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  color: #aaaaaa;
+  border: 1px solid var(--ord-border);
+  background: #101010;
+  font-size: 12px;
+}
+
+.c7-ord-terminal .material-symbols-outlined {
+  color: var(--ord-gold);
+}
+
+.c7-ord-email-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999999;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+.c7-ord-email-note .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.c7-ord-page button:focus-visible,
+.c7-ord-overview button:focus-visible {
+  outline: 2px solid var(--ord-gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1200px) {
+  .c7-ord-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c7-ord-update-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c7-ord-save {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .c7-ord-filters,
+  .c7-ord-summary-grid,
+  .c7-ord-update-form {
+    grid-template-columns: 1fr;
+  }
+
+  .c7-ord-recent-item {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .c7-ord-recent-item > div {
+    grid-column: 1 / -1;
+  }
+
+  .c7-ord-card {
+    padding: 16px;
+  }
+
+  .c7-ord-expanded {
+    padding: 14px;
+  }
+
+  .c7-ord-card-header h3 {
+    font-size: 15px;
+  }
+
+  .c7-ord-toolbar h2 {
+    font-size: 23px;
+  }
+
+  .c7-ord-product {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .c7-ord-product img,
+  .c7-ord-placeholder {
+    width: 55px;
+    height: 65px;
+  }
+
+  .c7-ord-button {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c7-ord-page *,
+  .c7-ord-overview * {
+    transition: none;
+  }
+}
+
+/* ========================================
+   END OF ADMIN ORDER FULFILLMENT
+======================================== */

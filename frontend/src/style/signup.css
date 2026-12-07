@@ -1,0 +1,59 @@
+.signup-grid .panel-meta{margin-bottom:105px}
+.signup-password-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:7px 0 0}
+.signup-password-row>div{display:flex;flex-direction:column;gap:9px;min-width:0}
+.signup-password-row label{color:#ccc;font-size:9px;font-weight:700;letter-spacing:.7px}
+.signup-password-row input{width:100%;min-width:0;padding:12px 9px;background:#303030;border:1px solid #3b3b3b;outline:none;color:#fff;font-size:10px}
+.signup-password-row input:focus{border-color:#f3ca42}
+.signup-password-row input::placeholder{color:#888}
+.password-hint{display:flex;justify-content:space-between;gap:8px;margin:0 0 5px;color:#f3ca42;font-size:8px;font-weight:700;letter-spacing:.5px}
+.password-hint small{color:#888;font-weight:400}
+.membership-options{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.membership-option{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#292929;border:1px solid #454545;color:#bbb;font-size:8px;letter-spacing:.5px;cursor:pointer}
+.membership-option input{accent-color:#f3ca42}
+.membership-option:has(input:checked){border-color:#f3ca42;color:#f3ca42}
+.signup-form .check-row{margin:5px 0;font-size:9px}
+.signup-register{margin-top:18px}
+@media(max-width:900px){.signup-grid .panel-meta{margin-bottom:75px}}
+@media(max-width:600px){.signup-password-row{grid-template-columns:1fr}.signup-grid .panel-meta{margin-bottom:65px}}
+
+
+
+/* ========================================
+   SIGNUP PASSWORD VISIBILITY
+======================================== */
+
+.signup-password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.signup-password-wrapper input {
+  width: 100%;
+  padding-right: 65px !important;
+  box-sizing: border-box;
+}
+
+.signup-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #d4af37;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.signup-password-toggle:hover {
+  color: #ffffff;
+}
+
+.signup-password-toggle:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+

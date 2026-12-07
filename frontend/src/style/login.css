@@ -1,0 +1,203 @@
+.club-page{width:96%;max-width:1440px;margin:24px auto;background:#0b0b0b;color:#eee;overflow:hidden}
+.club-announcement{height:25px;text-align:center;padding:7px;background:#101010;color:#d8b33c;font-size:8px;letter-spacing:1.7px}
+.club-header{min-height:62px;padding:14px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d1d1d}
+.club-logo{display:inline-flex;align-items:center;gap:9px;color:#f3ca42;text-decoration:none;font:900 20px 'Barlow Condensed',sans-serif;letter-spacing:2px}
+.club-logo-mark{border:1px solid #8b722b;padding:3px 8px}
+.club-header-actions{display:flex;align-items:center;gap:20px;color:#f3ca42;font-size:13px}
+.vip-label{border:1px solid #333;padding:8px 12px;font-size:8px;letter-spacing:1px}
+.club-kicker{display:flex;justify-content:space-between;padding:20px 30px;color:#d6b43e;font-size:8px;font-weight:700;letter-spacing:1.2px}
+.club-main{padding:42px 30px 0}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.welcome-panel{min-height:540px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 70% 20%,#64552d1a,transparent 55%),linear-gradient(120deg,#171717,#101010);border:1px solid #292929}
+.welcome-inner{padding:32px}
+.panel-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:90px;color:#b99a3b;font-size:9px;font-weight:700;letter-spacing:1px}
+.outline-tag{padding:5px 8px;border:1px solid #79632d;color:#f3ca42}
+.eyebrow{color:#f3ca42;font-size:9px;font-weight:700;letter-spacing:1.3px}
+.welcome-copy h1{margin:10px 0 0;font:900 clamp(34px,4vw,52px)/.98 'Barlow Condensed',sans-serif}
+.welcome-copy h1 em{color:#f3ca42;font-style:normal}
+.welcome-copy h3{margin:12px 0;color:#f3ca42;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:1.5px}
+.welcome-copy p{max-width:560px;color:#999;font-size:11px;line-height:1.8}
+.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+.benefit-grid>div{padding:13px;background:#090909b8;border:1px solid #222}
+.benefit-grid b{color:#ddd;font-size:9px;letter-spacing:.4px}
+.benefit-grid p{margin:7px 0 0;color:#888;font-size:9px;line-height:1.6}
+.panel-quote{padding:19px 28px;display:flex;justify-content:space-between;gap:10px;background:#101010;border-top:1px solid #292929;color:#999;font-size:10px;font-style:italic}
+.panel-quote b{color:#f3ca42;font-size:8px;font-style:normal}
+.auth-card{padding:30px;background:#202020;border:1px solid #514426;box-shadow:0 0 14px #f3ca4210}
+.card-meta{display:flex;justify-content:space-between;color:#f3ca42;font-size:9px;font-weight:700;letter-spacing:1px}
+.card-meta small{color:#999;font-size:8px}
+.auth-card h2{margin:17px 0 7px;font:800 30px 'Barlow Condensed',sans-serif}
+.card-description{color:#999;font-size:10px;line-height:1.7}
+.social-row{display:flex;gap:10px;margin-top:20px}
+.social-row button{flex:1;padding:11px;background:#303030;border:1px solid #3b3b3b;color:#eee;font-size:9px}
+.social-row button:disabled{opacity:.85;cursor:not-allowed}
+.form-divider{margin:24px 0;border-bottom:1px solid #3b3b3b;text-align:center;line-height:0}
+.form-divider span{padding:0 12px;background:#202020;color:#999;font-size:8px;letter-spacing:1.3px}
+.auth-form{display:flex;flex-direction:column;gap:10px}
+.auth-form>label:not(.check-row),.password-heading label{color:#ccc;font-size:9px;font-weight:700;letter-spacing:.8px}
+.auth-form>input{width:100%;padding:14px;background:#303030;border:1px solid #3b3b3b;outline:none;color:#fff;font-size:11px}
+.auth-form input:focus{border-color:#f3ca42}
+.auth-form input::placeholder{color:#888}
+.password-heading{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.text-action{padding:0;border:0;background:none;color:#f3ca42;font-size:9px;cursor:pointer}
+.check-row{display:flex;align-items:flex-start;gap:9px;margin:10px 0;color:#bbb;font-size:10px;line-height:1.5;cursor:pointer}
+.check-row input{accent-color:#f3ca42;margin-top:2px}
+.gold-button{width:100%;padding:17px 12px;border:0;background:#f3ca42;color:#111;font-size:11px;font-weight:900;letter-spacing:1.8px;cursor:pointer}
+.gold-button:hover{background:#ffdf70}.gold-button:disabled{opacity:.7;cursor:wait}
+.register-block{margin-top:38px;text-align:center}
+.register-block p{margin:0 0 13px;color:#888;font-size:12px}
+.register-block a{color:#f3ca42;font-size:10px;font-weight:800;letter-spacing:1px;text-decoration:none}
+.register-block a:hover{color:#ffe078}
+.security-line{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:14px;border-top:1px solid #383838;color:#888;font-size:8px}
+.form-message{margin:4px 0;font-size:10px;line-height:1.5}.error-message{color:#ff9a9a}.success-message{color:#a9d9a2}
+.service-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0 55px}
+.service-item{display:flex;gap:10px;align-items:flex-start}
+.service-item>span{min-width:34px;height:34px;display:grid;place-items:center;border:1px solid #5b4a22;color:#f3ca42}
+.service-item b{font-size:9px}.service-item p{margin:6px 0;color:#888;font-size:8px;line-height:1.5}
+.newsletter{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-bottom:65px;padding:34px;background:#272727}
+.newsletter>div>span{color:#f3ca42;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.newsletter h2{margin:10px 0 6px;font:800 31px 'Barlow Condensed',sans-serif}
+.newsletter p{margin:0;color:#999;font-size:9px}
+.newsletter form{display:flex;min-width:38%;gap:8px}
+.newsletter input{flex:1;min-width:0;padding:13px;background:#111;border:1px solid #444;color:#fff;font-size:9px}
+.newsletter button{padding:12px 17px;border:0;background:#f3ca42;color:#111;font-size:9px;font-weight:800;cursor:pointer}
+.club-footer{padding:38px 30px 20px;border-top:1px solid #202020}
+.footer-columns{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+.footer-columns>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.footer-columns p{max-width:260px;color:#888;font-size:9px;line-height:1.8}
+.footer-columns b{color:#ddd;font-size:9px}
+.footer-columns a:not(.club-logo){color:#999;text-decoration:none;font-size:9px}
+.footer-columns a:hover{color:#f3ca42}
+.footer-watermark{margin-top:65px;overflow:hidden;text-align:center;white-space:nowrap;color:#ffffff0d;font:900 clamp(70px,14vw,175px)/1 'Barlow Condensed',sans-serif;letter-spacing:7px}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid #222;color:#888;font-size:8px}
+@media(max-width:900px){.auth-grid{grid-template-columns:1fr}.welcome-panel{min-height:480px}.service-strip{grid-template-columns:1fr 1fr}.newsletter{flex-direction:column;align-items:flex-start}.newsletter form{width:100%}.footer-columns{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.club-page{width:100%;margin:0}.club-header{padding:13px 15px}.club-kicker{padding:17px 15px;font-size:7px;gap:10px}.club-main{padding:25px 12px 0}.welcome-inner{padding:22px}.panel-meta{margin-bottom:65px}.welcome-copy h1{font-size:37px}.auth-card{padding:22px 17px}.security-line{flex-direction:column}.service-strip{grid-template-columns:1fr 1fr;gap:18px 10px}.newsletter{padding:24px 18px}.newsletter h2{font-size:26px}.newsletter form{flex-direction:column}.newsletter button{padding:13px}.club-footer{padding:28px 17px 18px}.footer-columns{grid-template-columns:1fr 1fr;gap:25px 14px}.footer-watermark{font-size:65px}.footer-bottom{flex-direction:column}}
+.create-account-link {
+  display: inline-block;
+  color: #f3ca42;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.create-account-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+
+
+/* ========================================
+   LOGIN PASSWORD VISIBILITY
+======================================== */
+
+.login-password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.login-password-wrapper input {
+  width: 100%;
+  padding-right: 65px !important;
+  box-sizing: border-box;
+}
+
+.login-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #d4af37;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.login-password-toggle:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.login-password-toggle:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   LOGIN SUCCESS NOTIFICATION
+======================================== */
+
+.login-success-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid rgba(101, 201, 139, 0.35);
+  background: rgba(101, 201, 139, 0.08);
+  color: #65c98b;
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 4px;
+}
+
+.login-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #65c98b;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.login-success-content {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.login-notice-close {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: #65c98b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.login-notice-close:hover {
+  color: #ffffff;
+}
+
+.login-notice-close:focus-visible {
+  outline: 2px solid #65c98b;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   DISABLED LOGIN CONTROLS
+======================================== */
+
+.login-password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login-password-wrapper input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.check-row input:disabled {
+  cursor: not-allowed;
+}

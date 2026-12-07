@@ -1,0 +1,64 @@
+/* ========================================
+   CLUB 7 GLOBAL CUSTOMER LAYOUT
+======================================== */
+
+.club7-customer-layout {
+  width: 100%;
+  min-width: 0;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #070707;
+  color: #f4f1e9;
+
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ========================================
+   GLOBAL HEADER POSITION
+======================================== */
+
+.club7-customer-layout > .club7-header-wrapper {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   DYNAMIC CUSTOMER PAGE CONTENT
+======================================== */
+
+.club7-customer-layout > .club7-customer-content {
+  width: 100%;
+  min-width: 0;
+
+  flex: 1 0 auto;
+}
+
+/* ========================================
+   GLOBAL FOOTER POSITION
+======================================== */
+
+.club7-customer-layout > .club7-footer-wrapper {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE LAYOUT
+======================================== */
+
+@media (max-width: 600px) {
+
+  .club7-customer-layout {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .club7-customer-layout > .club7-customer-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+}

@@ -1,0 +1,532 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   CLUB 7 GLOBAL FOOTER VARIABLES
+======================================== */
+
+.club7-footer-wrapper {
+  --c7-footer-gold: #d6ad35;
+  --c7-footer-gold-light: #f0cf62;
+  --c7-footer-background: #101010;
+  --c7-footer-white: #f4f1e9;
+  --c7-footer-muted: #999999;
+  --c7-footer-border: #292929;
+
+  width: 100%;
+  position: relative;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--c7-footer-background);
+  color: var(--c7-footer-white);
+
+  border-top: 1px solid var(--c7-footer-border);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   FOOTER STYLE ISOLATION
+======================================== */
+
+.club7-footer-wrapper,
+.club7-footer-wrapper * {
+  box-sizing: border-box;
+}
+
+.club7-footer-wrapper a {
+  text-decoration: none;
+}
+
+.club7-footer-wrapper h3,
+.club7-footer-wrapper p,
+.club7-footer-wrapper ul {
+  margin: 0;
+}
+
+/* ========================================
+   MAIN FOOTER CONTAINER
+======================================== */
+
+.club7-footer-wrapper .club7-footer-container {
+  width: 100%;
+
+  margin: 0 auto;
+  padding: 45px 5% 15px;
+}
+
+/* ========================================
+   FOOTER COLUMN LAYOUT
+======================================== */
+
+.club7-footer-wrapper .club7-footer-columns {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.7fr)
+    repeat(3, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 45px;
+}
+
+/* ========================================
+   CLUB 7 BRAND SECTION
+======================================== */
+
+.club7-footer-wrapper .club7-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+}
+
+/* ========================================
+   CLUB 7 FOOTER LOGO
+======================================== */
+
+.club7-footer-wrapper .club7-footer-logo {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--c7-footer-white);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: 0.5px;
+
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ========================================
+   LOGO NUMBER SEVEN
+======================================== */
+
+.club7-footer-wrapper .club7-footer-seven {
+  width: 27px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--c7-footer-gold);
+
+  color: var(--c7-footer-gold);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ========================================
+   CLUB 7 BRAND NAME
+======================================== */
+
+.club7-footer-wrapper .club7-footer-brand-name {
+  display: block;
+
+  color: var(--c7-footer-white);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: inherit;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: 0.5px;
+}
+
+.club7-footer-wrapper .club7-footer-brand-name small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--c7-footer-white);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 7px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 3px;
+}
+
+/* ========================================
+   BRAND DESCRIPTION
+======================================== */
+
+.club7-footer-wrapper .club7-footer-description {
+  max-width: 260px;
+
+  margin-top: 16px;
+
+  color: var(--c7-footer-muted);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* ========================================
+   BRAND TAGLINE
+======================================== */
+
+.club7-footer-wrapper .club7-footer-tagline {
+  display: block;
+
+  margin-top: 20px;
+
+  color: var(--c7-footer-gold);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+/* ========================================
+   FOOTER NAVIGATION COLUMNS
+======================================== */
+
+.club7-footer-wrapper .club7-footer-column {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 16px;
+}
+
+/* ========================================
+   FOOTER COLUMN HEADINGS
+======================================== */
+
+.club7-footer-wrapper .club7-footer-column-title {
+  margin: 0;
+  padding: 0;
+
+  color: var(--c7-footer-gold);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+/* ========================================
+   FOOTER NAVIGATION LISTS
+======================================== */
+
+.club7-footer-wrapper .club7-footer-links {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.club7-footer-wrapper .club7-footer-links li {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* ========================================
+   FOOTER NAVIGATION LINKS
+======================================== */
+
+.club7-footer-wrapper .club7-footer-link {
+  display: inline-block;
+
+  padding: 2px 0;
+
+  color: #aaaaaa;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+
+  text-decoration: none;
+  text-transform: none;
+
+  transition: color 0.2s ease;
+}
+
+/* ========================================
+   FOOTER LINK HOVER EFFECT
+======================================== */
+
+.club7-footer-wrapper .club7-footer-link:hover {
+  color: var(--c7-footer-gold);
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.club7-footer-wrapper a:focus-visible {
+  outline: 2px solid var(--c7-footer-gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   LARGE CLUB 7 WATERMARK
+======================================== */
+
+.club7-footer-wrapper .club7-footer-watermark {
+  width: 100%;
+
+  margin-top: 45px;
+  padding: 8px 0;
+
+  overflow: hidden;
+
+  color: rgba(214, 173, 53, 0.35);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(65px, 15vw, 190px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -5px;
+
+  text-align: left;
+  white-space: nowrap;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ========================================
+   FOOTER BOTTOM SECTION
+======================================== */
+
+.club7-footer-wrapper .club7-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 30px;
+  padding-top: 15px;
+
+  border-top: 1px solid var(--c7-footer-border);
+}
+
+/* ========================================
+   COPYRIGHT TEXT
+======================================== */
+
+.club7-footer-wrapper .club7-footer-copyright {
+  margin: 0;
+
+  color: #999999;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ========================================
+   FOOTER SIGNATURE
+======================================== */
+
+.club7-footer-wrapper .club7-footer-signature {
+  margin: 0;
+
+  color: #999999;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 1px;
+
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   TABLET RESPONSIVE FOOTER
+======================================== */
+
+@media (max-width: 900px) {
+
+  .club7-footer-wrapper .club7-footer-container {
+    padding: 40px 4% 15px;
+  }
+
+  .club7-footer-wrapper .club7-footer-columns {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+  }
+
+  .club7-footer-wrapper .club7-footer-column-title {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+
+  .club7-footer-wrapper .club7-footer-watermark {
+    margin-top: 40px;
+    font-size: 16vw;
+    letter-spacing: -3px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE FOOTER
+======================================== */
+
+@media (max-width: 600px) {
+
+  .club7-footer-wrapper .club7-footer-container {
+    padding: 35px 5% 20px;
+  }
+
+  .club7-footer-wrapper .club7-footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px 20px;
+  }
+
+  .club7-footer-wrapper .club7-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .club7-footer-wrapper .club7-footer-logo {
+    font-size: 16px;
+  }
+
+  .club7-footer-wrapper .club7-footer-seven {
+    width: 25px;
+    height: 27px;
+
+    font-size: 22px;
+  }
+
+  .club7-footer-wrapper .club7-footer-brand-name small {
+    font-size: 6px;
+    letter-spacing: 2.5px;
+  }
+
+  .club7-footer-wrapper .club7-footer-description {
+    max-width: 300px;
+
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .club7-footer-wrapper .club7-footer-tagline {
+    margin-top: 15px;
+    font-size: 8px;
+  }
+
+  .club7-footer-wrapper .club7-footer-column {
+    gap: 12px;
+  }
+
+  .club7-footer-wrapper .club7-footer-column-title {
+    font-size: 10px;
+  }
+
+  .club7-footer-wrapper .club7-footer-links {
+    gap: 9px;
+  }
+
+  .club7-footer-wrapper .club7-footer-link {
+    padding: 4px 0;
+    font-size: 11px;
+  }
+
+  .club7-footer-wrapper .club7-footer-watermark {
+    margin-top: 35px;
+
+    font-size: 17vw;
+    line-height: 0.9;
+    letter-spacing: -2px;
+  }
+
+  .club7-footer-wrapper .club7-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    margin-top: 20px;
+    padding-top: 15px;
+  }
+
+  .club7-footer-wrapper .club7-footer-copyright {
+    font-size: 9px;
+  }
+
+  .club7-footer-wrapper .club7-footer-signature {
+    font-size: 8px;
+    text-align: left;
+  }
+
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 380px) {
+
+  .club7-footer-wrapper .club7-footer-columns {
+    gap: 25px 15px;
+  }
+
+  .club7-footer-wrapper .club7-footer-column-title {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .club7-footer-wrapper .club7-footer-link {
+    font-size: 10px;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .club7-footer-wrapper *,
+  .club7-footer-wrapper *::before,
+  .club7-footer-wrapper *::after {
+    transition: none;
+    animation: none;
+  }
+
+}

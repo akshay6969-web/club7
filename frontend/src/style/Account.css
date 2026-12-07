@@ -1,0 +1,1742 @@
+/* ========================================
+   CLUB 7 - CUSTOMER ACCOUNT PAGE
+======================================== */
+
+.account-page {
+  --account-bg: #0a0a0a;
+  --account-surface: #141414;
+  --account-surface-light: #1b1b1b;
+  --account-gold: #c9a45c;
+  --account-gold-light: #e4c98e;
+  --account-border: #2c2c2c;
+  --account-text: #f4f4f4;
+  --account-muted: #a0a0a0;
+  --account-green: #81c49a;
+
+  min-height: 100vh;
+  background: var(--account-bg);
+  color: var(--account-text);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+  color-scheme: dark;
+}
+
+.account-page *,
+.account-page *::before,
+.account-page *::after {
+  box-sizing: border-box;
+}
+
+.account-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.account-page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.account-page a:focus-visible,
+.account-page button:focus-visible {
+  outline: 2px solid var(--account-gold-light);
+  outline-offset: 5px;
+}
+
+.account-page h1,
+.account-page h2,
+.account-page h3,
+.account-page p {
+  margin: 0;
+}
+
+.account-page .account-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+  font-weight: normal;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.account-page .account-header {
+  min-height: 80px;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #0d0d0d;
+  border-bottom: 1px solid var(--account-border);
+}
+
+.account-page .account-brand {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.account-page .account-brand span {
+  color: var(--account-gold);
+}
+
+.account-page .account-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.account-page .account-header-nav a {
+  position: relative;
+  padding: 10px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--account-muted);
+  transition: color 0.2s ease;
+}
+
+.account-page .account-header-nav a:hover,
+.account-page .account-header-nav .account-nav-active {
+  color: var(--account-gold);
+}
+
+.account-page .account-nav-active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--account-gold);
+}
+
+.account-page .account-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-page .account-header-actions a,
+.account-page .account-header-actions button {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--account-text);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.account-page .account-header-actions a:hover,
+.account-page .account-header-actions button:hover {
+  color: var(--account-gold);
+  background: #1d1912;
+  border-color: #55452b;
+}
+
+/* ========================================
+   MAIN PAGE
+======================================== */
+
+.account-page .account-main {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 35px 30px 80px;
+}
+
+.account-page .account-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+  color: var(--account-muted);
+  font-size: 12px;
+}
+
+.account-page .account-breadcrumb a:hover {
+  color: var(--account-gold);
+}
+
+.account-page .account-breadcrumb .account-icon {
+  font-size: 17px;
+}
+
+.account-page .account-breadcrumb > span:last-child {
+  color: var(--account-gold);
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.account-page .account-hero {
+  margin-bottom: 40px;
+}
+
+.account-page .account-eyebrow {
+  display: block;
+  color: var(--account-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.account-page .account-hero h1 {
+  margin: 12px 0;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.account-page .account-hero h1 span {
+  color: var(--account-gold);
+}
+
+.account-page .account-hero p {
+  color: var(--account-muted);
+  font-size: 15px;
+}
+
+/* ========================================
+   MEMBER BANNER
+======================================== */
+
+.account-page .account-member-banner {
+  --tier-color: #c9a45c;
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 35px;
+  margin-bottom: 55px;
+
+  background: linear-gradient(
+    120deg,
+    #211c13 0%,
+    #151515 55%,
+    #101010 100%
+  );
+
+  border: 1px solid #57472c;
+  border-left: 3px solid var(--tier-color);
+  border-radius: 8px;
+}
+
+/* STANDARD MEMBERSHIP */
+
+.account-page .account-tier-standard {
+  --tier-color: #c9a45c;
+}
+
+/* GOLD MEMBERSHIP */
+
+.account-page .account-tier-gold {
+  --tier-color: #f0c96a;
+
+  background: linear-gradient(
+    120deg,
+    #332610,
+    #1a1813 55%,
+    #101010
+  );
+}
+
+/* ELITE MEMBERSHIP */
+
+.account-page .account-tier-elite {
+  --tier-color: #d7dce5;
+
+  background: linear-gradient(
+    120deg,
+    #292d35,
+    #191b20 55%,
+    #101010
+  );
+}
+
+.account-page .account-avatar {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff08;
+  border: 1px solid var(--tier-color);
+  border-radius: 50%;
+  color: var(--tier-color);
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.account-page .account-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-page .account-member-info h2 {
+  margin: 7px 0 4px;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.account-page .account-member-info p {
+  color: var(--account-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.account-page .account-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--account-green);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.account-page .account-verified .account-icon {
+  font-size: 18px;
+}
+
+/* MEMBERSHIP BADGE */
+
+.account-page .account-membership-badge {
+  min-width: 190px;
+  padding: 20px 0 20px 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+
+  border-left: 1px solid #ffffff18;
+  color: var(--tier-color);
+  text-align: center;
+}
+
+.account-page .account-membership-badge .account-icon {
+  font-size: 42px;
+}
+
+.account-page .account-membership-badge > span:not(.account-icon) {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.account-page .account-membership-badge small {
+  color: var(--account-muted);
+  font-size: 11px;
+}
+
+/* ========================================
+   ACCOUNT DASHBOARD
+======================================== */
+
+.account-page .account-dashboard {
+  margin-bottom: 48px;
+}
+
+.account-page .account-section-heading {
+  margin-bottom: 24px;
+}
+
+.account-page .account-section-heading h2 {
+  margin-top: 7px;
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.account-page .account-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.account-page .account-card {
+  min-width: 0;
+  min-height: 220px;
+  padding: 26px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--account-surface);
+  border: 1px solid var(--account-border);
+  border-radius: 6px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.account-page .account-card:hover {
+  transform: translateY(-4px);
+  background: #191711;
+  border-color: var(--account-gold);
+  box-shadow: 0 8px 25px #00000040;
+}
+
+.account-page .account-card-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #c9a45c12;
+  border: 1px solid #c9a45c30;
+  border-radius: 5px;
+  color: var(--account-gold);
+}
+
+.account-page .account-card-icon .account-icon {
+  font-size: 27px;
+}
+
+.account-page .account-card h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.account-page .account-card p {
+  margin-bottom: 24px;
+  color: var(--account-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.account-page .account-card-action {
+  margin-top: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  color: var(--account-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.account-page .account-card-action .account-icon {
+  font-size: 19px;
+  transition: transform 0.2s ease;
+}
+
+.account-page .account-card:hover
+.account-card-action .account-icon {
+  transform: translateX(4px);
+}
+
+/* ========================================
+   ACCOUNT PANELS
+======================================== */
+
+.account-page .account-panel {
+  padding: 30px;
+  margin-bottom: 25px;
+
+  background: var(--account-surface);
+  border: 1px solid var(--account-border);
+  border-radius: 6px;
+
+  scroll-margin-top: 25px;
+}
+
+.account-page .account-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+
+  border-bottom: 1px solid var(--account-border);
+}
+
+.account-page .account-panel-heading > .account-icon {
+  color: var(--account-gold);
+  font-size: 30px;
+}
+
+.account-page .account-panel-heading h2 {
+  margin-bottom: 4px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.account-page .account-panel-heading p {
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+.account-page .account-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.account-page .account-detail {
+  min-width: 0;
+  padding: 18px;
+  background: #101010;
+  border: 1px solid #272727;
+  border-radius: 4px;
+}
+
+.account-page .account-detail dt {
+  margin-bottom: 8px;
+  color: var(--account-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.account-page .account-detail dd {
+  margin: 0;
+  color: var(--account-text);
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.account-page .account-panel-note {
+  margin-top: 22px;
+  color: var(--account-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.account-page .account-empty {
+  padding: 42px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  background: #101010;
+  border: 1px dashed #3b352a;
+  border-radius: 5px;
+
+  text-align: center;
+}
+
+.account-page .account-empty .account-icon {
+  margin-bottom: 6px;
+  color: var(--account-gold);
+  font-size: 42px;
+}
+
+.account-page .account-empty h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.account-page .account-empty p {
+  max-width: 350px;
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+/* ========================================
+   SAVED ADDRESSES
+======================================== */
+
+.account-page .account-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.account-page .account-address-card {
+  min-width: 0;
+  padding: 22px;
+  background: #101010;
+  border: 1px solid #343434;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.account-page .account-address-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.account-page .account-address-label {
+  color: var(--account-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.account-page .account-default-badge {
+  padding: 4px 9px;
+  background: #c9a45c15;
+  border: 1px solid #c9a45c40;
+  border-radius: 3px;
+  color: var(--account-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.account-page .account-address-card h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.account-page .account-address-card p {
+  margin-bottom: 4px;
+  color: var(--account-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   CURRENT MEMBERSHIP
+======================================== */
+
+.account-page .account-membership-display {
+  padding: 36px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #241e13,
+    #131313 75%
+  );
+
+  border: 1px solid #57472c;
+  border-radius: 5px;
+
+  text-align: center;
+}
+
+.account-page .account-membership-display .account-icon {
+  color: var(--account-gold);
+  font-size: 50px;
+}
+
+.account-page .account-membership-display h3 {
+  color: var(--account-gold);
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.account-page .account-membership-display p {
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+/* ========================================
+   ACCOUNT SECURITY
+======================================== */
+
+.account-page .account-security-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 0;
+}
+
+.account-page .account-security-row + .account-security-row {
+  border-top: 1px solid var(--account-border);
+}
+
+.account-page .account-security-row > div {
+  min-width: 0;
+}
+
+.account-page .account-security-row h3 {
+  margin-bottom: 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.account-page .account-security-row p {
+  color: var(--account-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.account-page .account-security-status {
+  flex-shrink: 0;
+  padding: 6px 12px;
+
+  background: #ffffff08;
+  border: 1px solid #ffffff25;
+  border-radius: 4px;
+
+  color: var(--account-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.account-page .account-security-row > .account-icon {
+  color: var(--account-gold);
+}
+
+/* ========================================
+   LOADING AND ERROR STATES
+======================================== */
+
+.account-page .account-state {
+  min-height: 260px;
+  padding: 40px 20px;
+  margin-bottom: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  background: var(--account-surface);
+  border: 1px solid var(--account-border);
+  border-radius: 6px;
+
+  text-align: center;
+}
+
+.account-page .account-state h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.account-page .account-state p {
+  max-width: 450px;
+  color: var(--account-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.account-page .account-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #c9a45c20;
+  border-top-color: var(--account-gold);
+  border-radius: 50%;
+
+  animation: club7-account-spin 0.8s linear infinite;
+}
+
+@keyframes club7-account-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.account-page .account-error {
+  border-color: #6b3434;
+}
+
+.account-page .account-error > .account-icon {
+  color: #f08b8b;
+  font-size: 38px;
+}
+
+/* ========================================
+   PRIMARY BUTTON
+======================================== */
+
+.account-page .account-primary-button {
+  min-height: 46px;
+  padding: 12px 25px;
+  margin-top: 8px;
+
+  background: var(--account-gold);
+  border: 1px solid var(--account-gold);
+  border-radius: 3px;
+
+  color: #101010;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.account-page .account-primary-button:hover {
+  background: var(--account-gold-light);
+  border-color: var(--account-gold-light);
+}
+
+/* ========================================
+   BOTTOM ACTIONS
+======================================== */
+
+.account-page .account-bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.account-page .account-outline-button,
+.account-page .account-logout-button {
+  min-height: 50px;
+  padding: 14px 25px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border-radius: 3px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.account-page .account-outline-button {
+  background: transparent;
+  border: 1px solid #66512c;
+  color: var(--account-gold);
+}
+
+.account-page .account-outline-button:hover {
+  background: #c9a45c12;
+  border-color: var(--account-gold);
+}
+
+.account-page .account-logout-button {
+  background: var(--account-gold);
+  border: 1px solid var(--account-gold);
+  color: #101010;
+}
+
+.account-page .account-logout-button:hover {
+  background: var(--account-gold-light);
+  border-color: var(--account-gold-light);
+}
+
+.account-page .account-bottom-actions .account-icon {
+  font-size: 20px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.account-page .account-footer {
+  padding: 45px 20px;
+  background: #0d0d0d;
+  border-top: 1px solid var(--account-border);
+  text-align: center;
+}
+
+.account-page .account-footer h2 {
+  margin-bottom: 10px;
+  color: var(--account-gold);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.account-page .account-footer p {
+  margin-bottom: 16px;
+  color: var(--account-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.account-page .account-footer > span {
+  color: #858585;
+  font-size: 11px;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 950px) {
+  .account-page .account-header {
+    padding: 18px 25px;
+    gap: 16px;
+  }
+
+  .account-page .account-header-nav {
+    gap: 18px;
+  }
+
+  .account-page .account-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-page .account-member-banner {
+    padding: 28px;
+    gap: 20px;
+  }
+
+  .account-page .account-membership-badge {
+    min-width: 150px;
+    padding-left: 20px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 650px) {
+  .account-page .account-header {
+    flex-wrap: wrap;
+    padding: 15px 18px;
+    gap: 12px;
+  }
+
+  .account-page .account-brand {
+    font-size: 23px;
+  }
+
+  .account-page .account-header-actions {
+    gap: 5px;
+  }
+
+  .account-page .account-header-actions a,
+  .account-page .account-header-actions button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .account-page .account-header-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .account-page .account-header-nav a {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+
+  .account-page .account-main {
+    padding: 24px 16px 45px;
+  }
+
+  .account-page .account-breadcrumb {
+    margin-bottom: 25px;
+  }
+
+  .account-page .account-hero {
+    margin-bottom: 28px;
+  }
+
+  .account-page .account-hero h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .account-page .account-hero p {
+    font-size: 13px;
+  }
+
+  .account-page .account-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+  }
+
+  .account-page .account-member-banner {
+    flex-wrap: wrap;
+    padding: 22px;
+    gap: 16px;
+    margin-bottom: 35px;
+  }
+
+  .account-page .account-avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 28px;
+  }
+
+  .account-page .account-member-info h2 {
+    font-size: 21px;
+  }
+
+  .account-page .account-member-info p {
+    font-size: 12px;
+  }
+
+  .account-page .account-membership-badge {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 0 0;
+    border-left: none;
+    border-top: 1px solid #ffffff18;
+  }
+
+  .account-page .account-membership-badge .account-icon {
+    font-size: 32px;
+  }
+
+  .account-page .account-dashboard {
+    margin-bottom: 30px;
+  }
+
+  .account-page .account-grid {
+    gap: 12px;
+  }
+
+  .account-page .account-card {
+    min-height: 200px;
+    padding: 16px;
+  }
+
+  .account-page .account-card-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+  }
+
+  .account-page .account-card-icon .account-icon {
+    font-size: 23px;
+  }
+
+  .account-page .account-card h3 {
+    font-size: 15px;
+  }
+
+  .account-page .account-card p {
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+
+  .account-page .account-card-action {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .account-page .account-panel {
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .account-page .account-panel-heading {
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+
+  .account-page .account-panel-heading h2 {
+    font-size: 18px;
+  }
+
+  .account-page .account-panel-heading p {
+    font-size: 12px;
+  }
+
+  .account-page .account-details-grid,
+  .account-page .account-address-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .account-page .account-detail {
+    padding: 15px;
+  }
+
+  .account-page .account-security-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .account-page .account-bottom-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .account-page .account-outline-button,
+  .account-page .account-logout-button {
+    width: 100%;
+  }
+
+  .account-page .account-footer {
+    padding: 35px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .account-page .account-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-page .account-card {
+    min-height: 180px;
+  }
+
+  .account-page .account-header-nav {
+    gap: 12px;
+  }
+
+  .account-page .account-member-banner {
+    padding: 18px;
+  }
+
+  .account-page .account-member-info {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-page *,
+  .account-page *::before,
+  .account-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .account-page .account-card:hover,
+  .account-page .account-card:hover
+  .account-card-action .account-icon {
+    transform: none;
+  }
+}
+
+/* ========================================
+   PERSONAL INFORMATION EDITING
+======================================== */
+
+.account-page .account-edit-heading-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-page .account-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 12px 20px;
+
+  background: transparent;
+  color: #c9a45c;
+
+  border: 1px solid #c9a45c;
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.account-page .account-edit-button .account-icon {
+  font-size: 18px;
+  color: inherit;
+}
+
+.account-page .account-edit-button:hover {
+  background: #c9a45c;
+  color: #101010;
+}
+
+.account-page .account-edit-form {
+  width: 100%;
+  margin-top: 26px;
+}
+
+.account-page .account-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 28px;
+}
+
+.account-page .account-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.account-page .account-form-field label {
+  display: block;
+
+  color: #b0b0b0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   FORM INPUTS
+======================================== */
+
+.account-page .account-form-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 15px 18px;
+
+  background: #101010;
+  color: #f5f5f5;
+
+  border: 1px solid #353535;
+  border-radius: 5px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.account-page .account-form-field input::placeholder {
+  color: #777777;
+  opacity: 1;
+}
+
+.account-page .account-form-field input:not([readonly]):hover {
+  border-color: #76613b;
+}
+
+.account-page .account-form-field input:focus {
+  outline: none;
+  border-color: #c9a45c;
+
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.12);
+  background: #141414;
+}
+
+.account-page .account-form-field small {
+  color: #999999;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   READ ONLY INPUTS
+======================================== */
+
+.account-page .account-readonly-input {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.account-page .account-readonly-input input {
+  padding-right: 48px;
+  background: #1b1b1b;
+  color: #a0a0a0;
+  border-color: #303030;
+  cursor: default;
+}
+
+.account-page .account-readonly-input .account-icon {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+
+  transform: translateY(-50%);
+
+  font-size: 19px;
+  color: #888888;
+  pointer-events: none;
+}
+
+/* ========================================
+   FORM ACTION BUTTONS
+======================================== */
+
+.account-page .account-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: 14px;
+  margin-top: 30px;
+  padding-top: 25px;
+
+  border-top: 1px solid #2d2d2d;
+}
+
+.account-page .account-cancel-button,
+.account-page .account-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 48px;
+  padding: 14px 25px;
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.account-page .account-cancel-button {
+  background: transparent;
+  color: #d0d0d0;
+  border: 1px solid #454545;
+}
+
+.account-page .account-cancel-button:hover:not(:disabled) {
+  background: #252525;
+  color: #ffffff;
+  border-color: #777777;
+}
+
+.account-page .account-save-button {
+  min-width: 190px;
+  background: #c9a45c;
+  color: #101010;
+  border: 1px solid #c9a45c;
+}
+
+.account-page .account-save-button:hover:not(:disabled) {
+  background: #e0bd78;
+  border-color: #e0bd78;
+}
+
+.account-page .account-save-button .account-icon {
+  color: inherit;
+  font-size: 18px;
+}
+
+.account-page .account-form-field input:disabled,
+.account-page .account-cancel-button:disabled,
+.account-page .account-save-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   SUCCESS MESSAGE
+======================================== */
+
+.account-page .account-form-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 22px 0;
+  padding: 15px 18px;
+
+  background: rgba(34, 160, 107, 0.08);
+  color: #75d5a4;
+
+  border: 1px solid rgba(34, 160, 107, 0.4);
+  border-radius: 5px;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.account-page .account-form-success .account-icon {
+  flex-shrink: 0;
+  color: #75d5a4;
+  font-size: 21px;
+}
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
+.account-page .account-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 24px;
+  padding: 15px 18px;
+
+  background: rgba(220, 70, 70, 0.08);
+  color: #ff9999;
+
+  border: 1px solid rgba(220, 70, 70, 0.4);
+  border-radius: 5px;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.account-page .account-form-error .account-icon {
+  flex-shrink: 0;
+  color: #ff9999;
+  font-size: 21px;
+}
+
+.account-page .account-form-error span,
+.account-page .account-form-success span {
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BUTTON LOADING SPINNER
+======================================== */
+
+.account-page .account-button-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #101010;
+  border-radius: 50%;
+
+  animation: accountEditSpin 0.7s linear infinite;
+}
+
+@keyframes accountEditSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.account-page .account-edit-button:focus-visible,
+.account-page .account-cancel-button:focus-visible,
+.account-page .account-save-button:focus-visible {
+  outline: 2px solid #e0bd78;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   FORM RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+  .account-page .account-form-grid {
+    gap: 22px 18px;
+  }
+
+  .account-page .account-edit-button {
+    padding: 11px 15px;
+    font-size: 10px;
+  }
+
+  .account-page .account-form-field input {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .account-page #personal-information .account-panel-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .account-page .account-edit-heading-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .account-page .account-edit-button {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 6px;
+  }
+
+  .account-page .account-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .account-page .account-edit-form {
+    margin-top: 22px;
+  }
+
+  .account-page .account-form-field input {
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .account-page .account-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  .account-page .account-cancel-button,
+  .account-page .account-save-button {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .account-page .account-form-success,
+  .account-page .account-form-error {
+    padding: 13px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-page .account-edit-button,
+  .account-page .account-cancel-button,
+  .account-page .account-save-button,
+  .account-page .account-form-field input {
+    transition: none;
+  }
+
+  .account-page .account-button-spinner {
+    animation: none;
+  }
+}
+
+/* ========================================
+   MEMBERSHIP TIER OVERVIEW
+======================================== */
+
+.account-page .account-tier-current-label,
+.account-page .account-tier-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--account-gold-light);
+  overflow-wrap: anywhere;
+}
+
+.account-page .account-tier-heading {
+  margin: 28px 0 14px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+.account-page .account-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.account-page .account-tier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 10px;
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid var(--account-border);
+  border-radius: 5px;
+
+  background: var(--account-surface-light);
+}
+
+.account-page .account-tier-card.account-tier-current {
+  border-color: var(--account-gold);
+  background: #241e13;
+}
+
+.account-page .account-tier-card > .account-icon {
+  color: var(--account-gold);
+  font-size: 30px;
+}
+
+.account-page .account-tier-card h4 {
+  font-size: 15px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.account-page .account-tier-card p,
+.account-page .account-membership-note,
+.account-page .account-password-note {
+  color: var(--account-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.account-page .account-tier-card .account-tier-label {
+  margin-top: auto;
+}
+
+.account-page .account-membership-note {
+  margin: 18px 0 0;
+}
+
+/* ========================================
+   CHANGE PASSWORD FORM
+======================================== */
+
+.account-page .account-password-row {
+  flex-wrap: wrap;
+}
+
+.account-page .account-password-form {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+
+  background: var(--account-surface-light);
+  border: 1px solid var(--account-border);
+  border-radius: 5px;
+}
+
+.account-page .account-password-note {
+  margin: 0;
+}
+
+.account-page .account-password-input {
+  position: relative;
+  min-width: 0;
+}
+
+.account-page .account-password-input input {
+  padding-right: 58px;
+}
+
+/* ========================================
+   PASSWORD VISIBILITY TOGGLE
+======================================== */
+
+.account-page .account-password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--account-gold-light);
+  background: transparent;
+
+  border: 0;
+  border-radius: 4px;
+}
+
+.account-page .account-password-toggle:focus-visible,
+.account-page .account-password-recovery:focus-visible {
+  outline: 2px solid var(--account-gold);
+  outline-offset: 3px;
+}
+
+.account-page .account-password-form .account-form-actions {
+  margin-top: 0;
+}
+
+.account-page .account-password-recovery {
+  width: fit-content;
+
+  color: var(--account-gold-light);
+  text-decoration: underline;
+  font-size: 13px;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   MEMBERSHIP AND PASSWORD RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+  .account-page .account-tier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .account-page .account-password-form {
+    padding: 16px;
+  }
+
+  .account-page .account-password-row .account-edit-button {
+    width: 100%;
+  }
+}
