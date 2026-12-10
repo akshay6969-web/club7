@@ -201,3 +201,97 @@
 .check-row input:disabled {
   cursor: not-allowed;
 }
+
+/* ========================================
+   FINAL LOGIN MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .club-page .club-announcement {
+    height: auto;
+    min-height: 25px;
+    line-height: 1.6;
+  }
+
+  .club-page .auth-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .club-page .welcome-panel,
+  .club-page .auth-card {
+    min-width: 0;
+  }
+
+  .club-page .welcome-panel {
+    min-height: 0;
+  }
+
+  .club-page .panel-meta {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .club-page .welcome-copy p,
+  .club-page .card-description {
+    font-size: 13px;
+  }
+
+  .club-page .auth-form > label:not(.check-row),
+  .club-page .password-heading label {
+    font-size: 12px;
+  }
+
+  .club-page .auth-form > input,
+  .club-page .login-password-wrapper input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .club-page .login-password-toggle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .club-page .check-row,
+  .club-page .form-message {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .club-page .text-action {
+    font-size: 11px;
+    min-height: 44px;
+  }
+
+  .club-page .gold-button {
+    min-height: 50px;
+    font-size: 12px;
+  }
+
+  .club-page .newsletter input {
+    font-size: 16px;
+  }
+
+  .club-page .register-block {
+    margin-top: 25px;
+  }
+
+  .club-page .panel-quote,
+  .club-page .card-meta,
+  .club-page .club-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .club-page .benefit-grid,
+  .club-page .service-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}

@@ -1,0 +1,920 @@
+/* ========================================
+   CLUB 7 ADMIN
+   DROP MANAGEMENT & ANALYTICS
+   SPRINT MODULE 4.2
+======================================== */
+
+.ai-page {
+  --ai-gold: #d4af37;
+  --ai-border: #383124;
+  --ai-muted: #999999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  min-width: 0;
+  color: #f5f5f5;
+}
+
+.ai-page * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   PAGE HEADING
+======================================== */
+
+.ai-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.ai-eyebrow {
+  display: block;
+  color: var(--ai-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.ai-heading h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(32px, 4vw, 55px);
+  font-weight: 800;
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.ai-heading h2 em {
+  color: var(--ai-gold);
+  font-style: normal;
+}
+
+.ai-heading p {
+  color: var(--ai-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.ai-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ai-gold-button,
+.ai-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 12px 18px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ai-gold-button {
+  background: var(--ai-gold);
+  color: #111111;
+  border: 1px solid var(--ai-gold);
+}
+
+.ai-gold-button:hover:not(:disabled) {
+  background: #f0cb50;
+}
+
+.ai-outline-button {
+  background: transparent;
+  color: var(--ai-gold);
+  border: 1px solid var(--ai-gold);
+}
+
+.ai-outline-button:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.ai-gold-button:disabled,
+.ai-outline-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ai-full-button {
+  width: 100%;
+}
+
+/* ========================================
+   METRIC CARDS
+======================================== */
+
+.ai-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ai-metric {
+  min-width: 0;
+  min-height: 145px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 15px;
+  padding: 22px;
+
+  background: #151515;
+  border: 1px solid var(--ai-border);
+}
+
+.ai-metric-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-metric-heading > span:first-child {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ai-muted);
+}
+
+.ai-metric-heading .material-symbols-outlined {
+  color: var(--ai-gold);
+  font-size: 24px;
+}
+
+.ai-metric > strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 800;
+  color: var(--ai-gold);
+  overflow-wrap: anywhere;
+}
+
+.ai-metric > small {
+  color: var(--ai-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   INFORMATION MESSAGE
+======================================== */
+
+.ai-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 15px 18px;
+
+  background: rgba(212, 175, 55, 0.04);
+  border: 1px solid var(--ai-border);
+
+  color: #b8a875;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ai-info .material-symbols-outlined {
+  color: var(--ai-gold);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   SEARCH AND FILTERS
+======================================== */
+
+.ai-controls {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    195px
+    195px;
+
+  gap: 15px;
+}
+
+.ai-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+
+  background: #111111;
+  border: 1px solid var(--ai-border);
+}
+
+.ai-search .material-symbols-outlined {
+  color: var(--ai-gold);
+  flex-shrink: 0;
+}
+
+.ai-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ai-search:focus-within {
+  border-color: var(--ai-gold);
+}
+
+.ai-controls select,
+.ai-period-select {
+  width: 100%;
+  min-width: 0;
+
+  padding: 14px;
+  background: #101010;
+  border: 1px solid var(--ai-border);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  color-scheme: dark;
+  outline: none;
+}
+
+.ai-period-select {
+  width: auto;
+  min-width: 140px;
+}
+
+.ai-controls select:focus,
+.ai-period-select:focus {
+  border-color: var(--ai-gold);
+}
+
+.ai-result-count {
+  margin: 0;
+  color: var(--ai-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   DROP GRID
+======================================== */
+
+.ai-drop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ai-drop-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  background: #151515;
+  border: 1px solid var(--ai-border);
+
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.ai-drop-card:hover {
+  border-color: var(--ai-gold);
+}
+
+/* ========================================
+   PRODUCT IMAGE
+======================================== */
+
+.ai-drop-image {
+  position: relative;
+  height: 240px;
+
+  background: #eeeeee;
+  overflow: hidden;
+}
+
+.ai-drop-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+}
+
+.ai-image-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: #222222;
+}
+
+.ai-image-placeholder .material-symbols-outlined {
+  font-size: 65px;
+  color: #999999;
+}
+
+/* ========================================
+   PRODUCT BADGES
+======================================== */
+
+.ai-featured-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: var(--ai-gold);
+  color: #111111;
+
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.ai-featured-badge .material-symbols-outlined {
+  font-size: 15px;
+}
+
+.ai-visibility-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ai-visible {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.ai-hidden {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+/* ========================================
+   PRODUCT CONTENT
+======================================== */
+
+.ai-drop-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 20px;
+  gap: 12px;
+}
+
+.ai-category {
+  color: var(--ai-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.ai-drop-content h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.ai-drop-content p {
+  margin: 0;
+  color: var(--ai-muted);
+  font-size: 12px;
+}
+
+.ai-drop-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: auto;
+  padding: 10px 0;
+}
+
+.ai-drop-price strong {
+  color: var(--ai-gold);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ai-drop-price > span {
+  font-size: 11px;
+}
+
+.ai-success-text {
+  color: #4ade80 !important;
+}
+
+.ai-warning-text {
+  color: #eab308 !important;
+}
+
+.ai-danger-text {
+  color: #f87171 !important;
+}
+
+.ai-drop-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--ai-muted);
+  font-size: 11px;
+  padding-bottom: 5px;
+}
+
+.ai-drop-date .material-symbols-outlined {
+  color: var(--ai-gold);
+  font-size: 17px;
+}
+
+/* ========================================
+   ANALYTICS PANELS
+======================================== */
+
+.ai-panel {
+  min-width: 0;
+  padding: 25px;
+
+  background: #141414;
+  border: 1px solid var(--ai-border);
+}
+
+.ai-panel > h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.ai-panel > p {
+  color: var(--ai-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.ai-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ========================================
+   STATUS BREAKDOWN CHART
+======================================== */
+
+.ai-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.ai-chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ai-chart-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.ai-chart-label span {
+  color: #cccccc;
+  font-size: 12px;
+}
+
+.ai-chart-label strong {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.ai-chart-track {
+  width: 100%;
+  height: 9px;
+
+  background: #292929;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ai-chart-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.35s ease;
+}
+
+.ai-chart-pending {
+  background: #eab308;
+}
+
+.ai-chart-confirmed {
+  background: #60a5fa;
+}
+
+.ai-chart-processing {
+  background: #c084fc;
+}
+
+.ai-chart-shipped {
+  background: #22d3ee;
+}
+
+.ai-chart-delivered {
+  background: #22c55e;
+}
+
+.ai-chart-cancelled {
+  background: #ef4444;
+}
+
+/* ========================================
+   DELIVERY PERFORMANCE
+======================================== */
+
+.ai-performance {
+  padding: 25px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ai-performance > span {
+  color: var(--ai-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.ai-performance > strong {
+  color: #4ade80;
+  font-size: 42px;
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.ai-performance > small {
+  color: var(--ai-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ai-performance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 18px 0;
+  border-top: 1px solid var(--ai-border);
+
+  font-size: 13px;
+  color: #aaaaaa;
+}
+
+.ai-performance-row strong {
+  color: #ffffff;
+}
+
+/* ========================================
+   BEST SELLING PRODUCT RANKINGS
+======================================== */
+
+.ai-ranking {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ai-border);
+}
+
+.ai-ranking-item:last-child {
+  border-bottom: none;
+}
+
+.ai-rank-number {
+  color: var(--ai-gold);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.ai-ranking-item img,
+.ai-ranking-placeholder {
+  width: 62px;
+  height: 72px;
+  background: #ffffff;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ai-ranking-placeholder {
+  display: grid;
+  place-items: center;
+  background: #222222;
+  color: var(--ai-gold);
+}
+
+.ai-ranking-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-ranking-info strong {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ai-ranking-info small {
+  display: block;
+  color: var(--ai-muted);
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.ai-ranking-sales {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: right;
+}
+
+.ai-ranking-sales strong {
+  color: var(--ai-gold);
+  font-size: 13px;
+}
+
+.ai-ranking-sales small {
+  color: var(--ai-muted);
+  font-size: 12px;
+}
+
+/* ========================================
+   EMPTY AND LOADING STATES
+======================================== */
+
+.ai-empty {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  padding: 30px 20px;
+
+  background: #101010;
+  border: 1px dashed var(--ai-border);
+  text-align: center;
+}
+
+.ai-empty .material-symbols-outlined {
+  color: var(--ai-gold);
+  font-size: 42px;
+}
+
+.ai-empty h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.ai-empty p {
+  margin: 0;
+  color: var(--ai-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.ai-page button:focus-visible,
+.ai-page select:focus-visible {
+  outline: 2px solid var(--ai-gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+  .ai-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-drop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-search {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ========================================
+   SMALL SCREENS
+======================================== */
+
+@media (max-width: 800px) {
+  .ai-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-controls,
+  .ai-drop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-metrics {
+    gap: 10px;
+  }
+
+  .ai-metric {
+    min-height: 125px;
+    padding: 14px;
+  }
+
+  .ai-metric-heading > span:first-child {
+    font-size: 9px;
+  }
+
+  .ai-metric > small {
+    font-size: 10px;
+  }
+
+  .ai-panel {
+    padding: 18px;
+  }
+
+  .ai-drop-image {
+    height: 220px;
+  }
+
+  .ai-ranking-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ai-ranking-item img,
+  .ai-ranking-placeholder {
+    width: 45px;
+    height: 55px;
+  }
+
+  .ai-ranking-sales {
+    flex-basis: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-page *,
+  .ai-chart-fill {
+    transition: none;
+  }
+}
+
+/* ========================================
+   END OF ADMIN INSIGHTS
+======================================== */
+
+
+/* ========================================
+   FINAL ADMIN INSIGHTS RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .ai-page {
+    gap: 18px;
+  }
+
+  .ai-heading h2 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+
+  .ai-actions {
+    width: 100%;
+  }
+
+  .ai-actions button,
+  .ai-period-select {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .ai-search input,
+  .ai-controls select,
+  .ai-period-select {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .ai-controls,
+  .ai-drop-grid,
+  .ai-analysis-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-drop-content {
+    padding: 16px;
+  }
+
+  .ai-panel {
+    padding: 15px;
+  }
+
+  .ai-chart-label,
+  .ai-performance-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ai-ranking-sales {
+    flex-wrap: wrap;
+  }
+
+  .ai-ranking-info,
+  .ai-info,
+  .ai-drop-price {
+    overflow-wrap: anywhere;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .ai-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-metric {
+    min-height: 110px;
+  }
+
+}

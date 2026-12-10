@@ -904,3 +904,32 @@
   }
 
 }
+
+
+/* FINAL MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .st-hero-content {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .st-breadcrumb {
+    flex-wrap: wrap;
+  }
+
+  .st-join h2 {
+    font-size: clamp(38px, 10vw, 65px);
+  }
+
+  .st-section-heading h2 {
+    font-size: clamp(36px, 9vw, 55px);
+  }
+
+  .st-page h1,
+  .st-page h2 {
+    overflow-wrap: anywhere;
+  }
+
+}

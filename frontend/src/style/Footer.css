@@ -530,3 +530,43 @@
   }
 
 }
+
+
+/* FINAL MOBILE FOOTER RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+  .club7-footer-wrapper .club7-footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .club7-footer-wrapper .club7-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .club7-footer-wrapper .club7-footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .club7-footer-wrapper .club7-footer-links {
+    gap: 2px;
+  }
+
+  .club7-footer-wrapper .club7-footer-column-title {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .club7-footer-wrapper .club7-footer-description {
+    font-size: 12px;
+  }
+
+}

@@ -1249,3 +1249,168 @@
 /* ========================================
    END OF ADMIN ORDER FULFILLMENT
 ======================================== */
+
+
+/* ========================================
+   FINAL ADMIN DASHBOARD RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .c7-admin {
+    flex-direction: column;
+  }
+
+  .c7-sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #29251e;
+  }
+
+  .c7-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c7-nav-item {
+    min-width: 0;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
+  .c7-sidebar-bottom {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .c7-admin-profile {
+    overflow-wrap: anywhere;
+  }
+
+  .c7-logout {
+    min-height: 44px;
+  }
+
+  .c7-main,
+  .c7-content,
+  .c7-panel,
+  .c7-right-column {
+    min-width: 0;
+  }
+
+  .c7-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .c7-sidebar {
+    padding: 20px 14px;
+  }
+
+  .c7-brand {
+    margin-bottom: 20px;
+  }
+
+  .c7-topbar {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .c7-search,
+  .c7-vault-status,
+  .c7-top-actions {
+    width: 100%;
+  }
+
+  .c7-top-actions {
+    flex-wrap: wrap;
+  }
+
+  .c7-top-actions button {
+    flex: 1 1 120px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .c7-content {
+    padding: 14px;
+  }
+
+  .c7-security {
+    margin-top: 15px;
+    white-space: normal;
+  }
+
+  .c7-stat > strong {
+    overflow-wrap: anywhere;
+  }
+
+  .c7-panel {
+    padding: 16px;
+  }
+
+  .c7-panel-heading,
+  .c7-product,
+  .c7-featured,
+  .c7-stock-alert {
+    flex-wrap: wrap;
+  }
+
+  .c7-product-details {
+    overflow-wrap: anywhere;
+  }
+
+  .c7-product img {
+    flex-shrink: 0;
+  }
+
+  /* Order fulfilment */
+
+  .c7-ord-filters,
+  .c7-ord-summary-grid,
+  .c7-ord-update-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c7-ord-search input,
+  .c7-ord-filters select,
+  .c7-ord-update-form input,
+  .c7-ord-update-form select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .c7-ord-toolbar .c7-ord-button,
+  .c7-ord-save {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .c7-ord-address,
+  .c7-ord-expanded {
+    padding: 12px;
+  }
+
+  .c7-ord-price-details > div {
+    flex-wrap: wrap;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .c7-navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+.c7-admin button:focus-visible,
+.c7-admin a:focus-visible {
+  outline: 2px solid #f2ca50;
+  outline-offset: 3px;
+}

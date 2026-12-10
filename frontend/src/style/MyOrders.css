@@ -1619,3 +1619,40 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+
+/* ========================================
+   FINAL MOBILE RESPONSIVE IMPROVEMENTS
+========================================= */
+
+@media (max-width: 650px) {
+
+  .mo-search input {
+    font-size: 16px;
+  }
+
+  .mo-filter-button {
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .mo-stat-card > strong {
+    overflow-wrap: anywhere;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .mo-statistics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mo-stat-card {
+    min-height: 120px;
+  }
+
+}

@@ -1,34 +1,19 @@
-import React from "react";
 
+import React from "react";
 import { Link } from "react-router-dom";
 
 import "../style/Footer.css";
 
 // ========================================
-// GLOBAL FOOTER SHOP LINKS
+// SHOP LINKS
 // ========================================
 
 const SHOP_LINKS = [
-  {
-    name: "Shop All",
-    path: "/collections",
-  },
-  {
-    name: "Club Jerseys",
-    path: "/club-collection",
-  },
-  {
-    name: "National Teams",
-    path: "/national-collection",
-  },
-  {
-    name: "Training",
-    path: "/training-collection",
-  },
-  {
-    name: "Retro",
-    path: "/retro-collection",
-  },
+  { name: "Shop All", path: "/collections" },
+  { name: "Club Jerseys", path: "/club-collection" },
+  { name: "National Teams", path: "/national-collection" },
+  { name: "Training", path: "/training-collection" },
+  { name: "Retro", path: "/retro-collection" },
 ];
 
 // ========================================
@@ -36,47 +21,31 @@ const SHOP_LINKS = [
 // ========================================
 
 const CUSTOMER_LINKS = [
-  {
-    name: "My Account",
-    path: "/account",
-  },
-  {
-    name: "My Orders",
-    path: "/my-orders",
-  },
-  {
-    name: "My Wishlist",
-    path: "/wishlist",
-  },
-  {
-    name: "Shopping Cart",
-    path: "/cart",
-  },
+  { name: "My Account", path: "/account" },
+  { name: "My Orders", path: "/my-orders" },
+  { name: "My Wishlist", path: "/wishlist" },
+  { name: "Shopping Cart", path: "/cart" },
+  { name: "Contact Us", path: "/contact-us" },
 ];
 
 // ========================================
-// CLUB INFORMATION LINKS
+// CLUB INFORMATION & STORE POLICIES
 // ========================================
 
 const CLUB_LINKS = [
-  {
-    name: "Our Story",
-    path: "/story",
-  },
-  {
-    name: "About Us",
-    path: "/about-us",
-  },
+  { name: "Our Story", path: "/story" },
+  { name: "About Us", path: "/about-us" },
+  { name: "Shipping Policy", path: "/shipping-policy" },
+  { name: "Returns & Refunds", path: "/return-policy" },
+  { name: "Cancellation Policy", path: "/cancellation-policy" },
+  { name: "Privacy Policy", path: "/privacy-policy" },
 ];
 
 // ========================================
 // REUSABLE FOOTER LINK COLUMN
 // ========================================
 
-function FooterColumn({
-  title,
-  links,
-}) {
+function FooterColumn({ title, links }) {
   return (
     <div className="club7-footer-column">
 
@@ -87,20 +56,16 @@ function FooterColumn({
       <ul className="club7-footer-links">
 
         {links.map((item) => (
-
           <li key={item.path}>
 
             <Link
               to={item.path}
               className="club7-footer-link"
             >
-
               {item.name}
-
             </Link>
 
           </li>
-
         ))}
 
       </ul>
@@ -120,25 +85,15 @@ export default function Footer() {
   return (
     <footer className="club7-footer-wrapper">
 
-      {/* ========================================
-          MAIN FOOTER CONTAINER
-      ======================================== */}
-
       <div className="club7-footer-container">
 
-        {/* ========================================
-            FOOTER COLUMNS
-        ======================================== */}
+        {/* FOOTER COLUMNS */}
 
         <div className="club7-footer-columns">
 
-          {/* ========================================
-              CLUB 7 BRAND INFORMATION
-          ======================================== */}
+          {/* CLUB 7 BRAND */}
 
           <div className="club7-footer-brand">
-
-            {/* CLUB 7 LOGO */}
 
             <Link
               to="/home"
@@ -170,8 +125,6 @@ export default function Footer() {
 
             </p>
 
-            {/* BRAND TAGLINE */}
-
             <span className="club7-footer-tagline">
 
               MORE THAN A JERSEY.
@@ -180,55 +133,41 @@ export default function Footer() {
 
           </div>
 
-          {/* ========================================
-              EXPLORE THE STORE
-          ======================================== */}
+          {/* EXPLORE THE STORE */}
 
           <FooterColumn
             title="EXPLORE THE STORE"
             links={SHOP_LINKS}
           />
 
-          {/* ========================================
-              CUSTOMER CARE
-          ======================================== */}
+          {/* CUSTOMER CARE */}
 
           <FooterColumn
             title="CUSTOMER CARE"
             links={CUSTOMER_LINKS}
           />
 
-          {/* ========================================
-              THE CLUB
-          ======================================== */}
+          {/* CLUB INFORMATION AND POLICIES */}
 
           <FooterColumn
-            title="THE CLUB"
+            title="THE CLUB & POLICIES"
             links={CLUB_LINKS}
           />
 
         </div>
 
-        {/* ========================================
-            LARGE CLUB 7 WATERMARK
-        ======================================== */}
+        {/* LARGE CLUB 7 WATERMARK */}
 
         <div
           className="club7-footer-watermark"
           aria-hidden="true"
         >
-
           CLUB 7
-
         </div>
 
-        {/* ========================================
-            FOOTER BOTTOM SECTION
-        ======================================== */}
+        {/* FOOTER BOTTOM SECTION */}
 
         <div className="club7-footer-bottom">
-
-          {/* COPYRIGHT */}
 
           <p className="club7-footer-copyright">
 
@@ -236,8 +175,6 @@ export default function Footer() {
             All rights reserved.
 
           </p>
-
-          {/* FOOTER SIGNATURE */}
 
           <p className="club7-footer-signature">
 

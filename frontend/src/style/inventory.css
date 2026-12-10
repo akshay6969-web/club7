@@ -523,3 +523,80 @@
     width: 100%;
   }
 }
+
+
+/* ========================================
+   FINAL INVENTORY RESPONSIVENESS
+======================================== */
+
+@media (max-width: 700px) {
+
+  .c7-inv-header {
+    gap: 15px;
+  }
+
+  .c7-inv-add {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .c7-inv-toolbar {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .c7-inv-search {
+    width: 100%;
+  }
+
+  .c7-inv-search input,
+  .c7-inv-toolbar select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .c7-inv-toolbar select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .c7-inv-reset {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .c7-inv-stat {
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .c7-inv-table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .c7-inv-table th,
+  .c7-inv-table td {
+    padding: 12px;
+  }
+
+  .c7-inv-actions button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .c7-inv-footer {
+    padding: 15px;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .c7-inventory * {
+    transition: none !important;
+  }
+
+}

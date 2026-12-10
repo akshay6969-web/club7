@@ -1477,3 +1477,407 @@
     transform: none;
   }
 }
+
+/* ========================================
+   FINAL TABLET & MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1050px) {
+
+  .wl-main,
+  .wl-collection,
+  .wl-product-card,
+  .wl-product-info {
+    min-width: 0;
+  }
+
+  .wl-product-info,
+  .wl-card-message,
+  .wl-notice,
+  .wl-error-banner {
+    overflow-wrap: anywhere;
+  }
+
+  .wl-breadcrumb {
+    flex-wrap: wrap;
+  }
+
+  .wl-hero-content {
+    min-width: 0;
+  }
+
+  .wl-heart-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .wl-sort select,
+  .wl-clear-button {
+    min-height: 44px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .wl-main {
+    width: 92%;
+  }
+
+  .wl-breadcrumb {
+    padding: 15px 0;
+    gap: 6px;
+    font-size: 9px;
+  }
+
+  /* WISHLIST HERO */
+
+  .wl-hero {
+    min-height: 0;
+    padding: 25px 18px;
+  }
+
+  .wl-hero h1 {
+    font-size: clamp(42px, 10vw, 57px);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .wl-hero p {
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .wl-eyebrow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .wl-hero-icon .material-symbols-outlined {
+    font-size: 130px;
+  }
+
+  /* NOTIFICATIONS */
+
+  .wl-notice,
+  .wl-error-banner {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 10px;
+    font-size: 11px;
+    margin-top: 18px;
+  }
+
+  .wl-notice > span:nth-child(2),
+  .wl-error-banner > span:nth-child(2) {
+    min-width: 0;
+  }
+
+  .wl-notice button,
+  .wl-error-banner button {
+    min-height: 36px;
+  }
+
+  /* WISHLIST TOOLBAR */
+
+  .wl-collection {
+    padding: 20px 0 35px;
+  }
+
+  .wl-toolbar {
+    padding: 15px 0;
+    margin-bottom: 18px;
+    gap: 15px;
+  }
+
+  .wl-toolbar-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .wl-sort {
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .wl-sort select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .wl-clear-button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 10px;
+  }
+
+  /* PRODUCT GRID */
+
+  .wl-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .wl-product-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* PRODUCT IMAGE */
+
+  .wl-product-image-wrap {
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+  }
+
+  .wl-product-image {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: contain;
+  }
+
+  .wl-heart-button {
+    width: 40px;
+    height: 40px;
+    top: 6px;
+    right: 6px;
+    padding: 0;
+  }
+
+  .wl-heart-button .material-symbols-outlined {
+    font-size: 22px;
+  }
+
+  .wl-featured-badge,
+  .wl-sold-out-badge {
+    left: 6px;
+    padding: 5px 6px;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .wl-featured-badge {
+    top: 8px;
+    max-width: calc(100% - 58px);
+    overflow-wrap: anywhere;
+  }
+
+  .wl-sold-out-badge {
+    bottom: 8px;
+  }
+
+  /* PRODUCT INFORMATION */
+
+  .wl-product-info {
+    padding: 10px;
+  }
+
+  .wl-product-category {
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+
+  .wl-product-name {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .wl-product-team {
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+
+  .wl-price-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 15px;
+  }
+
+  .wl-product-price {
+    font-size: 26px;
+  }
+
+  /* SIZE SELECTION */
+
+  .wl-size-section {
+    margin: 15px 0;
+  }
+
+  .wl-size-heading {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+
+  .wl-size-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .wl-size-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    font-size: 10px;
+  }
+
+  /* PRODUCT ACTIONS */
+
+  .wl-add-cart-button {
+    min-height: 44px;
+    padding: 10px 5px;
+    gap: 5px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .wl-add-cart-button .material-symbols-outlined {
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .wl-view-product {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 9px;
+  }
+
+  .wl-remove-button {
+    min-height: 44px;
+    margin-top: 6px;
+    font-size: 10px;
+  }
+
+  .wl-card-message {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  /* CONTINUE SHOPPING & CART BUTTONS */
+
+  .wl-shopping-actions {
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .wl-shopping-actions > a {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* EMPTY WISHLIST & LOADING */
+
+  .wl-empty,
+  .wl-loading {
+    min-height: 300px;
+    padding: 35px 15px;
+  }
+
+  .wl-empty-icon {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 20px;
+  }
+
+  .wl-empty-icon .material-symbols-outlined {
+    font-size: 42px;
+  }
+
+  .wl-empty h2 {
+    font-size: 36px;
+  }
+
+  .wl-empty .wl-primary-button {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* STORE BENEFITS */
+
+  .wl-benefits {
+    margin: 10px 0 30px;
+  }
+
+  .wl-benefit {
+    padding: 18px 12px;
+    gap: 12px;
+  }
+
+  .wl-benefit > .material-symbols-outlined {
+    flex-shrink: 0;
+    font-size: 30px;
+  }
+
+  .wl-benefit p {
+    font-size: 11px;
+  }
+
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+  .wl-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wl-product-image-wrap {
+    aspect-ratio: 1 / 1;
+  }
+
+  .wl-product-image {
+    padding: 18px;
+  }
+
+  .wl-product-info {
+    padding: 15px;
+  }
+
+  .wl-product-name {
+    font-size: 26px;
+  }
+
+  .wl-price-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .wl-size-options {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .wl-add-cart-button {
+    font-size: 11px;
+  }
+
+}
+
+/* ========================================
+   TOUCH DEVICE OPTIMIZATION
+======================================== */
+
+@media (hover: none) {
+
+  .wl-product-card:hover,
+  .wl-product-image-link:hover .wl-product-image,
+  .wl-heart-button:hover:not(:disabled) {
+    transform: none;
+  }
+
+}

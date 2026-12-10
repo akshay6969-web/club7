@@ -1,0 +1,396 @@
+
+/* ========================================
+   CLUB 7 STORE POLICIES
+======================================== */
+
+.sp-page {
+  min-height: 100vh;
+  background: #0b0b0b;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 60px 5% 80px;
+  box-sizing: border-box;
+}
+
+.sp-page * {
+  box-sizing: border-box;
+}
+
+.sp-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   PAGE HEADING
+======================================== */
+
+.sp-heading {
+  margin-bottom: 36px;
+}
+
+.sp-eyebrow {
+  color: #c9a66b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.sp-heading h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 15px 0;
+  color: #ffffff;
+}
+
+.sp-heading p {
+  color: #999999;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   POLICY LAYOUT
+======================================== */
+
+.sp-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sp-sidebar {
+  border: 1px solid #292929;
+  background: #111111;
+  padding: 22px;
+}
+
+.sp-sidebar h2 {
+  color: #c9a66b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 22px;
+}
+
+.sp-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-nav-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  color: #aaaaaa;
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.sp-nav-link:hover,
+.sp-nav-link.active {
+  color: #c9a66b;
+  background: rgba(201, 166, 107, 0.07);
+  border-color: #655237;
+}
+
+/* ========================================
+   POLICY CONTENT
+======================================== */
+
+.sp-content {
+  min-width: 0;
+  background: #111111;
+  border: 1px solid #292929;
+  padding: 36px;
+}
+
+.sp-draft-notice {
+  background: rgba(201, 166, 107, 0.06);
+  border: 1px solid #655237;
+  color: #c9a66b;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 15px;
+  margin-bottom: 28px;
+}
+
+.sp-section {
+  padding: 25px 0;
+  border-bottom: 1px solid #292929;
+}
+
+.sp-section:first-of-type {
+  padding-top: 0;
+}
+
+.sp-section:last-of-type {
+  border-bottom: none;
+}
+
+.sp-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #eeeeee;
+  margin: 0 0 14px;
+}
+
+.sp-number {
+  color: #c9a66b;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.sp-section p {
+  color: #aaaaaa;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   EMAIL AND PHONE LINKS
+======================================== */
+
+.sp-contact-link {
+  display: inline-block;
+  color: #c9a66b;
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.sp-contact-link:hover {
+  color: #e0bd80;
+  text-decoration: underline;
+}
+
+/* ========================================
+   CUSTOMER SUPPORT PANEL
+======================================== */
+
+.sp-support {
+  margin-top: 30px;
+  padding: 28px;
+  background: #0b0b0b;
+  border: 1px solid #4b3e29;
+}
+
+.sp-support > span {
+  color: #c9a66b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.sp-support h3 {
+  color: #ffffff;
+  font-size: 22px;
+  margin: 12px 0;
+}
+
+.sp-support p {
+  color: #aaaaaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sp-support a {
+  display: inline-block;
+  margin-top: 15px;
+  background: #c9a66b;
+  color: #111111;
+  padding: 13px 22px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: 0.2s ease;
+}
+
+.sp-support a:hover {
+  background: #e0bd80;
+}
+
+/* ========================================
+   RETURN LINK
+======================================== */
+
+.sp-back {
+  margin-top: 32px;
+}
+
+.sp-back a {
+  color: #c9a66b;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sp-back a:hover {
+  text-decoration: underline;
+}
+
+.sp-page a:focus-visible {
+  outline: 2px solid #c9a66b;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .sp-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .sp-content {
+    padding: 24px;
+  }
+
+  .sp-sidebar {
+    padding: 14px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 650px) {
+
+  .sp-page {
+    padding: 32px 5% 50px;
+  }
+
+  .sp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-heading h1 {
+    font-size: 32px;
+  }
+
+  .sp-content {
+    padding: 20px;
+  }
+
+  .sp-section h2 {
+    font-size: 14px;
+  }
+
+  .sp-section p {
+    font-size: 13px;
+  }
+
+  .sp-nav-link {
+    font-size: 11px;
+    padding: 12px 8px;
+  }
+
+  .sp-support {
+    padding: 20px;
+  }
+
+  .sp-support h3 {
+    font-size: 18px;
+  }
+
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+
+  .sp-sidebar nav {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-content {
+    padding: 15px;
+  }
+
+  .sp-heading h1 {
+    font-size: 28px;
+  }
+
+}
+
+
+/* FINAL MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+  .sp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sp-nav-link {
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
+  .sp-section p {
+    font-size: 14px;
+  }
+
+  .sp-support a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .sp-sidebar nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sp-page * {
+    transition: none !important;
+  }
+
+}

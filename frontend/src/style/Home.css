@@ -1136,3 +1136,535 @@ a {
   margin-top: 12px;
   line-height: 1.5;
 }
+
+
+
+/* ========================================
+   CLUB 7 HOMEPAGE RESPONSIVE IMPROVEMENTS
+======================================== */
+
+/* ========================================
+   TABLET DEVICES
+======================================== */
+
+@media (max-width: 900px) {
+
+  .store-page .hero-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .store-page .collection-grid,
+  .store-page .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .store-page .collection-card,
+  .store-page .product-card {
+    min-width: 0;
+  }
+
+  .store-page .product-card .product-image {
+    height: clamp(220px, 35vw, 300px);
+  }
+
+  .store-page .product-card .jersey-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 16px;
+  }
+
+  .store-page .product-info h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .store-page .product-price {
+    flex-wrap: wrap;
+  }
+
+  .store-page .product-tabs {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .store-page .journal-grid article {
+    min-width: 0;
+  }
+
+}
+
+/* ========================================
+   MOBILE DEVICES
+======================================== */
+
+@media (max-width: 600px) {
+
+  /* HERO SECTION */
+
+  .store-page .store-hero {
+    min-height: 420px;
+    padding: 40px 5% 55px;
+    background-position: 60% center;
+  }
+
+  .store-page .hero-content {
+    max-width: 100%;
+  }
+
+  .store-page .hero-content h1 {
+    font-size: clamp(42px, 12vw, 65px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    overflow-wrap: break-word;
+  }
+
+  .store-page .hero-content p {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .store-page .gold-eyebrow {
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+
+  .store-page .hero-small {
+    line-height: 1.8;
+  }
+
+  .store-page .hero-buttons {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .store-page .hero-buttons a {
+    min-height: 44px;
+    padding: 10px 15px;
+    text-align: center;
+  }
+
+  .store-page .hero-caption {
+    right: 5%;
+    bottom: 15px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  /* STORE TICKER */
+
+  .store-page .store-ticker {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    padding: 12px 5%;
+    white-space: normal;
+    overflow-x: visible;
+    text-align: center;
+  }
+
+  /* GENERAL SECTION SPACING */
+
+  .store-page .page-section {
+    padding: 35px 4%;
+  }
+
+  .store-page .products-section {
+    padding-top: 20px;
+  }
+
+  .store-page .section-topline {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* COLLECTION CARDS */
+
+  .store-page .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .store-page .collection-card {
+    min-height: 180px;
+  }
+
+  .store-page .collection-copy {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .store-page .collection-copy h2 {
+    font-size: clamp(18px, 5vw, 24px);
+    overflow-wrap: anywhere;
+  }
+
+  .store-page .collection-copy span {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* SECTION HEADINGS */
+
+  .store-page .section-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .store-page .section-heading h2 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+
+  .store-page .section-heading > a {
+    max-width: none;
+    text-align: left;
+    font-size: 10px;
+  }
+
+  /* PRODUCT FILTER TABS */
+
+  .store-page .product-tabs {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .store-page .product-tabs a {
+    font-size: 10px;
+    padding: 5px 0;
+  }
+
+  /* PRODUCT GRID */
+
+  .store-page .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .store-page .product-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* PRODUCT IMAGE RESPONSIVENESS */
+
+  .store-page .product-card .product-image {
+    height: clamp(155px, 48vw, 240px);
+    overflow: hidden;
+  }
+
+  .store-page .product-card .product-image > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .store-page .product-card .jersey-product-image {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 10px;
+    object-fit: contain;
+  }
+
+  /* PRODUCT BADGE */
+
+  .store-page .product-label {
+    top: 7px;
+    left: 7px;
+
+    max-width: calc(100% - 58px);
+
+    font-size: 7px;
+    padding: 4px 5px;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* WISHLIST BUTTON */
+
+  .store-page .product-image .wishlist {
+    top: 5px;
+    right: 5px;
+
+    width: 40px;
+    height: 40px;
+
+    font-size: 20px;
+  }
+
+  /* PRODUCT INFORMATION */
+
+  .store-page .product-info {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 10px;
+  }
+
+  .store-page .product-club {
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .store-page .product-info h3 {
+    font-size: 17px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .store-page .product-price {
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 10px 0;
+  }
+
+  .store-page .product-price strong {
+    font-size: 13px;
+  }
+
+  .store-page .product-in-stock,
+  .store-page .product-out-of-stock {
+    font-size: 10px;
+    margin: 8px 0;
+  }
+
+  /* JERSEY SIZE SELECTOR */
+
+  .store-page .jersey-size-selector {
+    margin: 12px 0;
+  }
+
+  .store-page .jersey-size-selector > span {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .store-page .jersey-size-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .store-page .jersey-size {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+
+    padding: 0 3px;
+
+    font-size: 10px;
+  }
+
+  /* ADD TO CART BUTTON */
+
+  .store-page .add-cart {
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+
+    padding: 8px 4px;
+
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    line-height: 1.5;
+  }
+
+  .store-page .product-info .cart-message {
+    font-size: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* RETRO AND STORY SECTIONS */
+
+  .store-page .retro-feature,
+  .store-page .story-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .store-page .retro-photo {
+    min-height: 240px;
+  }
+
+  .store-page .retro-copy {
+    padding: 30px 5%;
+  }
+
+  .store-page .retro-copy h2,
+  .store-page .story-copy h2 {
+    font-size: clamp(32px, 9vw, 45px);
+    line-height: 1;
+  }
+
+  .store-page .retro-copy p,
+  .store-page .story-copy p {
+    font-size: 12px;
+  }
+
+  .store-page .story-photo {
+    min-height: 230px;
+  }
+
+  /* JOURNAL SECTION */
+
+  .store-page .journal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .store-page .journal-grid article img {
+    width: 100%;
+    height: clamp(180px, 55vw, 280px);
+    object-fit: cover;
+  }
+
+  .store-page .journal-grid article p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* STORE BENEFITS */
+
+  .store-page .store-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 15px;
+    padding: 28px 5%;
+  }
+
+  .store-page .store-services b {
+    font-size: 10px;
+  }
+
+  .store-page .store-services p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* NEWSLETTER */
+
+  .store-page .store-newsletter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 30px 5%;
+  }
+
+  .store-page .store-newsletter form {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .store-page .store-newsletter input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .store-page .store-newsletter button {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 380px) {
+
+  .store-page .store-hero {
+    min-height: 390px;
+    padding: 30px 4% 55px;
+  }
+
+  .store-page .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .store-page .hero-buttons a {
+    width: 100%;
+  }
+
+  .store-page .collection-card {
+    min-height: 160px;
+  }
+
+  .store-page .collection-copy {
+    padding: 9px;
+  }
+
+  .store-page .product-grid {
+    gap: 10px 8px;
+  }
+
+  .store-page .product-card .product-image {
+    height: 155px;
+  }
+
+  .store-page .product-card .jersey-product-image {
+    padding: 8px;
+  }
+
+  .store-page .product-info {
+    padding: 8px;
+  }
+
+  .store-page .product-info h3 {
+    font-size: 15px;
+  }
+
+  .store-page .jersey-size-options {
+    gap: 4px;
+  }
+
+  .store-page .jersey-size {
+    height: 34px;
+    font-size: 10px;
+  }
+
+  .store-page .add-cart {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.store-page a:focus-visible,
+.store-page button:focus-visible,
+.store-page input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .store-page *,
+  .store-page *::before,
+  .store-page *::after {
+    animation: none;
+    transition: none;
+  }
+
+}

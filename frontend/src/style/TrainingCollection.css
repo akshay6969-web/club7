@@ -1916,3 +1916,526 @@
   }
 
 }
+
+/* ========================================
+   CLUB 7 - COMPACT TRAINING COLLECTION HEADER
+======================================== */
+
+.tc-page .tc-compact-header {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  margin: 0 0 24px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* REMOVE UNNECESSARY DECORATIONS */
+
+.tc-page .tc-compact-header::before,
+.tc-page .tc-compact-header::after {
+  display: none;
+}
+
+/* ALL APPAREL BUTTON */
+
+.tc-page .tc-compact-header > button {
+  margin: 0;
+  padding: 13px 25px;
+
+  min-height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ACCESSIBLE PAGE HEADING */
+
+.tc-page .tc-accessible-heading {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .tc-page .tc-compact-header {
+    margin-bottom: 18px;
+  }
+
+  .tc-page .tc-compact-header > button {
+    min-height: 42px;
+    padding: 12px 20px;
+    font-size: 11px;
+  }
+
+}
+
+
+/* ========================================
+   FINAL TABLET & MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1250px) {
+
+  .tc-layout,
+  .tc-filters,
+  .tc-results {
+    min-width: 0;
+  }
+
+  .tc-product-image > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tc-product-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .tc-main {
+    padding: 25px 4% 45px;
+  }
+
+  .tc-layout {
+    gap: 20px;
+  }
+
+  .tc-page .tc-results-toolbar {
+    padding: 15px;
+  }
+
+  .tc-page .tc-toolbar-controls {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .tc-page .tc-page-search {
+    flex: 1 1 220px;
+    min-height: 44px;
+  }
+
+  .tc-page .tc-toolbar-controls .tc-sort select {
+    min-height: 44px;
+  }
+
+  .tc-filter-heading button {
+    min-height: 36px;
+  }
+
+  .tc-team-options button {
+    min-height: 36px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .tc-size-options button {
+    min-height: 40px;
+  }
+
+  .tc-price-slider {
+    height: 8px;
+  }
+
+  .tc-price-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tc-price-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+}
+
+/* ========================================
+   SMALL TABLETS & MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .tc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .tc-filters {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .tc-filter-group {
+    padding: 18px 0;
+  }
+
+  .tc-team-options {
+    gap: 8px;
+  }
+
+  .tc-size-options {
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .tc-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+}
+
+/* ========================================
+   MOBILE PRODUCT EXPERIENCE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .tc-main {
+    padding: 15px 4% 30px;
+  }
+
+  .tc-page .tc-compact-header {
+    margin-bottom: 15px;
+  }
+
+  .tc-page .tc-compact-header > button {
+    min-height: 44px;
+  }
+
+  .tc-layout {
+    gap: 16px;
+  }
+
+  /* RESULTS TOOLBAR */
+
+  .tc-page .tc-results-toolbar {
+    padding: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .tc-results-count {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .tc-active-filters {
+    width: 100%;
+  }
+
+  .tc-active-filters button {
+    min-height: 32px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* SEARCH & SORTING */
+
+  .tc-page .tc-toolbar-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .tc-page .tc-page-search {
+    width: 100%;
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+
+  .tc-page .tc-page-search input {
+    font-size: 16px;
+  }
+
+  .tc-page .tc-toolbar-controls .tc-sort {
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .tc-page .tc-toolbar-controls .tc-sort select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  /* PRODUCT CARDS */
+
+  .tc-product-grid {
+    gap: 10px;
+  }
+
+  .tc-product-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tc-product-top {
+    padding: 8px 8px 0;
+    gap: 5px;
+  }
+
+  .tc-product-badge {
+    min-width: 0;
+    padding: 5px;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+    overflow-wrap: anywhere;
+  }
+
+  .tc-wishlist {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    font-size: 24px;
+  }
+
+  /* PRODUCT IMAGE */
+
+  .tc-product-image {
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+    padding: 8px;
+  }
+
+  .tc-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* PRODUCT INFORMATION */
+
+  .tc-product-info {
+    padding: 10px;
+  }
+
+  .tc-product-team {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .tc-product-info h3 {
+    min-height: 48px;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .tc-product-price strong {
+    font-size: 26px;
+  }
+
+  /* QUICK SIZE SELECTION */
+
+  .tc-quick-size {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .tc-quick-size button {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    font-size: 10px;
+  }
+
+  /* ADD TO CART */
+
+  .tc-add-cart {
+    width: 100%;
+    min-height: 44px;
+    font-size: 10px;
+    letter-spacing: 0.2px;
+  }
+
+  .tc-cart-message {
+    overflow-wrap: anywhere;
+  }
+
+  /* PAGINATION */
+
+  .tc-pagination {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .tc-load-more {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+  }
+
+  .tc-page-buttons {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .tc-page-buttons button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* STORE SERVICES */
+
+  .tc-services {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 35px;
+    padding: 25px 15px;
+    gap: 25px;
+  }
+
+  .tc-services h3 {
+    font-size: 20px;
+  }
+
+  .tc-services p {
+    font-size: 11px;
+  }
+
+  /* NEWSLETTER */
+
+  .tc-newsletter {
+    margin-top: 25px;
+    padding: 30px 15px;
+  }
+
+  .tc-newsletter h2 {
+    font-size: 32px;
+  }
+
+  .tc-newsletter input {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .tc-newsletter button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* EMPTY & ERROR STATES */
+
+  .tc-empty {
+    min-height: 240px;
+    padding: 25px 15px;
+  }
+
+  .tc-empty h3 {
+    font-size: 26px;
+  }
+
+  .tc-empty-actions {
+    width: 100%;
+  }
+
+  .tc-empty-actions button,
+  .tc-empty-actions a {
+    width: 100%;
+    min-height: 44px;
+  }
+
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+  .tc-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tc-product-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .tc-product-info {
+    padding: 15px;
+  }
+
+  .tc-product-info h3 {
+    min-height: 0;
+    font-size: 24px;
+  }
+
+  .tc-quick-size {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+}
+
+/* ========================================
+   TOUCH DEVICE OPTIMIZATION
+======================================== */
+
+@media (hover: none) {
+
+  .tc-product-card:hover {
+    transform: none;
+  }
+
+  .tc-product-card:hover .tc-product-image img {
+    transform: none;
+  }
+
+  .tc-wishlist:hover:not(:disabled) {
+    transform: none;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tc-wishlist:hover:not(:disabled) {
+    transform: none;
+  }
+
+}

@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
-
 import { Link } from "react-router-dom";
 
 import { useCart } from "../Context/CartContext.jsx";
 import { useWishlist } from "../Context/WishlistContext.jsx";
 
 import "../style/NationalCollection.css";
+
+// ========================================
+// CONFIGURATION
+// ========================================
 
 const API = "http://localhost:5000";
 
@@ -395,7 +398,7 @@ export default function NationalCollection() {
   }, []);
 
   // ========================================
-  // NATIONAL TEAM CLASSIFICATION
+  // NATIONAL TEAM PRODUCTS
   // ========================================
 
   const nationalProducts = products.filter(
@@ -577,60 +580,18 @@ export default function NationalCollection() {
       <main className="nc-main">
 
         {/* ========================================
-            HERO SECTION
+            COMPACT COLLECTION HEADER
+
+            Large promotional hero removed.
         ======================================== */}
 
-        <section className="nc-hero">
+        <div className="nc-category-bar nc-compact-header">
 
-          <div className="nc-hero-badge">
+          <h1 className="nc-accessible-heading">
 
-            ✦ WORLD CUP, EURO & COPA AMÉRICA EDITIONS
-
-          </div>
-
-          <h1>
-
-            THE NATIONS <em>REPERTOIRE.</em>
+            National Team Jerseys
 
           </h1>
-
-          <div className="nc-hero-bottom">
-
-            <p>
-
-              Celebrate international football and
-              represent your nation with our collection
-              of national team jerseys. From modern
-              matchday kits to unforgettable football
-              heritage.
-
-            </p>
-
-            <div className="nc-hero-count">
-
-              <strong>
-
-                {nationalProducts.length}
-
-              </strong>
-
-              {" "}INTERNATIONAL KITS
-
-              <span> · </span>
-
-              {nations.length} NATIONS
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* ========================================
-            ALL NATIONS BUTTON
-        ======================================== */}
-
-        <div className="nc-category-bar">
 
           <button
             type="button"
@@ -835,7 +796,7 @@ export default function NationalCollection() {
 
               </span>
 
-              {/* SEARCH BOX - MOVED FROM OLD HEADER */}
+              {/* SEARCH BOX */}
 
               <div className="nc-page-search">
 

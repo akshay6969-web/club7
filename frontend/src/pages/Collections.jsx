@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
-
 import { Link } from "react-router-dom";
 
 import { useCart } from "../Context/CartContext.jsx";
 import { useWishlist } from "../Context/WishlistContext.jsx";
 
 import "../style/Collections.css";
+
+// ========================================
+// CONFIGURATION
+// ========================================
 
 const API = "http://localhost:5000";
 
@@ -28,11 +31,10 @@ function money(value) {
 }
 
 // ========================================
-// INDIVIDUAL JERSEY PRODUCT CARD
+// PRODUCT CARD COMPONENT
 // ========================================
 
 function CollectionProduct({ product }) {
-
   const { addToCart, cartItems } = useCart();
 
   const {
@@ -44,11 +46,8 @@ function CollectionProduct({ product }) {
 
   const isSaved = isInWishlist(product._id);
 
-  const [wishlistMessage, setWishlistMessage] =
-    useState("");
-
+  const [wishlistMessage, setWishlistMessage] = useState("");
   const [size, setSize] = useState("");
-
   const [message, setMessage] = useState("");
 
   // ========================================
@@ -56,37 +55,27 @@ function CollectionProduct({ product }) {
   // ========================================
 
   async function handleWishlist() {
-
     setWishlistMessage("");
 
     try {
-
       const result = await toggleWishlist(product._id);
 
       if (result.success) {
-
         setWishlistMessage(
           isSaved
             ? "Removed from wishlist."
             : "Added to wishlist successfully!"
         );
-
       } else {
-
         setWishlistMessage(
           result.message || "Unable to update wishlist."
         );
-
       }
-
     } catch (err) {
-
       setWishlistMessage(
         err.message || "Something went wrong."
       );
-
     }
-
   }
 
   // ========================================
@@ -94,13 +83,9 @@ function CollectionProduct({ product }) {
   // ========================================
 
   function handleAddToCart() {
-
     if (!size) {
-
       setMessage("Please select a jersey size.");
-
       return;
-
     }
 
     const quantity = cartItems
@@ -108,21 +93,16 @@ function CollectionProduct({ product }) {
       .reduce((sum, item) => sum + item.quantity, 0);
 
     if (quantity >= product.stock) {
-
       setMessage("Maximum available stock reached.");
-
       return;
-
     }
 
     addToCart(product, size);
 
     setMessage(`Size ${size} added to cart!`);
-
   }
 
   return (
-
     <article className="collection-product">
 
       {/* PRODUCT IMAGE */}
@@ -130,11 +110,9 @@ function CollectionProduct({ product }) {
       <div className="collection-product-image">
 
         <span className="collection-product-tag">
-
           {product.isFeatured
             ? "FEATURED"
             : `${product.category} KIT`}
-
         </span>
 
         {/* WISHLIST BUTTON */}
@@ -158,19 +136,15 @@ function CollectionProduct({ product }) {
           onClick={handleWishlist}
           disabled={updating || wishlistLoading}
         >
-
           {isSaved ? "♥" : "♡"}
-
         </button>
 
         <Link to={`/product/${product._id}`}>
-
           <img
             src={`${API}${product.image}`}
             alt={product.name}
             loading="lazy"
           />
-
         </Link>
 
       </div>
@@ -182,7 +156,6 @@ function CollectionProduct({ product }) {
         <small>{product.team}</small>
 
         <h3>
-
           <Link
             to={`/product/${product._id}`}
             style={{
@@ -190,19 +163,14 @@ function CollectionProduct({ product }) {
               textDecoration: "none",
             }}
           >
-
             {product.name}
-
           </Link>
-
         </h3>
 
         {/* PRICE */}
 
         <strong className="collection-product-price">
-
           {money(product.price)}
-
         </strong>
 
         {/* STOCK STATUS */}
@@ -214,11 +182,9 @@ function CollectionProduct({ product }) {
               : "collection-out-stock"
           }
         >
-
           {product.stock > 0
             ? `${product.stock} in stock`
             : "Out of stock"}
-
         </p>
 
         {/* SIZE SELECTION */}
@@ -226,30 +192,23 @@ function CollectionProduct({ product }) {
         <div className="collection-sizes">
 
           {SIZES.map((item) => (
-
             <button
               key={item}
               type="button"
               className={size === item ? "selected" : ""}
               aria-pressed={size === item}
               onClick={() => {
-
                 setSize(item);
-
                 setMessage("");
-
               }}
             >
-
               {item}
-
             </button>
-
           ))}
 
         </div>
 
-        {/* ADD TO CART BUTTON */}
+        {/* ADD TO CART */}
 
         <button
           className="collection-add-cart"
@@ -257,49 +216,37 @@ function CollectionProduct({ product }) {
           disabled={product.stock <= 0}
           onClick={handleAddToCart}
         >
-
           {product.stock > 0
             ? "+ ADD TO CART"
             : "SOLD OUT"}
-
         </button>
 
         {/* CART MESSAGE */}
 
         {message && (
-
           <p
             className="collection-cart-message"
             role="status"
           >
-
             {message}
-
           </p>
-
         )}
 
         {/* WISHLIST MESSAGE */}
 
         {wishlistMessage && (
-
           <p
             className="collection-cart-message"
             role="status"
           >
-
             {wishlistMessage}
-
           </p>
-
         )}
 
       </div>
 
     </article>
-
   );
-
 }
 
 // ========================================
@@ -308,46 +255,31 @@ function CollectionProduct({ product }) {
 
 export default function Collections() {
 
-  // ========================================
   // PRODUCT STATES
-  // ========================================
 
   const [products, setProducts] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
-  // ========================================
   // SEARCH AND FILTER STATES
-  // ========================================
 
   const [search, setSearch] = useState("");
-
   const [categories, setCategories] = useState([]);
-
   const [maxPrice, setMaxPrice] = useState(0);
-
   const [sort, setSort] = useState("featured");
-
   const [visibleCount, setVisibleCount] = useState(12);
-
   const [showFilters, setShowFilters] = useState(true);
-
   const [inStockOnly, setInStockOnly] = useState(false);
 
   // ========================================
-  // FETCH PRODUCTS FROM MONGODB VIA API
+  // FETCH PRODUCTS
   // ========================================
 
   useEffect(() => {
 
     async function loadProducts() {
-
       try {
-
         setLoading(true);
-
         setError("");
 
         const response = await fetch(
@@ -357,25 +289,19 @@ export default function Collections() {
         const data = await response.json();
 
         if (!response.ok) {
-
           throw new Error(
             data.message || "Unable to load jerseys."
           );
-
         }
 
         setProducts(data.products || []);
 
       } catch (err) {
-
         setError(err.message);
 
       } finally {
-
         setLoading(false);
-
       }
-
     }
 
     loadProducts();
@@ -398,7 +324,6 @@ export default function Collections() {
   // ========================================
 
   function toggleCategory(category) {
-
     setCategories((previous) =>
       previous.includes(category)
         ? previous.filter((item) => item !== category)
@@ -406,27 +331,19 @@ export default function Collections() {
     );
 
     setVisibleCount(12);
-
   }
 
   // ========================================
-  // RESET ALL FILTERS
+  // RESET FILTERS
   // ========================================
 
   function resetFilters() {
-
     setCategories([]);
-
     setSearch("");
-
     setMaxPrice(0);
-
     setSort("featured");
-
     setVisibleCount(12);
-
     setInStockOnly(false);
-
   }
 
   // ========================================
@@ -463,7 +380,6 @@ export default function Collections() {
       matchesPrice &&
       matchesStock
     );
-
   });
 
   // ========================================
@@ -474,37 +390,28 @@ export default function Collections() {
     (a, b) => {
 
       if (sort === "price-low") {
-
         return a.price - b.price;
-
       }
 
       if (sort === "price-high") {
-
         return b.price - a.price;
-
       }
 
       if (sort === "newest") {
-
         return (
           new Date(b.createdAt) -
           new Date(a.createdAt)
         );
-
       }
 
       if (sort === "name") {
-
         return a.name.localeCompare(b.name);
-
       }
 
       return (
         Number(Boolean(b.isFeatured)) -
         Number(Boolean(a.isFeatured))
       );
-
     }
   );
 
@@ -523,71 +430,35 @@ export default function Collections() {
     Number(inStockOnly);
 
   // ========================================
-  // COLLECTIONS PAGE DESIGN
-  //
-  // Global Header and Footer are rendered
-  // by CustomerLayout.jsx.
+  // PAGE DESIGN
   // ========================================
 
   return (
-
     <div className="collections-page">
 
       {/* ========================================
-          COLLECTION HERO SECTION
+          COMPACT COLLECTION HEADER
+
+          Large hero section removed.
       ======================================== */}
 
-      <section className="collections-hero">
+      <section className="collections-hero collections-compact-header">
 
-        {/* BREADCRUMB */}
 
-        <div className="collections-breadcrumb">
+        {/* ACCESSIBLE PAGE TITLE */}
 
-          <Link to="/home">HOME</Link>
-
-          <span>/</span>
-
-          <span>COLLECTIONS</span>
-
-          <span>/</span>
-
-          <strong>ALL MATCHDAY JERSEYS</strong>
-
-        </div>
-
-        <span className="collections-eyebrow">
-
-          ● 2025/26 OFFICIAL DROPS & VAULT RETROS
-
-        </span>
-
-        <h1>
-
-          THE ARCHIVE & MATCHDAY
-
-          <br />
-
-          COLLECTION.
-
+        <h1 className="collections-accessible-heading">
+          All Jerseys
         </h1>
 
-        <p>
-
-          Handpicked official match editions, fan editions,
-          and timeless vintage grails. Engineered for
-          collectors and matchday purists with authentic
-          detailing.
-
-        </p>
+        {/* ALL JERSEYS BUTTON */}
 
         <button
           type="button"
           className="collections-all-button"
           onClick={resetFilters}
         >
-
           ALL JERSEYS ({products.length})
-
         </button>
 
       </section>
@@ -599,22 +470,14 @@ export default function Collections() {
       <section className="collections-toolbar">
 
         <p>
-
           SHOWING{" "}
-
           <strong>{visibleProducts.length}</strong>
-
           {" "}OF {filteredProducts.length} MATCHDAY ESSENTIALS
-
         </p>
 
         <div className="collections-toolbar-actions">
 
-          {/* ========================================
-              COLLECTION SEARCH
-
-              Moved from the old page header.
-          ======================================== */}
+          {/* SEARCH */}
 
           <div className="collections-page-search">
 
@@ -629,11 +492,8 @@ export default function Collections() {
               strokeLinejoin="round"
               aria-hidden="true"
             >
-
               <circle cx="11" cy="11" r="7" />
-
               <path d="m20 20-4-4" />
-
             </svg>
 
             <input
@@ -642,11 +502,8 @@ export default function Collections() {
               aria-label="Search jerseys"
               value={search}
               onChange={(e) => {
-
                 setSearch(e.target.value);
-
                 setVisibleCount(12);
-
               }}
             />
 
@@ -661,9 +518,7 @@ export default function Collections() {
             }
             aria-expanded={showFilters}
           >
-
             ☷ FILTERS ({activeFilters})
-
           </button>
 
           {/* SORTING */}
@@ -675,42 +530,29 @@ export default function Collections() {
             <select
               value={sort}
               onChange={(e) => {
-
                 setSort(e.target.value);
-
                 setVisibleCount(12);
-
               }}
             >
 
               <option value="featured">
-
                 FEATURED
-
               </option>
 
               <option value="newest">
-
                 NEWEST ARRIVALS
-
               </option>
 
               <option value="price-low">
-
                 PRICE: LOW TO HIGH
-
               </option>
 
               <option value="price-high">
-
                 PRICE: HIGH TO LOW
-
               </option>
 
               <option value="name">
-
                 NAME: A TO Z
-
               </option>
 
             </select>
@@ -733,12 +575,9 @@ export default function Collections() {
         }
       >
 
-        {/* ========================================
-            FILTER SIDEBAR
-        ======================================== */}
+        {/* FILTER SIDEBAR */}
 
         {showFilters && (
-
           <aside className="collections-sidebar">
 
             <div className="collections-filter-panel">
@@ -751,21 +590,18 @@ export default function Collections() {
                   type="button"
                   onClick={resetFilters}
                 >
-
                   RESET ALL
-
                 </button>
 
               </div>
 
-              {/* JERSEY CATEGORY FILTER */}
+              {/* CATEGORY FILTER */}
 
               <div className="collections-filter-group">
 
                 <h3>JERSEY CATEGORIES</h3>
 
                 {CATEGORIES.map((category) => (
-
                   <label
                     className="collections-checkbox"
                     key={category.value}
@@ -784,19 +620,15 @@ export default function Collections() {
                     <span>{category.label}</span>
 
                     <small>
-
                       {
                         products.filter(
                           (product) =>
-                            product.category ===
-                            category.value
+                            product.category === category.value
                         ).length
                       }
-
                     </small>
 
                   </label>
-
                 ))}
 
               </div>
@@ -813,11 +645,8 @@ export default function Collections() {
                     type="checkbox"
                     checked={inStockOnly}
                     onChange={(e) => {
-
                       setInStockOnly(e.target.checked);
-
                       setVisibleCount(12);
-
                     }}
                   />
 
@@ -848,7 +677,6 @@ export default function Collections() {
                   step="1"
                   value={priceLimit}
                   onChange={(e) => {
-
                     setMaxPrice(
                       e.target.value === "0"
                         ? 1
@@ -856,7 +684,6 @@ export default function Collections() {
                     );
 
                     setVisibleCount(12);
-
                   }}
                   aria-label="Maximum jersey price"
                 />
@@ -872,28 +699,21 @@ export default function Collections() {
               <span>VIP CONCIERGE</span>
 
               <h2>
-
                 LOOKING FOR A SPECIFIC MATCH KIT?
-
               </h2>
 
               <p>
-
                 Our archivists source rare, match-worn
                 and numbered kits directly on request.
-
               </p>
 
               <small>
-
                 Kit sourcing service — coming soon
-
               </small>
 
             </div>
 
           </aside>
-
         )}
 
         {/* ========================================
@@ -905,28 +725,20 @@ export default function Collections() {
           {/* LOADING STATE */}
 
           {loading && (
-
             <div className="collections-notice">
-
               Loading matchday jerseys...
-
             </div>
-
           )}
 
           {/* ERROR STATE */}
 
           {error && (
-
             <div
               className="collections-error"
               role="alert"
             >
-
               {error}
-
             </div>
-
           )}
 
           {/* EMPTY RESULTS */}
@@ -940,9 +752,7 @@ export default function Collections() {
                 <h2>NO JERSEYS FOUND</h2>
 
                 <p>
-
                   Try changing your search or filters.
-
                 </p>
 
                 <button
@@ -950,33 +760,26 @@ export default function Collections() {
                   className="collections-all-button"
                   onClick={resetFilters}
                 >
-
                   RESET FILTERS
-
                 </button>
 
               </div>
-
-          )}
+            )}
 
           {/* PRODUCT GRID */}
 
           <div className="collections-grid">
 
             {visibleProducts.map((product) => (
-
               <CollectionProduct
                 key={product._id}
                 product={product}
               />
-
             ))}
 
           </div>
 
-          {/* ========================================
-              LOAD MORE PRODUCTS
-          ======================================== */}
+          {/* LOAD MORE PRODUCTS */}
 
           {!loading &&
             !error &&
@@ -985,11 +788,8 @@ export default function Collections() {
               <div className="collections-load-more">
 
                 <p>
-
                   VIEWING {visibleProducts.length} OF{" "}
-
                   {sortedProducts.length} AUTHENTIC EDITIONS
-
                 </p>
 
                 <div className="collections-progress">
@@ -1016,16 +816,13 @@ export default function Collections() {
                       )
                     }
                   >
-
                     LOAD MORE MATCHDAY JERSEYS ↓
-
                   </button>
 
                 )}
 
               </div>
-
-          )}
+            )}
 
         </section>
 
@@ -1038,75 +835,47 @@ export default function Collections() {
       <section className="collections-benefits">
 
         <div>
-
           <span>♧</span>
 
           <div>
-
             <h3>ALL INDIA DELIVERY</h3>
-
             <p>
-
               Free shipping on orders above ₹7,999.
-
             </p>
-
           </div>
-
         </div>
 
         <div>
-
           <span>↔</span>
 
           <div>
-
             <h3>FIND YOUR PERFECT FIT</h3>
-
             <p>
-
               Choose your favourite jersey size.
-
             </p>
-
           </div>
-
         </div>
 
         <div>
-
           <span>⇄</span>
 
           <div>
-
             <h3>CUSTOMER SUPPORT</h3>
-
             <p>
-
               For the love of football.
-
             </p>
-
           </div>
-
         </div>
 
         <div>
-
           <span>♢</span>
 
           <div>
-
             <h3>CHECKOUT</h3>
-
             <p>
-
               Cash on Delivery available.
-
             </p>
-
           </div>
-
         </div>
 
       </section>
@@ -1120,42 +889,29 @@ export default function Collections() {
         <div>
 
           <span>
-
             THE CLUB YOU WANT TO BE IN.
-
           </span>
 
           <h2>
-
             FIRST TO KNOW. FIRST TO WEAR.
-
           </h2>
 
           <p>
-
             New drops, retro finds and football stories.
             Straight to your inbox.
-
           </p>
 
         </div>
 
         <small>
-
           Newsletter subscription coming soon.
-
         </small>
 
       </section>
 
-      {/* ========================================
-          GLOBAL FOOTER
-
-          Rendered by CustomerLayout.jsx.
-      ======================================== */}
+      {/* GLOBAL HEADER AND FOOTER
+          Rendered by CustomerLayout.jsx */}
 
     </div>
-
   );
-
 }

@@ -1,7 +1,8 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 /* ========================================
-   CLUB 7 GLOBAL HEADER VARIABLES
+   GLOBAL HEADER VARIABLES
 ======================================== */
 
 .club7-header-wrapper {
@@ -74,7 +75,7 @@
 }
 
 /* ========================================
-   MAIN GLOBAL HEADER
+   MAIN HEADER
 ======================================== */
 
 .club7-header-wrapper .club7-header {
@@ -129,7 +130,6 @@
   flex-shrink: 0;
 
   border: 1px solid var(--c7-header-gold);
-
   color: var(--c7-header-gold);
 
   font-family: "Barlow Condensed", sans-serif;
@@ -169,7 +169,7 @@
 }
 
 /* ========================================
-   GLOBAL NAVIGATION
+   DESKTOP NAVIGATION
 ======================================== */
 
 .club7-header-wrapper .club7-header-nav {
@@ -217,10 +217,6 @@
   transition: color 0.2s ease;
 }
 
-/* ========================================
-   NAVIGATION HOVER AND ACTIVE PAGE
-======================================== */
-
 .club7-header-wrapper .club7-header-nav-link:hover,
 .club7-header-wrapper .club7-header-nav-link.active {
   color: var(--c7-header-gold);
@@ -244,7 +240,7 @@
 }
 
 /* ========================================
-   HEADER ACTION BUTTONS AND LINKS
+   ACTION BUTTONS AND LINKS
 ======================================== */
 
 .club7-header-wrapper .club7-header-action {
@@ -282,7 +278,7 @@
 }
 
 /* ========================================
-   SVG HEADER ICONS
+   SVG ICONS
 ======================================== */
 
 .club7-header-wrapper .club7-header-icon {
@@ -358,7 +354,7 @@
 }
 
 /* ========================================
-   LOGOUT BUTTON
+   DESKTOP LOGOUT BUTTON
 ======================================== */
 
 .club7-header-wrapper .club7-header-logout {
@@ -403,6 +399,184 @@
 }
 
 /* ========================================
+   MOBILE HAMBURGER BUTTON
+
+   Hidden on desktop.
+======================================== */
+
+.club7-header-wrapper .club7-mobile-toggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+  margin: 0;
+
+  border: 1px solid transparent;
+
+  background: transparent;
+  color: var(--c7-header-gold);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.club7-header-wrapper .club7-mobile-toggle:hover,
+.club7-header-wrapper .club7-mobile-toggle[aria-expanded="true"] {
+  background: rgba(214, 173, 53, 0.08);
+  border-color: #6f5920;
+}
+
+.club7-header-wrapper .club7-mobile-toggle .club7-header-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ========================================
+   MOBILE NAVIGATION PANEL
+======================================== */
+
+.club7-header-wrapper .club7-mobile-nav {
+  display: none;
+
+  width: 100%;
+
+  padding: 20px 5% 25px;
+
+  background: #080808;
+
+  border-bottom: 1px solid #6f5920;
+}
+
+.club7-header-wrapper .club7-mobile-nav[hidden] {
+  display: none;
+}
+
+/* ========================================
+   MOBILE SECTION HEADINGS
+======================================== */
+
+.club7-header-wrapper .club7-mobile-heading {
+  color: var(--c7-header-gold);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  margin: 15px 0 10px;
+}
+
+.club7-header-wrapper .club7-mobile-heading:first-child {
+  margin-top: 0;
+}
+
+/* ========================================
+   MOBILE NAVIGATION LINKS
+======================================== */
+
+.club7-header-wrapper .club7-mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 15px;
+
+  color: #dddddd;
+  background: #111111;
+
+  border: 1px solid #222222;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.club7-header-wrapper .club7-mobile-nav-link:hover,
+.club7-header-wrapper .club7-mobile-nav-link.active {
+  color: var(--c7-header-gold);
+  background: rgba(214, 173, 53, 0.08);
+  border-color: #6f5920;
+}
+
+.club7-header-wrapper .club7-mobile-nav-link > span:last-child {
+  color: var(--c7-header-gold);
+  font-size: 18px;
+}
+
+/* ========================================
+   MOBILE ACCOUNT AND ORDER ICONS
+======================================== */
+
+.club7-header-wrapper .club7-mobile-link-content {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.club7-header-wrapper .club7-mobile-link-content .club7-header-icon {
+  color: var(--c7-header-gold);
+}
+
+/* ========================================
+   MOBILE LOGOUT
+======================================== */
+
+.club7-header-wrapper .club7-mobile-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 46px;
+
+  padding: 13px;
+  margin-top: 14px;
+
+  border: 1px solid #6f5920;
+
+  background: transparent;
+  color: var(--c7-header-gold);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.club7-header-wrapper .club7-mobile-logout:hover {
+  background: var(--c7-header-gold);
+  color: #080808;
+}
+
+/* ========================================
    KEYBOARD ACCESSIBILITY
 ======================================== */
 
@@ -438,7 +612,9 @@
 }
 
 /* ========================================
-   TABLET RESPONSIVE HEADER
+   TABLET RESPONSIVENESS
+
+   Hamburger navigation begins at 900px.
 ======================================== */
 
 @media (max-width: 900px) {
@@ -447,41 +623,63 @@
     height: auto;
     min-height: 68px;
 
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 
-    padding: 12px 4%;
+    padding: 10px 4%;
     gap: 12px;
   }
 
+  /* HIDE DESKTOP NAVIGATION */
+
   .club7-header-wrapper .club7-header-nav {
-    order: 3;
-
-    flex: 0 0 100%;
-    width: 100%;
-
-    justify-content: center;
-
-    gap: 24px;
-
-    padding: 8px 0 2px;
-
-    border-top: 1px solid #242424;
+    display: none;
   }
 
-  .club7-header-wrapper .club7-header-nav-link {
-    font-size: 11px;
-    padding: 6px 0;
+  /* HIDE DESKTOP-ONLY ACTIONS */
+
+  .club7-header-wrapper .club7-header-desktop-only,
+  .club7-header-wrapper .club7-header-search,
+  .club7-header-wrapper .club7-header-logout {
+    display: none;
   }
+
+  /* KEEP CART AND WISHLIST */
 
   .club7-header-wrapper .club7-header-actions {
     margin-left: auto;
+
     gap: 10px;
+  }
+
+  .club7-header-wrapper .club7-header-action {
+    width: 44px;
+    height: 44px;
+  }
+
+  .club7-header-wrapper .club7-header-count {
+    top: 1px;
+    right: 0;
+  }
+
+  /* SHOW HAMBURGER BUTTON */
+
+  .club7-header-wrapper .club7-mobile-toggle {
+    display: inline-flex;
+  }
+
+  /* SHOW MENU WHEN OPEN */
+
+  .club7-header-wrapper .club7-mobile-nav:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
   }
 
 }
 
 /* ========================================
-   MOBILE RESPONSIVE HEADER
+   MOBILE RESPONSIVENESS
 ======================================== */
 
 @media (max-width: 600px) {
@@ -491,27 +689,27 @@
 
     padding: 6px 10px;
 
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.7px;
   }
 
   .club7-header-wrapper .club7-header {
     min-height: 65px;
 
-    padding: 12px 5%;
+    padding: 10px 4%;
     gap: 10px;
   }
 
   .club7-header-wrapper .club7-header-logo {
-    font-size: 16px;
+    font-size: 17px;
     gap: 6px;
   }
 
   .club7-header-wrapper .club7-header-seven {
-    width: 25px;
-    height: 27px;
+    width: 28px;
+    height: 30px;
 
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .club7-header-wrapper .club7-header-brand small {
@@ -523,55 +721,28 @@
     gap: 6px;
   }
 
-  .club7-header-wrapper .club7-header-action {
-    width: 26px;
-    height: 32px;
-  }
-
   .club7-header-wrapper .club7-header-icon {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 
   .club7-header-wrapper .club7-header-count {
     min-width: 15px;
     height: 15px;
 
-    top: -2px;
-    right: -4px;
+    top: 1px;
+    right: 0;
 
     font-size: 8px;
   }
 
-  .club7-header-wrapper .club7-header-logout {
-    padding: 7px;
-
-    font-size: 8px;
-    letter-spacing: 0.5px;
+  .club7-header-wrapper .club7-mobile-nav {
+    padding: 16px 4% 22px;
   }
 
-  .club7-header-wrapper .club7-header-nav {
-    justify-content: flex-start;
-
-    gap: 20px;
-
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-
-    padding: 10px 3px 6px;
-
-    scrollbar-width: none;
-  }
-
-  .club7-header-wrapper .club7-header-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .club7-header-wrapper .club7-header-nav-link {
-    flex-shrink: 0;
-
-    font-size: 10px;
-    padding: 6px 0;
+  .club7-header-wrapper .club7-mobile-nav-link {
+    padding: 12px;
+    font-size: 13px;
   }
 
 }
@@ -591,17 +762,17 @@
     gap: 4px;
   }
 
-  .club7-header-wrapper .club7-header-action {
-    width: 23px;
-  }
-
   .club7-header-wrapper .club7-header-logo {
     font-size: 15px;
   }
 
-  .club7-header-wrapper .club7-header-logout {
-    padding: 6px;
+  .club7-header-wrapper .club7-header-announcement {
     font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+
+  .club7-header-wrapper .club7-mobile-nav-link {
+    font-size: 12px;
   }
 
 }

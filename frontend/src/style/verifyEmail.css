@@ -245,3 +245,55 @@
   outline-offset: 4px;
 }
 
+
+/* ========================================
+   FINAL OTP VERIFICATION RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .verify-page {
+    min-height: 100vh;
+    padding: 24px 12px;
+    align-items: flex-start;
+  }
+
+  .verify-container {
+    min-width: 0;
+  }
+
+  .verify-card input {
+    font-size: 16px;
+  }
+
+  .verify-card .otp-input {
+    font-size: 24px;
+    letter-spacing: 8px;
+  }
+
+  .verify-card .resend-button,
+  .verify-card .back-login {
+    min-height: 44px;
+  }
+
+  .verify-description,
+  .verify-error,
+  .verify-success {
+    overflow-wrap: anywhere;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .verify-card {
+    padding: 22px 15px;
+  }
+
+  .verify-card .otp-input {
+    font-size: 22px;
+    letter-spacing: 6px;
+  }
+
+}
+

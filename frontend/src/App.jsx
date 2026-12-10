@@ -5,8 +5,9 @@ import {
   Navigate,
   Route,
   Routes,
+  Outlet,
   useLocation,
-  useNavigationType
+  useNavigationType,
 } from "react-router-dom";
 
 // ========================================
@@ -44,6 +45,12 @@ import MyOrders from "./pages/MyOrders.jsx";
 import OrderDetails from "./pages/OrderDetails.jsx";
 
 // ========================================
+// STORE POLICIES AND CONTACT
+// ========================================
+
+import StorePolicies from "./pages/StorePolicies.jsx";
+
+// ========================================
 // GLOBAL CUSTOMER LAYOUT
 // ========================================
 
@@ -61,12 +68,24 @@ import AdminDashboard from "./pages/AdminDashboard.jsx";
 
 import {
   AuthProvider,
-  useAuth
+  useAuth,
 } from "./Context/AuthContext.jsx";
 
 import { CartProvider } from "./Context/CartContext.jsx";
-
 import { WishlistProvider } from "./Context/WishlistContext.jsx";
+
+// ========================================
+// PUBLIC POLICY ROUTES
+// ========================================
+
+const PUBLIC_POLICY_PATHS = [
+  "/shipping-policy",
+  "/return-policy",
+  "/cancellation-policy",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/contact-us",
+];
 
 // ========================================
 // GLOBAL SCROLL MANAGEMENT
@@ -88,9 +107,13 @@ function ScrollManager() {
       let targetId;
 
       try {
+
         targetId = decodeURIComponent(hash.slice(1));
+
       } catch {
+
         targetId = hash.slice(1);
+
       }
 
       let observer;
@@ -106,7 +129,7 @@ function ScrollManager() {
 
         target.scrollIntoView({
           behavior: "instant",
-          block: "start"
+          block: "start",
         });
 
         observer?.disconnect();
@@ -114,6 +137,7 @@ function ScrollManager() {
         window.clearTimeout(timeout);
 
         return true;
+
       }
 
       if (scrollToTarget()) {
@@ -130,7 +154,7 @@ function ScrollManager() {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["id"]
+        attributeFilter: ["id"],
       });
 
       timeout = window.setTimeout(() => {
@@ -144,8 +168,7 @@ function ScrollManager() {
 
     }
 
-    // Avoid forcing the page to the top when
-    // using browser Back or Forward navigation.
+    // Preserve browser Back and Forward navigation.
 
     if (navigationType === "POP") {
       return;
@@ -156,12 +179,13 @@ function ScrollManager() {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "instant"
+      behavior: "instant",
     });
 
   }, [pathname, hash, navigationType]);
 
   return null;
+
 }
 
 // ========================================
@@ -171,6 +195,7 @@ function ScrollManager() {
 function SessionLoading() {
 
   return (
+
     <div style={screenStyles.container}>
 
       <div style={screenStyles.logo}>
@@ -189,7 +214,9 @@ function SessionLoading() {
       </p>
 
     </div>
+
   );
+
 }
 
 // ========================================
@@ -201,10 +228,11 @@ function SessionError() {
   const {
     sessionError,
     validateSession,
-    logout
+    logout,
   } = useAuth();
 
   return (
+
     <div style={screenStyles.container}>
 
       <div style={screenStyles.logo}>
@@ -244,7 +272,9 @@ function SessionError() {
       </button>
 
     </div>
+
   );
+
 }
 
 // ========================================
@@ -255,8 +285,20 @@ function SessionGate({ children }) {
 
   const {
     loading,
-    sessionError
+    sessionError,
   } = useAuth();
+
+  const { pathname } = useLocation();
+
+  // Public policies do not require
+  // a validated customer session.
+
+  const normalizedPath =
+    pathname.replace(/\/+$/, "").toLowerCase();
+
+  if (PUBLIC_POLICY_PATHS.includes(normalizedPath)) {
+    return children;
+  }
 
   if (loading) {
     return <SessionLoading />;
@@ -267,6 +309,7 @@ function SessionGate({ children }) {
   }
 
   return children;
+
 }
 
 // ========================================
@@ -278,11 +321,14 @@ function DefaultRoute() {
   const { isAuthenticated } = useAuth();
 
   return (
+
     <Navigate
       to={isAuthenticated ? "/home" : "/login"}
       replace
     />
+
   );
+
 }
 
 // ========================================
@@ -298,6 +344,7 @@ function GuestOnly({ children }) {
   }
 
   return children;
+
 }
 
 // ========================================
@@ -313,6 +360,7 @@ function Protected({ children }) {
   }
 
   return children;
+
 }
 
 // ========================================
@@ -323,7 +371,7 @@ function AdminProtected({ children }) {
 
   const {
     isAuthenticated,
-    isAdmin
+    isAdmin,
   } = useAuth();
 
   if (!isAuthenticated) {
@@ -335,6 +383,37 @@ function AdminProtected({ children }) {
   }
 
   return children;
+
+}
+
+// ========================================
+// PUBLIC POLICY LAYOUT
+// ========================================
+
+function PolicyLayout() {
+
+  const {
+    isAuthenticated,
+    loading,
+    sessionError,
+  } = useAuth();
+
+  // Authenticated customers retain the
+  // existing global header and footer.
+
+  if (
+    isAuthenticated &&
+    !loading &&
+    !sessionError
+  ) {
+    return <CustomerLayout />;
+  }
+
+  // Guests can read policies without
+  // accessing protected customer pages.
+
+  return <Outlet />;
+
 }
 
 // ========================================
@@ -344,11 +423,10 @@ function AdminProtected({ children }) {
 function AppRoutes() {
 
   return (
+
     <Routes>
 
-      {/* ========================================
-          DEFAULT ROUTE
-      ======================================== */}
+      {/* DEFAULT ROUTE */}
 
       <Route
         path="/"
@@ -357,9 +435,6 @@ function AppRoutes() {
 
       {/* ========================================
           AUTHENTICATION ROUTES
-
-          These pages do not use the global
-          customer header or footer.
       ======================================== */}
 
       <Route
@@ -399,12 +474,74 @@ function AppRoutes() {
       />
 
       {/* ========================================
+          PUBLIC STORE POLICIES AND CONTACT
+
+          Accessible without login.
+      ======================================== */}
+
+      <Route element={<PolicyLayout />}>
+
+        {/* SHIPPING POLICY */}
+
+        <Route
+          path="/shipping-policy"
+          element={
+            <StorePolicies policy="shipping" />
+          }
+        />
+
+        {/* RETURN, REFUND AND EXCHANGE POLICY */}
+
+        <Route
+          path="/return-policy"
+          element={
+            <StorePolicies policy="returns" />
+          }
+        />
+
+        {/* CANCELLATION POLICY */}
+
+        <Route
+          path="/cancellation-policy"
+          element={
+            <StorePolicies policy="cancellation" />
+          }
+        />
+
+        {/* PRIVACY POLICY */}
+
+        <Route
+          path="/privacy-policy"
+          element={
+            <StorePolicies policy="privacy" />
+          }
+        />
+
+        {/* TERMS AND CONDITIONS */}
+
+        <Route
+          path="/terms-and-conditions"
+          element={
+            <StorePolicies policy="terms" />
+          }
+        />
+
+        {/* CONTACT INFORMATION */}
+
+        <Route
+          path="/contact-us"
+          element={
+            <StorePolicies policy="contact" />
+          }
+        />
+
+      </Route>
+
+      {/* ========================================
           GLOBAL CUSTOMER WEBSITE LAYOUT
 
-          All customer pages share one Header
-          and one Footer.
-
-          Only the Outlet content changes.
+          All protected customer pages share
+          one Header and one Footer.
       ======================================== */}
 
       <Route
@@ -525,7 +662,7 @@ function AppRoutes() {
       {/* ========================================
           ADMIN DASHBOARD
 
-          Admin retains its own separate layout.
+          Admin retains its separate layout.
       ======================================== */}
 
       <Route
@@ -547,7 +684,9 @@ function AppRoutes() {
       />
 
     </Routes>
+
   );
+
 }
 
 // ========================================
@@ -583,6 +722,7 @@ export default function App() {
     </AuthProvider>
 
   );
+
 }
 
 // ========================================
@@ -602,7 +742,7 @@ const screenStyles = {
     textAlign: "center",
     padding: "24px",
     boxSizing: "border-box",
-    fontFamily: "Arial, sans-serif"
+    fontFamily: "Arial, sans-serif",
   },
 
   logo: {
@@ -615,14 +755,14 @@ const screenStyles = {
     justifyContent: "center",
     fontSize: "42px",
     fontWeight: "bold",
-    marginBottom: "24px"
+    marginBottom: "24px",
   },
 
   heading: {
     color: "#c9a66b",
     fontSize: "24px",
     letterSpacing: "4px",
-    margin: "0 0 16px"
+    margin: "0 0 16px",
   },
 
   description: {
@@ -630,7 +770,7 @@ const screenStyles = {
     fontSize: "14px",
     lineHeight: "1.7",
     maxWidth: "420px",
-    margin: "0 0 16px"
+    margin: "0 0 16px",
   },
 
   button: {
@@ -641,7 +781,7 @@ const screenStyles = {
     fontWeight: "bold",
     letterSpacing: "1px",
     cursor: "pointer",
-    marginTop: "12px"
+    marginTop: "12px",
   },
 
   secondaryButton: {
@@ -652,7 +792,7 @@ const screenStyles = {
     fontWeight: "bold",
     letterSpacing: "1px",
     cursor: "pointer",
-    marginTop: "12px"
-  }
+    marginTop: "12px",
+  },
 
 };

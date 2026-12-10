@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
-
 import { Link } from "react-router-dom";
 
 import { useCart } from "../Context/CartContext.jsx";
 import { useWishlist } from "../Context/WishlistContext.jsx";
 
 import "../style/TrainingCollection.css";
+
+// ========================================
+// CONFIGURATION
+// ========================================
 
 const API = "http://localhost:5000";
 
@@ -641,98 +644,20 @@ export default function TrainingCollection() {
       <main className="tc-main">
 
         {/* ========================================
-            BREADCRUMB
+            COMPACT COLLECTION HEADER
+
+            Breadcrumbs, promotional badge,
+            large heading, description and
+            statistics removed.
         ======================================== */}
 
-        <div className="tc-breadcrumb">
+        <div className="tc-category-bar tc-compact-header">
 
-          <Link to="/home">
+          <h1 className="tc-accessible-heading">
 
-            HOME
-
-          </Link>
-
-          <span>/</span>
-
-          <Link to="/collections">
-
-            COLLECTIONS
-
-          </Link>
-
-          <span>/</span>
-
-          <strong>
-
-            TRAINING & LIFESTYLE
-
-          </strong>
-
-        </div>
-
-        {/* ========================================
-            HERO SECTION
-        ======================================== */}
-
-        <section className="tc-hero">
-
-          <div className="tc-hero-badge">
-
-            ✦ THE PERFORMANCE & CULTURE VAULT
-
-          </div>
-
-          <h1>
-
-            THE TRAINING & LIFESTYLE{" "}
-
-            <em>REPERTOIRE.</em>
+            Training & Lifestyle
 
           </h1>
-
-          <div className="tc-hero-bottom">
-
-            <p>
-
-              High-performance pre-match warmups,
-              aerodynamic drill tops, fleece tracksuits
-              and football terrace streetwear crafted
-              for athletes and style purists.
-
-            </p>
-
-            <div className="tc-hero-count">
-
-              <small>
-
-                CLUB 7 TRAINING COLLECTION
-
-              </small>
-
-              <strong>
-
-                {trainingProducts.length} ACTIVE
-                SILHOUETTES
-
-              </strong>
-
-              <span>
-
-                {teams.length} TEAMS
-
-              </span>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* ========================================
-            APPAREL CATEGORY
-        ======================================== */}
-
-        <div className="tc-category-bar">
 
           <button
             type="button"
@@ -923,9 +848,7 @@ export default function TrainingCollection() {
             id="tc-results"
           >
 
-            {/* ========================================
-                RESULTS TOOLBAR
-            ======================================== */}
+            {/* RESULTS TOOLBAR */}
 
             <div className="tc-results-toolbar">
 
@@ -975,12 +898,12 @@ export default function TrainingCollection() {
               </div>
 
               {/* ========================================
-                  SEARCH AND SORTING CONTROLS
+                  SEARCH AND SORTING
               ======================================== */}
 
               <div className="tc-toolbar-controls">
 
-                {/* SEARCH MOVED FROM OLD HEADER */}
+                {/* SEARCH */}
 
                 <div className="tc-page-search">
 

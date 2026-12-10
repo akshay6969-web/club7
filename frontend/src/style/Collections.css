@@ -1278,3 +1278,376 @@
   }
 
 }
+
+/* ========================================
+   COMPACT COLLECTION HEADER
+======================================== */
+
+.collections-page .collections-compact-header {
+  height: auto;
+  min-height: 0;
+
+  padding-top: 25px;
+  padding-bottom: 20px;
+
+  margin-top: 0;
+  margin-bottom: 0;
+
+  background: transparent;
+  border: none;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  gap: 18px;
+}
+
+/* REMOVE OLD HERO DECORATIONS */
+
+.collections-page .collections-compact-header::before,
+.collections-page .collections-compact-header::after {
+  display: none;
+}
+
+/* COMPACT BREADCRUMB */
+
+.collections-compact-header .collections-breadcrumb {
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+/* ALL JERSEYS BUTTON */
+
+.collections-compact-header .collections-all-button {
+  margin: 0;
+  padding: 13px 25px;
+  min-height: 44px;
+}
+
+/* ACCESSIBLE PAGE HEADING */
+
+.collections-page .collections-accessible-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .collections-page .collections-compact-header {
+    padding-top: 20px;
+    padding-bottom: 15px;
+    gap: 15px;
+  }
+
+  .collections-compact-header .collections-all-button {
+    padding: 12px 20px;
+    font-size: 11px;
+  }
+}
+
+
+
+/* ========================================
+   FINAL TABLET & MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1200px) {
+
+  .collections-layout,
+  .collections-sidebar,
+  .collections-results {
+    min-width: 0;
+  }
+
+  .collection-product-image > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .collection-product-details {
+    overflow-wrap: anywhere;
+  }
+
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .collections-page .collections-toolbar-actions {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .collections-page .collections-page-search {
+    flex: 1 1 220px;
+  }
+
+  .collections-toolbar-actions > button,
+  .collections-sort select {
+    min-height: 44px;
+  }
+
+  .collections-sort {
+    min-width: 0;
+  }
+
+  .collections-sort select {
+    max-width: 100%;
+  }
+
+  .collections-filter-heading button {
+    min-height: 36px;
+  }
+
+}
+
+/* ========================================
+   SMALL TABLETS & MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .collections-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 4% 40px;
+  }
+
+  .collections-sidebar {
+    width: 100%;
+  }
+
+  .collections-concierge {
+    display: none;
+  }
+
+  .collections-checkbox {
+    min-height: 30px;
+    margin-bottom: 8px;
+  }
+
+  .collections-checkbox input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .collections-filter-group {
+    padding: 18px 0;
+  }
+
+  .collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+}
+
+/* ========================================
+   MOBILE PRODUCT EXPERIENCE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .collections-page .collections-compact-header {
+    padding: 15px 4%;
+  }
+
+  .collections-page .collections-toolbar {
+    padding: 15px 4%;
+  }
+
+  .collections-page .collections-toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .collections-page .collections-page-search {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .collections-page .collections-page-search input {
+    font-size: 16px;
+  }
+
+  .collections-toolbar-actions > button {
+    width: 100%;
+    padding: 10px 6px;
+  }
+
+  .collections-sort {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .collections-sort select {
+    width: 100%;
+    padding: 10px 6px;
+  }
+
+  .collections-grid {
+    gap: 10px;
+  }
+
+  .collection-product {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .collection-product-image {
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+  }
+
+  .collection-product-image img {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: contain;
+  }
+
+  .collection-product-tag {
+    top: 8px;
+    left: 6px;
+    max-width: calc(100% - 58px);
+    padding: 5px 6px;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .collection-wishlist-button {
+    width: 40px;
+    height: 40px;
+    top: 6px;
+    right: 6px;
+    font-size: 23px;
+  }
+
+  .collection-product-details {
+    padding: 10px;
+  }
+
+  .collection-product-details h3 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .collection-product-price {
+    font-size: 15px;
+  }
+
+  .collection-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .collection-sizes button {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 3px;
+  }
+
+  .collection-add-cart {
+    width: 100%;
+    min-height: 44px;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .collection-cart-message {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .collections-load-more {
+    margin-top: 30px;
+  }
+
+  .collections-load-more button {
+    width: 100%;
+    max-width: 350px;
+    min-height: 44px;
+    padding: 12px;
+  }
+
+  .collections-benefits {
+    gap: 20px;
+    padding: 25px 4%;
+  }
+
+  .collections-newsletter {
+    padding: 30px 4%;
+    gap: 15px;
+  }
+
+  .collections-newsletter h2 {
+    font-size: 32px;
+  }
+
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+  .collections-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collection-product-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .collection-sizes {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .collection-product-details {
+    padding: 15px;
+  }
+
+  .collection-product-details h3 {
+    font-size: 24px;
+  }
+
+}
+
+/* ========================================
+   TOUCH DEVICE OPTIMIZATION
+======================================== */
+
+@media (hover: none) {
+
+  .collection-product:hover {
+    transform: none;
+  }
+
+  .collection-product:hover img {
+    transform: none;
+  }
+
+}

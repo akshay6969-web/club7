@@ -1541,3 +1541,573 @@
   }
 
 }
+
+
+/* ========================================
+   CLUB 7 - COMPACT RETRO COLLECTION HEADER
+======================================== */
+
+.rc-page .rc-compact-header {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  margin: 0 0 24px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+/* REMOVE OLD DECORATIONS */
+
+.rc-page .rc-compact-header::before,
+.rc-page .rc-compact-header::after {
+  display: none;
+}
+
+/* CATEGORY TAB BUTTONS */
+
+.rc-page .rc-compact-header > button {
+  margin: 0;
+  padding: 13px 25px;
+
+  min-height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ACCESSIBLE PAGE HEADING */
+
+.rc-page .rc-accessible-heading {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .rc-page .rc-compact-header {
+    gap: 10px;
+  }
+
+  .rc-page .rc-compact-header > button {
+    padding: 12px 18px;
+    font-size: 11px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .rc-page .rc-compact-header {
+    margin-bottom: 18px;
+    gap: 8px;
+  }
+
+  .rc-page .rc-compact-header > button {
+    min-height: 42px;
+    padding: 11px 15px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+}
+
+/* ========================================
+   FINAL TABLET & MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1250px) {
+
+  .rc-layout,
+  .rc-filters,
+  .rc-results {
+    min-width: 0;
+  }
+
+  .rc-product-image > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rc-product-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .rc-main {
+    padding: 25px 4% 0;
+  }
+
+  .rc-layout {
+    gap: 20px;
+  }
+
+  .rc-page .rc-results-toolbar {
+    padding: 15px;
+  }
+
+  .rc-page .rc-toolbar-controls {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .rc-page .rc-page-search {
+    flex: 1 1 220px;
+    min-height: 44px;
+  }
+
+  .rc-page .rc-toolbar-controls .rc-sort select {
+    min-height: 44px;
+  }
+
+  .rc-filter-heading button {
+    min-height: 36px;
+  }
+
+  .rc-team-options button {
+    min-height: 36px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .rc-size-options button {
+    min-height: 40px;
+  }
+
+  .rc-price-slider {
+    height: 8px;
+  }
+
+  .rc-price-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rc-price-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+}
+
+/* ========================================
+   SMALL TABLETS & MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .rc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .rc-filters {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .rc-filter-group {
+    padding: 18px 0;
+  }
+
+  .rc-filter-title {
+    flex-wrap: wrap;
+  }
+
+  .rc-team-options {
+    gap: 8px;
+  }
+
+  .rc-size-options {
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .rc-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+}
+
+/* ========================================
+   MOBILE PRODUCT EXPERIENCE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .rc-main {
+    padding: 15px 4% 0;
+  }
+
+  /* CATEGORY TABS */
+
+  .rc-page .rc-compact-header {
+    margin-bottom: 15px;
+    gap: 8px;
+  }
+
+  .rc-page .rc-compact-header > button {
+    flex: 1 1 140px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .rc-layout {
+    gap: 16px;
+  }
+
+  /* RESULTS TOOLBAR */
+
+  .rc-page .rc-results-toolbar {
+    padding: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .rc-results-count {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .rc-active-filters button {
+    min-height: 32px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* SEARCH & SORTING */
+
+  .rc-page .rc-toolbar-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .rc-page .rc-page-search {
+    width: 100%;
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+
+  .rc-page .rc-page-search input {
+    font-size: 16px;
+  }
+
+  .rc-page .rc-toolbar-controls .rc-sort {
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .rc-page .rc-toolbar-controls .rc-sort select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  /* PRODUCT GRID */
+
+  .rc-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .rc-product-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rc-product-top {
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .rc-product-badge {
+    min-width: 0;
+    padding: 5px;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+    overflow-wrap: anywhere;
+  }
+
+  .rc-wishlist {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    flex-shrink: 0;
+    font-size: 24px;
+  }
+
+  /* PRODUCT IMAGE */
+
+  .rc-product-image {
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+    padding: 8px;
+  }
+
+  .rc-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* PRODUCT INFORMATION */
+
+  .rc-product-info {
+    padding: 10px;
+  }
+
+  .rc-product-team {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .rc-product-info h3 {
+    min-height: 48px;
+    margin: 8px 0 12px;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .rc-product-price strong {
+    font-size: 26px;
+  }
+
+  .rc-in-stock,
+  .rc-out-of-stock {
+    font-size: 11px;
+  }
+
+  /* QUICK SIZE SELECTION */
+
+  .rc-quick-size {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .rc-quick-size button {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    font-size: 10px;
+  }
+
+  /* ADD TO CART */
+
+  .rc-add-cart {
+    width: 100%;
+    min-height: 44px;
+    font-size: 10px;
+    letter-spacing: 0.2px;
+  }
+
+  .rc-cart-message {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  /* PAGINATION */
+
+  .rc-pagination {
+    gap: 15px;
+    margin-top: 25px;
+    padding: 20px 0;
+  }
+
+  .rc-load-more {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+  }
+
+  .rc-page-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .rc-page-buttons button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* STORE SERVICES */
+
+  .rc-services {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 35px;
+    padding: 25px 0;
+    gap: 20px;
+  }
+
+  .rc-service-icon {
+    flex-shrink: 0;
+  }
+
+  .rc-services h3 {
+    font-size: 20px;
+  }
+
+  /* NEWSLETTER */
+
+  .rc-newsletter {
+    padding: 30px 15px;
+  }
+
+  .rc-newsletter h2 {
+    font-size: 32px;
+  }
+
+  .rc-newsletter form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rc-newsletter input {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .rc-newsletter button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* LOADING & EMPTY STATES */
+
+  .rc-empty {
+    min-height: 240px;
+    padding: 25px 15px;
+  }
+
+  .rc-empty h3 {
+    font-size: 26px;
+  }
+
+  .rc-empty-actions {
+    width: 100%;
+  }
+
+  .rc-empty-actions button,
+  .rc-empty-actions a {
+    width: 100%;
+    min-height: 44px;
+  }
+
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+  .rc-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rc-product-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .rc-product-info {
+    padding: 15px;
+  }
+
+  .rc-product-info h3 {
+    min-height: 0;
+    font-size: 24px;
+  }
+
+  .rc-quick-size {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+}
+
+/* ========================================
+   TOUCH DEVICE OPTIMIZATION
+======================================== */
+
+@media (hover: none) {
+
+  .rc-product-card:hover .rc-product-image img {
+    transform: none;
+  }
+
+  .rc-wishlist:hover:not(:disabled) {
+    transform: none;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rc-product-card,
+  .rc-product-image img,
+  .rc-page button {
+    transition: none;
+  }
+
+  .rc-product-card:hover .rc-product-image img,
+  .rc-wishlist:hover:not(:disabled) {
+    transform: none;
+  }
+
+}

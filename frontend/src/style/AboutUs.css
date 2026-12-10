@@ -1176,3 +1176,43 @@
   }
 
 }
+
+
+/* FINAL MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .au-hero-content {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .au-breadcrumb {
+    flex-wrap: wrap;
+  }
+
+  .au-join h2 {
+    font-size: clamp(38px, 10vw, 65px);
+  }
+
+  .au-section-heading h2,
+  .au-services-heading h2 {
+    font-size: clamp(36px, 9vw, 55px);
+  }
+
+  .au-page h1,
+  .au-page h2,
+  .au-page h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .au-shopping-step > div {
+    min-width: 0;
+  }
+
+  .au-faq-item summary {
+    min-height: 48px;
+    overflow-wrap: anywhere;
+  }
+
+}

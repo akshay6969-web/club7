@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
-
 import { Link } from "react-router-dom";
 
 import { useCart } from "../Context/CartContext.jsx";
 import { useWishlist } from "../Context/WishlistContext.jsx";
 
 import "../style/ClubRepertoire.css";
+
+// ========================================
+// CONFIGURATION
+// ========================================
 
 const API = "http://localhost:5000";
 
@@ -565,48 +568,19 @@ export default function ClubRepertoire() {
       <main className="cr-main">
 
         {/* ========================================
-            BREADCRUMB
+            COMPACT COLLECTION HEADER
+
+            Breadcrumbs, promotional badge,
+            large heading and description removed.
         ======================================== */}
 
-        <div className="cr-breadcrumb">
+        <section className="cr-hero cr-compact-header">
 
-          <div>
+          <h1 className="cr-accessible-heading">
 
-            <Link to="/home">HOME</Link>
-
-            <span> / </span>
-
-            <span>CLUB JERSEYS</span>
-
-          </div>
-
-          <span className="cr-drop-label">
-
-            ● CLUB COLLECTION & EUROPEAN ELITE
-
-          </span>
-
-        </div>
-
-        {/* ========================================
-            HERO SECTION
-        ======================================== */}
-
-        <section className="cr-hero">
-
-          <h1>
-
-            THE CLUB <em>REPERTOIRE.</em>
+            Club Jerseys
 
           </h1>
-
-          <p>
-
-            Explore football kits from your favourite
-            clubs. Celebrate iconic colours, legendary
-            moments and unforgettable football heritage.
-
-          </p>
 
           <button
             type="button"
@@ -789,9 +763,7 @@ export default function ClubRepertoire() {
             id="cr-results"
           >
 
-            {/* ========================================
-                RESULTS AND SEARCH TOOLBAR
-            ======================================== */}
+            {/* RESULTS AND SEARCH TOOLBAR */}
 
             <div className="cr-results-toolbar">
 
@@ -803,7 +775,7 @@ export default function ClubRepertoire() {
 
               </span>
 
-              {/* SEARCH BOX - MOVED FROM OLD HEADER */}
+              {/* SEARCH BOX */}
 
               <div className="cr-page-search">
 

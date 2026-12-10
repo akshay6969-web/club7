@@ -57,3 +57,62 @@
   outline-offset: 2px;
 }
 
+
+/* ========================================
+   FINAL SIGNUP MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .signup-grid .panel-meta {
+    margin-bottom: 30px;
+  }
+
+  .signup-password-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .signup-password-row label {
+    font-size: 12px;
+  }
+
+  .signup-password-row input,
+  .signup-password-wrapper input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .signup-password-toggle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .password-hint {
+    flex-wrap: wrap;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .membership-options {
+    flex-direction: column;
+  }
+
+  .membership-option {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .signup-form .check-row {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .signup-register {
+    margin-top: 24px;
+  }
+
+}
+

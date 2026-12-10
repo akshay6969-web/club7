@@ -1,15 +1,19 @@
-import React from "react";
+
+import React, {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import {
   Link,
   NavLink,
+  useLocation,
   useNavigate,
 } from "react-router-dom";
 
 import { useAuth } from "../Context/AuthContext.jsx";
-
 import { useCart } from "../Context/CartContext.jsx";
-
 import { useWishlist } from "../Context/WishlistContext.jsx";
 
 import "../style/Header.css";
@@ -19,30 +23,12 @@ import "../style/Header.css";
 // ========================================
 
 const NAVIGATION_LINKS = [
-  {
-    name: "Home",
-    path: "/home",
-  },
-  {
-    name: "Shop",
-    path: "/collections",
-  },
-  {
-    name: "Club Jerseys",
-    path: "/club-collection",
-  },
-  {
-    name: "National Teams",
-    path: "/national-collection",
-  },
-  {
-    name: "Training",
-    path: "/training-collection",
-  },
-  {
-    name: "Retro",
-    path: "/retro-collection",
-  },
+  { name: "Home", path: "/home" },
+  { name: "Shop", path: "/collections" },
+  { name: "Club Jerseys", path: "/club-collection" },
+  { name: "National Teams", path: "/national-collection" },
+  { name: "Training", path: "/training-collection" },
+  { name: "Retro", path: "/retro-collection" },
 ];
 
 // ========================================
@@ -50,7 +36,9 @@ const NAVIGATION_LINKS = [
 // ========================================
 
 function HeaderIcon({ name, filled = false }) {
+
   const icons = {
+
     search: (
       <>
         <circle cx="11" cy="11" r="7" />
@@ -85,6 +73,30 @@ function HeaderIcon({ name, filled = false }) {
         <path d="M8 16h5" />
       </>
     ),
+
+    menu: (
+      <>
+        <path d="M3 6h18" />
+        <path d="M3 12h18" />
+        <path d="M3 18h18" />
+      </>
+    ),
+
+    close: (
+      <>
+        <path d="m6 6 12 12" />
+        <path d="M18 6 6 18" />
+      </>
+    ),
+
+    logout: (
+      <>
+        <path d="M10 17l5-5-5-5" />
+        <path d="M15 12H3" />
+        <path d="M15 3h6v18h-6" />
+      </>
+    ),
+
   };
 
   return (
@@ -111,6 +123,7 @@ function HeaderIcon({ name, filled = false }) {
 // ========================================
 
 function HeaderCount({ count }) {
+
   if (!Number.isFinite(count) || count <= 0) {
     return null;
   }
@@ -130,63 +143,135 @@ function HeaderCount({ count }) {
 // ========================================
 
 export default function Header() {
+
   const navigate = useNavigate();
 
+  const location = useLocation();
+
+  const menuButtonRef = useRef(null);
+
   // ========================================
-  // CENTRALIZED AUTHENTICATION
+  // MOBILE MENU STATE
+  // ========================================
+
+  const [mobileMenuOpen, setMobileMenuOpen] =
+    useState(false);
+
+  // ========================================
+  // AUTHENTICATION AND CONTEXTS
   // ========================================
 
   const { logout } = useAuth();
 
-  // ========================================
-  // SHOPPING CART CONTEXT
-  // ========================================
-
   const { cartCount = 0 } = useCart();
-
-  // ========================================
-  // WISHLIST CONTEXT
-  // ========================================
 
   const { wishlistCount = 0 } = useWishlist();
 
   // ========================================
-  // LOGOUT FUNCTION
+  // CLOSE MENU WHEN ROUTE CHANGES
+  // ========================================
+
+  useEffect(() => {
+
+    setMobileMenuOpen(false);
+
+  }, [location.pathname, location.search, location.hash]);
+
+  // ========================================
+  // ESCAPE KEY SUPPORT
+  // ========================================
+
+  useEffect(() => {
+
+    if (!mobileMenuOpen) return;
+
+    function handleEscape(event) {
+
+      if (event.key === "Escape") {
+
+        setMobileMenuOpen(false);
+
+        menuButtonRef.current?.focus();
+
+      }
+
+    }
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+
+      document.removeEventListener(
+        "keydown",
+        handleEscape
+      );
+
+    };
+
+  }, [mobileMenuOpen]);
+
+  // ========================================
+  // CLOSE MOBILE MENU
+  // ========================================
+
+  function closeMobileMenu() {
+
+    setMobileMenuOpen(false);
+
+  }
+
+  // ========================================
+  // LOGOUT
   // ========================================
 
   function handleLogout() {
+
+    closeMobileMenu();
+
     logout();
 
     navigate("/login", {
       replace: true,
     });
+
   }
 
   // ========================================
-  // ACTIVE NAVIGATION CLASS
+  // ACTIVE NAVIGATION CLASSES
   // ========================================
 
   function navigationClass({ isActive }) {
+
     return isActive
       ? "club7-header-nav-link active"
       : "club7-header-nav-link";
+
   }
 
-  // ========================================
-  // ACTIVE ACTION CLASS
-  // ========================================
-
   function actionClass({ isActive }) {
+
     return isActive
       ? "club7-header-action active"
       : "club7-header-action";
+
   }
 
-  // ========================================
-  // GLOBAL HEADER DESIGN
-  // ========================================
+  function desktopActionClass(state) {
+
+    return `${actionClass(state)} club7-header-desktop-only`;
+
+  }
+
+  function mobileNavigationClass({ isActive }) {
+
+    return isActive
+      ? "club7-mobile-nav-link active"
+      : "club7-mobile-nav-link";
+
+  }
 
   return (
+
     <div className="club7-header-wrapper">
 
       {/* ========================================
@@ -208,14 +293,13 @@ export default function Header() {
 
       <header className="club7-header">
 
-        {/* ========================================
-            CLUB 7 LOGO
-        ======================================== */}
+        {/* CLUB 7 LOGO */}
 
         <Link
           to="/home"
           className="club7-header-logo"
           aria-label="Club 7 Store Home"
+          onClick={closeMobileMenu}
         >
 
           <span className="club7-header-seven">
@@ -233,7 +317,7 @@ export default function Header() {
         </Link>
 
         {/* ========================================
-            GLOBAL NAVIGATION
+            DESKTOP NAVIGATION
         ======================================== */}
 
         <nav
@@ -264,7 +348,7 @@ export default function Header() {
 
         <div className="club7-header-actions">
 
-          {/* SEARCH BUTTON */}
+          {/* GLOBAL SEARCH */}
 
           <button
             type="button"
@@ -278,11 +362,11 @@ export default function Header() {
 
           </button>
 
-          {/* MY ACCOUNT BUTTON */}
+          {/* MY ACCOUNT */}
 
           <NavLink
             to="/account"
-            className={actionClass}
+            className={desktopActionClass}
             aria-label="My Account"
             title="My Account"
           >
@@ -291,15 +375,14 @@ export default function Header() {
 
           </NavLink>
 
-          {/* WISHLIST BUTTON */}
+          {/* WISHLIST */}
 
           <NavLink
             to="/wishlist"
             className={actionClass}
-            aria-label={
-              `Wishlist, ${wishlistCount} saved jerseys`
-            }
+            aria-label={`Wishlist, ${wishlistCount} saved jerseys`}
             title="My Wishlist"
+            onClick={closeMobileMenu}
           >
 
             <span
@@ -321,15 +404,14 @@ export default function Header() {
 
           </NavLink>
 
-          {/* SHOPPING CART BUTTON */}
+          {/* SHOPPING CART */}
 
           <NavLink
             to="/cart"
             className={actionClass}
-            aria-label={
-              `Shopping cart, ${cartCount} items`
-            }
+            aria-label={`Shopping cart, ${cartCount} items`}
             title="Shopping Cart"
+            onClick={closeMobileMenu}
           >
 
             <HeaderIcon name="cart" />
@@ -338,11 +420,11 @@ export default function Header() {
 
           </NavLink>
 
-          {/* MY ORDERS BUTTON */}
+          {/* MY ORDERS */}
 
           <NavLink
             to="/my-orders"
-            className={actionClass}
+            className={desktopActionClass}
             aria-label="My Orders"
             title="My Orders"
           >
@@ -351,7 +433,7 @@ export default function Header() {
 
           </NavLink>
 
-          {/* LOGOUT BUTTON */}
+          {/* DESKTOP LOGOUT */}
 
           <button
             type="button"
@@ -365,10 +447,145 @@ export default function Header() {
 
           </button>
 
+          {/* ========================================
+              MOBILE HAMBURGER BUTTON
+          ======================================== */}
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="club7-mobile-toggle"
+            aria-label={
+              mobileMenuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
+            aria-expanded={mobileMenuOpen}
+            aria-controls="club7-mobile-navigation"
+            onClick={() =>
+              setMobileMenuOpen((previous) => !previous)
+            }
+          >
+
+            <HeaderIcon
+              name={mobileMenuOpen ? "close" : "menu"}
+            />
+
+          </button>
+
         </div>
 
       </header>
 
+      {/* ========================================
+          MOBILE NAVIGATION MENU
+      ======================================== */}
+
+      <nav
+        id="club7-mobile-navigation"
+        className="club7-mobile-nav"
+        aria-label="Mobile navigation"
+        hidden={!mobileMenuOpen}
+      >
+
+        <div className="club7-mobile-heading">
+
+          EXPLORE THE STORE
+
+        </div>
+
+        {NAVIGATION_LINKS.map((item) => (
+
+          <NavLink
+            key={item.path}
+            to={item.path}
+            end
+            className={mobileNavigationClass}
+            onClick={closeMobileMenu}
+          >
+
+            <span>{item.name}</span>
+
+            <span aria-hidden="true">›</span>
+
+          </NavLink>
+
+        ))}
+
+        {/* CUSTOMER ACCOUNT LINKS */}
+
+        <div className="club7-mobile-heading">
+
+          MY CLUB 7
+
+        </div>
+
+        <NavLink
+          to="/account"
+          className={mobileNavigationClass}
+          onClick={closeMobileMenu}
+        >
+
+          <span className="club7-mobile-link-content">
+
+            <HeaderIcon name="account" />
+
+            My Account
+
+          </span>
+
+          <span aria-hidden="true">›</span>
+
+        </NavLink>
+
+        <NavLink
+          to="/my-orders"
+          className={mobileNavigationClass}
+          onClick={closeMobileMenu}
+        >
+
+          <span className="club7-mobile-link-content">
+
+            <HeaderIcon name="orders" />
+
+            My Orders
+
+          </span>
+
+          <span aria-hidden="true">›</span>
+
+        </NavLink>
+
+        <NavLink
+          to="/contact-us"
+          className={mobileNavigationClass}
+          onClick={closeMobileMenu}
+        >
+
+          <span>Contact Us</span>
+
+          <span aria-hidden="true">›</span>
+
+        </NavLink>
+
+        {/* MOBILE LOGOUT */}
+
+        <button
+          type="button"
+          className="club7-mobile-logout"
+          onClick={handleLogout}
+        >
+
+          <HeaderIcon name="logout" />
+
+          LOGOUT
+
+        </button>
+
+      </nav>
+
     </div>
+
   );
+
 }

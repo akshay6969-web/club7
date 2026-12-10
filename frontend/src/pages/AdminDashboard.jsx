@@ -25,15 +25,23 @@ const API = (
   "http://localhost:5000/api"
 ).replace(/\/api\/?$/, "");
 
+// ========================================
+// SIMPLIFIED ADMIN SIDEBAR
+// ========================================
+
 const menu = [
-  { icon: "dashboard", label: "Overview" },
-  { icon: "inventory_2", label: "Inventory & Vault Stock" },
-  { icon: "local_shipping", label: "Orders & Fulfillment" },
-  { icon: "timer", label: "Drop Management" },
-  { icon: "verified", label: "Authenticity Certificates" },
-  { icon: "support_agent", label: "Customer Concierge" },
-  { icon: "monitoring", label: "Analytics" },
-  { icon: "settings", label: "Settings" },
+  {
+    icon: "dashboard",
+    label: "Overview",
+  },
+  {
+    icon: "inventory_2",
+    label: "Inventory & Vault Stock",
+  },
+  {
+    icon: "local_shipping",
+    label: "Orders & Fulfillment",
+  },
 ];
 
 const STATUS_LABELS = {
@@ -141,12 +149,10 @@ function useAdminList(path, field, token, revision) {
 
     setResource((previous) => ({
       owner: token,
-
       items:
         previous.owner === token
           ? previous.items
           : [],
-
       loading: true,
       error: "",
     }));
@@ -240,7 +246,7 @@ function useAdminList(path, field, token, revision) {
 }
 
 // ========================================
-// ADMIN DASHBOARD
+// MAIN ADMIN DASHBOARD
 // ========================================
 
 export default function AdminDashboard() {
@@ -258,6 +264,10 @@ export default function AdminDashboard() {
       ? getToken()
       : null;
 
+  // ========================================
+  // DASHBOARD STATES
+  // ========================================
+
   const [section, setSection] =
     useState("Overview");
 
@@ -273,7 +283,8 @@ export default function AdminDashboard() {
   const [orderRevision, setOrderRevision] =
     useState(0);
 
-  const [error, setError] = useState("");
+  const [error, setError] =
+    useState("");
 
   const [orderActionError, setOrderActionError] =
     useState("");
@@ -327,7 +338,7 @@ export default function AdminDashboard() {
   }, []);
 
   // ========================================
-  // DASHBOARD AUTHENTICATION
+  // ADMIN AUTHENTICATION
   // ========================================
 
   function hasAdminSession(currentToken = token) {
@@ -350,7 +361,7 @@ export default function AdminDashboard() {
   }
 
   // ========================================
-  // NAVIGATION
+  // SIMPLIFIED ADMIN NAVIGATION
   // ========================================
 
   function openSection(nextSection) {
@@ -362,8 +373,10 @@ export default function AdminDashboard() {
     setSection(nextSection);
 
     if (
-      nextSection === "Overview" ||
-      nextSection === "Orders & Fulfillment"
+      [
+        "Overview",
+        "Orders & Fulfillment",
+      ].includes(nextSection)
     ) {
       setOrderRevision(
         (previous) => previous + 1
@@ -371,14 +384,20 @@ export default function AdminDashboard() {
     }
 
     if (
-      nextSection === "Overview" ||
-      nextSection === "Inventory & Vault Stock"
+      [
+        "Overview",
+        "Inventory & Vault Stock",
+      ].includes(nextSection)
     ) {
       setProductRevision(
         (previous) => previous + 1
       );
     }
   }
+
+  // ========================================
+  // ADD JERSEY
+  // ========================================
 
   function openAddJersey() {
     setEditingProduct(null);
@@ -449,7 +468,7 @@ export default function AdminDashboard() {
   }
 
   // ========================================
-  // REFRESH ADMIN DATA
+  // REFRESH ADMIN ORDERS
   // ========================================
 
   function refreshOrders() {
@@ -501,6 +520,8 @@ export default function AdminDashboard() {
       return;
     }
 
+    // Confirm order cancellation
+
     if (
       nextStatus === "cancelled" &&
       order.orderStatus !== "cancelled"
@@ -523,8 +544,8 @@ export default function AdminDashboard() {
         orderStatus: nextStatus,
       };
 
-      // Only update tracking information
-      // for processing or shipped orders.
+      // Update tracking information only for
+      // processing or shipped orders.
 
       if (
         ["processing", "shipped"].includes(
@@ -560,8 +581,9 @@ export default function AdminDashboard() {
                 ...item,
                 ...data.order,
 
-                // Preserve populated customer details
+                // Preserve customer information
                 // until the next database refresh.
+
                 user: item.user,
               }
             : item
@@ -572,7 +594,6 @@ export default function AdminDashboard() {
         [
           data.message ||
             "Order updated successfully.",
-
           data.warning,
         ]
           .filter(Boolean)
@@ -583,7 +604,7 @@ export default function AdminDashboard() {
         (previous) => previous + 1
       );
 
-      // Cancelled orders can restore stock.
+      // Refresh inventory after cancellation.
 
       if (nextStatus === "cancelled") {
         setProductRevision(
@@ -598,8 +619,8 @@ export default function AdminDashboard() {
           "Unable to update order status."
         );
 
-        // Reconcile with the database in case
-        // the response was interrupted.
+        // Reconcile interrupted requests
+        // with the actual database state.
 
         setOrderRevision(
           (previous) => previous + 1
@@ -641,6 +662,115 @@ export default function AdminDashboard() {
     0
   );
 
+
+
+  // ========================================
+// RECORD RECEIVED COD PAYMENT
+// ========================================
+
+async function handleMarkPaid(order) {
+  if (updating.current) return;
+
+  const currentToken = getToken();
+
+  if (!hasAdminSession(currentToken)) {
+    setOrderActionError(
+      "Administrator access is required."
+    );
+    return;
+  }
+
+  if (
+    !order?._id ||
+    order.paymentMethod !== "cod" ||
+    order.orderStatus !== "delivered" ||
+    order.paymentStatus !== "pending"
+  ) {
+    setOrderActionError(
+      "This order is not eligible for payment confirmation."
+    );
+    return;
+  }
+
+  const confirmed = window.confirm(
+    `Confirm that you have received ${money(
+      order.totalAmount
+    )} for order ${order.orderNumber}?`
+  );
+
+  if (!confirmed) return;
+
+  updating.current = true;
+
+  setUpdatingOrder(order._id);
+  setOrderActionError("");
+  setOrderNotice("");
+
+  try {
+    const data = await apiRequest(
+      `/orders/admin/${encodeURIComponent(
+        order._id
+      )}/payment`,
+      {
+        method: "PATCH",
+      }
+    );
+
+    if (!hasAdminSession(currentToken)) {
+      return;
+    }
+
+    if (
+      !data.order?._id ||
+      data.order.paymentStatus !== "paid"
+    ) {
+      throw new Error(
+        "Unable to confirm payment. Refresh orders before trying again."
+      );
+    }
+
+    setOrders((previous) =>
+      previous.map((item) =>
+        item._id === data.order._id
+          ? {
+              ...item,
+              ...data.order,
+              user: item.user,
+            }
+          : item
+      )
+    );
+
+    setOrderNotice(
+      data.message ||
+      "Payment recorded successfully."
+    );
+
+    setOrderRevision(
+      (previous) => previous + 1
+    );
+
+  } catch (error) {
+    if (hasAdminSession(currentToken)) {
+      setOrderActionError(
+        error.message ||
+        "Unable to record payment."
+      );
+
+      setOrderRevision(
+        (previous) => previous + 1
+      );
+    }
+
+  } finally {
+    updating.current = false;
+
+    if (mounted.current) {
+      setUpdatingOrder("");
+    }
+  }
+}
+
   // ========================================
   // ORDER STATISTICS
   // ========================================
@@ -664,13 +794,15 @@ export default function AdminDashboard() {
       order.orderStatus !== "cancelled"
   );
 
-  const collectedRevenue = paidOrders.reduce(
-    (sum, order) =>
-      sum + Math.round(
-        Number(order.totalAmount || 0) * 100
-      ),
-    0
-  ) / 100;
+  const collectedRevenue =
+    paidOrders.reduce(
+      (sum, order) =>
+        sum +
+        Math.round(
+          Number(order.totalAmount || 0) * 100
+        ),
+      0
+    ) / 100;
 
   // ========================================
   // ADMIN DASHBOARD DESIGN
@@ -679,7 +811,9 @@ export default function AdminDashboard() {
   return (
     <div className="c7-admin">
 
-      {/* SIDEBAR */}
+      {/* ========================================
+          ADMIN SIDEBAR
+      ========================================= */}
 
       <aside className="c7-sidebar">
 
@@ -696,14 +830,19 @@ export default function AdminDashboard() {
 
         </div>
 
+        {/* ADD JERSEY BUTTON */}
+
         <button
           type="button"
           className="c7-new-drop"
           onClick={openAddJersey}
         >
           <Icon name="add_circle" />
-          New Drop
+
+          Add Jersey
         </button>
+
+        {/* THREE ADMIN NAVIGATION SECTIONS */}
 
         <nav className="c7-navigation">
 
@@ -738,6 +877,8 @@ export default function AdminDashboard() {
 
         </nav>
 
+        {/* SIDEBAR BOTTOM */}
+
         <div className="c7-sidebar-bottom">
 
           <div className="c7-system-status">
@@ -756,6 +897,8 @@ export default function AdminDashboard() {
 
           </div>
 
+          {/* ADMIN PROFILE */}
+
           <div className="c7-admin-profile">
 
             <Icon name="shield_person" />
@@ -772,12 +915,15 @@ export default function AdminDashboard() {
 
           </div>
 
+          {/* ADMIN LOGOUT */}
+
           <button
             type="button"
             className="c7-logout"
             onClick={handleLogout}
           >
             <Icon name="logout" />
+
             Logout
           </button>
 
@@ -785,9 +931,13 @@ export default function AdminDashboard() {
 
       </aside>
 
-      {/* MAIN DASHBOARD */}
+      {/* ========================================
+          MAIN DASHBOARD
+      ========================================= */}
 
       <main className="c7-main">
+
+        {/* TOP BAR */}
 
         <header className="c7-topbar">
 
@@ -828,6 +978,7 @@ export default function AdminDashboard() {
               onClick={() => navigate("/home")}
             >
               <Icon name="storefront" />
+
               View Store
             </button>
 
@@ -839,12 +990,15 @@ export default function AdminDashboard() {
               }
             >
               <Icon name="add" />
+
               MANAGE STOCK
             </button>
 
           </div>
 
         </header>
+
+        {/* DASHBOARD CONTENT */}
 
         <div className="c7-content">
 
@@ -855,6 +1009,8 @@ export default function AdminDashboard() {
             EXECUTIVE TERMINAL · MASTER DOSSIER
 
           </div>
+
+          {/* PAGE HEADING */}
 
           <div className="c7-page-heading">
 
@@ -883,6 +1039,8 @@ export default function AdminDashboard() {
 
           </div>
 
+          {/* ERROR MESSAGE */}
+
           {(error || productError) && (
             <div
               className="c7-error"
@@ -892,7 +1050,9 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* EDIT JERSEY */}
+          {/* ========================================
+              EDIT JERSEY
+          ========================================= */}
 
           {editingProduct ? (
 
@@ -925,7 +1085,9 @@ export default function AdminDashboard() {
 
           ) : showAddJersey ? (
 
-            /* ADD JERSEY */
+            /* ========================================
+               ADD JERSEY
+            ========================================= */
 
             <AddJersey
               onCancel={() =>
@@ -949,6 +1111,10 @@ export default function AdminDashboard() {
             />
 
           ) : section === "Overview" ? (
+
+            /* ========================================
+               OVERVIEW DASHBOARD
+            ========================================= */
 
             <>
 
@@ -983,7 +1149,7 @@ export default function AdminDashboard() {
                 />
 
                 <Stat
-                  label="CERTIFIED VAULT INVENTORY"
+                  label="TOTAL VAULT INVENTORY"
                   value={
                     loading
                       ? "..."
@@ -1010,7 +1176,9 @@ export default function AdminDashboard() {
 
               </div>
 
-              {/* RECENT ORDER ACTIVITY */}
+              {/* ========================================
+                  RECENT ORDER ACTIVITY
+              ========================================= */}
 
               <section className="c7-panel c7-ord-overview">
 
@@ -1089,7 +1257,9 @@ export default function AdminDashboard() {
                             {order.user?.name ||
                               order.shippingAddress?.name ||
                               "Customer"}
+
                             {" · "}
+
                             {formatDate(order.createdAt)}
                           </small>
 
@@ -1112,9 +1282,13 @@ export default function AdminDashboard() {
 
               </section>
 
-              {/* INVENTORY GRID */}
+              {/* ========================================
+                  INVENTORY GRID
+              ========================================= */}
 
               <div className="c7-dashboard-grid">
+
+                {/* REAL-TIME INVENTORY */}
 
                 <section className="c7-panel">
 
@@ -1183,6 +1357,7 @@ export default function AdminDashboard() {
                       {activeProducts
                         .slice(0, 6)
                         .map((product) => (
+
                           <div
                             className="c7-product"
                             key={product._id}
@@ -1218,6 +1393,7 @@ export default function AdminDashboard() {
                             </div>
 
                           </div>
+
                         ))}
 
                     </div>
@@ -1225,6 +1401,8 @@ export default function AdminDashboard() {
                   )}
 
                 </section>
+
+                {/* RIGHT COLUMN */}
 
                 <div className="c7-right-column">
 
@@ -1236,7 +1414,7 @@ export default function AdminDashboard() {
 
                       <Icon name="bolt" />
 
-                      LIVE VAULT DROP STREAM
+                      FEATURED COLLECTION
 
                     </div>
 
@@ -1266,28 +1444,32 @@ export default function AdminDashboard() {
 
                     ) : (
 
-                      featured.slice(0, 3).map((product) => (
-                        <div
-                          className="c7-featured"
-                          key={product._id}
-                        >
+                      featured
+                        .slice(0, 3)
+                        .map((product) => (
 
-                          <strong>
-                            {product.name}
-                          </strong>
+                          <div
+                            className="c7-featured"
+                            key={product._id}
+                          >
 
-                          <span>
-                            {money(product.price)}
-                          </span>
+                            <strong>
+                              {product.name}
+                            </strong>
 
-                        </div>
-                      ))
+                            <span>
+                              {money(product.price)}
+                            </span>
+
+                          </div>
+
+                        ))
 
                     )}
 
                   </section>
 
-                  {/* LOW STOCK */}
+                  {/* LOW STOCK ALERTS */}
 
                   <section className="c7-panel">
 
@@ -1328,6 +1510,7 @@ export default function AdminDashboard() {
                     ) : (
 
                       lowStock.map((product) => (
+
                         <div
                           className="c7-stock-alert"
                           key={product._id}
@@ -1342,6 +1525,7 @@ export default function AdminDashboard() {
                           </span>
 
                         </div>
+
                       ))
 
                     )}
@@ -1355,6 +1539,10 @@ export default function AdminDashboard() {
             </>
 
           ) : section === "Inventory & Vault Stock" ? (
+
+            /* ========================================
+               INVENTORY MANAGEMENT
+            ========================================= */
 
             <Inventory
               products={products}
@@ -1372,7 +1560,9 @@ export default function AdminDashboard() {
 
           ) : section === "Orders & Fulfillment" ? (
 
-            /* NEW ORDER MANAGEMENT SECTION */
+            /* ========================================
+               ORDERS AND FULFILLMENT
+            ========================================= */
 
             <AdminOrders
               key={token}
@@ -1387,32 +1577,16 @@ export default function AdminDashboard() {
               cancelledCount={cancelledOrders.length}
               onRefresh={refreshOrders}
               onUpdate={handleUpdateOrder}
+              onMarkPaid={handleMarkPaid}
             />
 
-          ) : (
-
-            /* REMAINING ADMIN SECTIONS */
-
-            <section className="c7-panel">
-
-              <h2>{section.toUpperCase()}</h2>
-
-              <p>
-                This section is awaiting its
-                final development integration.
-              </p>
-
-              <div className="c7-empty">
-
-                This section is not connected yet.
-
-              </div>
-
-            </section>
-
-          )}
+          ) : null}
 
         </div>
+
+        {/* ========================================
+            ADMIN FOOTER
+        ========================================= */}
 
         <footer className="c7-footer">
 
@@ -1439,10 +1613,15 @@ export default function AdminDashboard() {
 }
 
 // ========================================
-// STATISTICS CARD
+// STATISTICS CARD COMPONENT
 // ========================================
 
-function Stat({ label, value, sub, icon }) {
+function Stat({
+  label,
+  value,
+  sub,
+  icon,
+}) {
   return (
     <div className="c7-stat">
 
@@ -1463,14 +1642,16 @@ function Stat({ label, value, sub, icon }) {
 }
 
 // ========================================
-// STATUS BADGE
+// ORDER STATUS BADGE
 // ========================================
 
 function StatusBadge({ status }) {
   const validStatus = Object.hasOwn(
     STATUS_LABELS,
     status
-  ) ? status : "unknown";
+  )
+    ? status
+    : "unknown";
 
   return (
     <span
@@ -1478,15 +1659,17 @@ function StatusBadge({ status }) {
         `c7-ord-status c7-ord-status-${validStatus}`
       }
     >
+
       <span className="c7-ord-status-dot" />
 
       {STATUS_LABELS[validStatus] || "Unknown"}
+
     </span>
   );
 }
 
 // ========================================
-// ORDER MANAGEMENT SECTION
+// ADMIN ORDER MANAGEMENT SECTION
 // ========================================
 
 function AdminOrders({
@@ -1501,12 +1684,19 @@ function AdminOrders({
   cancelledCount,
   onRefresh,
   onUpdate,
+  onMarkPaid,
 }) {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] =
+    useState("");
 
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] =
+    useState("all");
 
   const query = search.trim().toLowerCase();
+
+  // ========================================
+  // SEARCH AND FILTER ORDERS
+  // ========================================
 
   const filteredOrders = orders.filter((order) => {
     const matchesStatus =
@@ -1534,12 +1724,18 @@ function AdminOrders({
   });
 
   const statValue = (value) =>
-    loading ? "..." : error ? "—" : value;
+    loading
+      ? "..."
+      : error
+        ? "—"
+        : value;
 
   return (
     <div className="c7-ord-page">
 
-      {/* ORDER STATISTICS */}
+      {/* ========================================
+          ORDER STATISTICS
+      ========================================= */}
 
       <div className="c7-stats">
 
@@ -1573,7 +1769,9 @@ function AdminOrders({
 
       </div>
 
-      {/* TOOLBAR */}
+      {/* ========================================
+          ORDER TOOLBAR
+      ========================================= */}
 
       <div className="c7-ord-toolbar">
 
@@ -1593,16 +1791,16 @@ function AdminOrders({
           disabled={loading || Boolean(updatingOrder)}
           onClick={onRefresh}
         >
-
           <Icon name="refresh" />
 
           REFRESH ORDERS
-
         </button>
 
       </div>
 
-      {/* SEARCH AND FILTERS */}
+      {/* ========================================
+          ORDER SEARCH AND FILTERS
+      ========================================= */}
 
       <div className="c7-ord-filters">
 
@@ -1629,23 +1827,29 @@ function AdminOrders({
             setFilter(event.target.value)
           }
         >
+
           <option value="all">
             All Statuses
           </option>
 
           {Object.entries(STATUS_LABELS).map(
             ([value, label]) => (
+
               <option
                 key={value}
                 value={value}
               >
                 {label}
               </option>
+
             )
           )}
+
         </select>
 
       </div>
+
+      {/* SUCCESS MESSAGE */}
 
       {notice && (
         <div
@@ -1658,6 +1862,8 @@ function AdminOrders({
         </div>
       )}
 
+      {/* ERROR MESSAGE */}
+
       {actionError && (
         <div
           className="c7-error"
@@ -1667,7 +1873,9 @@ function AdminOrders({
         </div>
       )}
 
-      {/* ORDER RESULTS */}
+      {/* ========================================
+          ORDER RESULTS
+      ========================================= */}
 
       {loading ? (
 
@@ -1724,6 +1932,7 @@ function AdminOrders({
           </p>
 
           {orders.length > 0 && (
+
             <button
               type="button"
               className="c7-ord-button"
@@ -1734,6 +1943,7 @@ function AdminOrders({
             >
               RESET FILTERS
             </button>
+
           )}
 
         </div>
@@ -1752,6 +1962,7 @@ function AdminOrders({
           <div className="c7-ord-list">
 
             {filteredOrders.map((order) => (
+
               <AdminOrderCard
                 key={[
                   order._id,
@@ -1768,7 +1979,9 @@ function AdminOrders({
                 }
 
                 onUpdate={onUpdate}
+                onMarkPaid={onMarkPaid}
               />
+
             ))}
 
           </div>
@@ -1790,6 +2003,7 @@ function AdminOrderCard({
   busy,
   saving,
   onUpdate,
+  onMarkPaid,
 }) {
   const [nextStatus, setNextStatus] =
     useState(order.orderStatus);
@@ -1805,6 +2019,10 @@ function AdminOrderCard({
   const items = Array.isArray(order.items)
     ? order.items
     : [];
+
+  // ========================================
+  // VALID ORDER STATUS TRANSITIONS
+  // ========================================
 
   const allowedStatuses = [
     order.orderStatus,
@@ -1844,7 +2062,9 @@ function AdminOrderCard({
   return (
     <article className="c7-ord-card">
 
-      {/* ORDER HEADER */}
+      {/* ========================================
+          ORDER HEADER
+      ========================================= */}
 
       <div className="c7-ord-card-header">
 
@@ -1866,9 +2086,13 @@ function AdminOrderCard({
 
       </div>
 
-      {/* ORDER SUMMARY */}
+      {/* ========================================
+          ORDER SUMMARY
+      ========================================= */}
 
       <div className="c7-ord-summary-grid">
+
+        {/* CUSTOMER */}
 
         <div>
 
@@ -1886,6 +2110,8 @@ function AdminOrderCard({
 
         </div>
 
+        {/* ORDER ITEMS */}
+
         <div>
 
           <small>ORDER ITEMS</small>
@@ -1902,6 +2128,8 @@ function AdminOrderCard({
           </p>
 
         </div>
+
+        {/* PAYMENT METHOD */}
 
         <div>
 
@@ -1927,6 +2155,8 @@ function AdminOrderCard({
 
         </div>
 
+        {/* ORDER TOTAL */}
+
         <div>
 
           <small>ORDER TOTAL</small>
@@ -1939,7 +2169,9 @@ function AdminOrderCard({
 
       </div>
 
-      {/* ORDER DETAILS TOGGLE */}
+      {/* ========================================
+          ORDER DETAILS TOGGLE
+      ========================================= */}
 
       <button
         type="button"
@@ -1949,6 +2181,7 @@ function AdminOrderCard({
           setExpanded((previous) => !previous)
         }
       >
+
         <Icon name="receipt_long" />
 
         {expanded
@@ -1965,7 +2198,9 @@ function AdminOrderCard({
 
       </button>
 
-      {/* EXPANDED DETAILS */}
+      {/* ========================================
+          EXPANDED ORDER DETAILS
+      ========================================= */}
 
       {expanded && (
 
@@ -1974,6 +2209,7 @@ function AdminOrderCard({
           <h4>ORDERED JERSEYS</h4>
 
           {items.map((item, index) => (
+
             <div
               className="c7-ord-product"
               key={`${item.productId}-${item.size}-${index}`}
@@ -2010,16 +2246,17 @@ function AdminOrderCard({
               </div>
 
               <strong>
-
                 {money(
                   Number(item.price) *
                   Number(item.quantity)
                 )}
-
               </strong>
 
             </div>
+
           ))}
+
+          {/* DELIVERY ADDRESS */}
 
           <div className="c7-ord-address">
 
@@ -2030,9 +2267,11 @@ function AdminOrderCard({
             <p>{shipping.address}</p>
 
             {shipping.landmark && (
+
               <p>
                 Landmark: {shipping.landmark}
               </p>
+
             )}
 
             <p>
@@ -2048,13 +2287,17 @@ function AdminOrderCard({
 
           </div>
 
+          {/* ORDER PRICE INFORMATION */}
+
           <div className="c7-ord-price-details">
 
             <div>
 
               <span>Subtotal</span>
 
-              <strong>{money(order.subtotal)}</strong>
+              <strong>
+                {money(order.subtotal)}
+              </strong>
 
             </div>
 
@@ -2084,9 +2327,12 @@ function AdminOrderCard({
 
       )}
 
-      {/* TRACKING NUMBER */}
+      {/* ========================================
+          TRACKING NUMBER
+      ========================================= */}
 
       {order.trackingNumber && (
+
         <div className="c7-ord-tracking-display">
 
           <Icon name="local_shipping" />
@@ -2095,14 +2341,19 @@ function AdminOrderCard({
 
             Tracking Number:{" "}
 
-            <strong>{order.trackingNumber}</strong>
+            <strong>
+              {order.trackingNumber}
+            </strong>
 
           </span>
 
         </div>
+
       )}
 
-      {/* ADMIN FULFILLMENT CONTROLS */}
+      {/* ========================================
+          ADMIN FULFILLMENT CONTROLS
+      ========================================= */}
 
       {isTerminal ? (
 
@@ -2144,6 +2395,8 @@ function AdminOrderCard({
           }}
         >
 
+          {/* ORDER STATUS */}
+
           <label>
 
             UPDATE ORDER STATUS
@@ -2157,17 +2410,21 @@ function AdminOrderCard({
             >
 
               {allowedStatuses.map((status) => (
+
                 <option
                   key={status}
                   value={status}
                 >
                   {STATUS_LABELS[status] || status}
                 </option>
+
               ))}
 
             </select>
 
           </label>
+
+          {/* SHIPMENT TRACKING NUMBER */}
 
           <label>
 
@@ -2186,6 +2443,8 @@ function AdminOrderCard({
 
           </label>
 
+          {/* SAVE ORDER UPDATE */}
+
           <button
             type="submit"
             className="c7-ord-save"
@@ -2203,6 +2462,55 @@ function AdminOrderCard({
         </form>
 
       )}
+
+
+      {/* ========================================
+    COD PAYMENT CONFIRMATION
+========================================= */}
+
+{order.paymentMethod === "cod" &&
+  order.orderStatus === "delivered" &&
+  order.paymentStatus === "pending" && (
+
+    <div className="c7-ord-terminal">
+
+      <button
+        type="button"
+        className="c7-ord-button"
+        disabled={busy}
+        onClick={() => onMarkPaid(order)}
+      >
+        <Icon name="payments" />
+
+        {saving
+          ? "RECORDING PAYMENT..."
+          : "CONFIRM PAYMENT RECEIVED"}
+
+      </button>
+
+    </div>
+
+)}
+
+{order.paymentStatus === "paid" &&
+  order.paidAt && (
+
+    <div className="c7-ord-terminal">
+
+      <Icon name="check_circle" />
+
+      <span className="c7-ord-payment-paid">
+
+        Payment received on{" "}
+        {formatDate(order.paidAt)}
+
+      </span>
+
+    </div>
+
+)}
+
+      {/* CUSTOMER EMAIL NOTIFICATION */}
 
       <small className="c7-ord-email-note">
 

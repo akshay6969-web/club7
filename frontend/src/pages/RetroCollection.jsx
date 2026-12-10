@@ -1,14 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import { useCart } from "../Context/CartContext.jsx";
 import { useWishlist } from "../Context/WishlistContext.jsx";
+
 import "../style/RetroCollection.css";
+
+// ========================================
+// CONFIGURATION
+// ========================================
 
 const API = "http://localhost:5000";
 
 const SIZES = ["S", "M", "L", "XL", "XXL"];
 
 const PRODUCTS_PER_PAGE = 12;
+
+// ========================================
+// PRICE FORMATTER
+// ========================================
 
 function money(value) {
   return `₹${Number(value).toLocaleString("en-IN")}`;
@@ -709,100 +719,22 @@ export default function RetroCollection() {
       <main className="rc-main">
 
         {/* =========================================
-            BREADCRUMB
+            COMPACT COLLECTION HEADER
+
+            Breadcrumbs, promotional badge,
+            large heading, description and
+            collection statistics removed.
         ========================================= */}
 
-        <div className="rc-breadcrumb">
+        <div className="rc-category-bar rc-compact-header">
 
-          <Link to="/home">
+          <h1 className="rc-accessible-heading">
 
-            HOME
-
-          </Link>
-
-          <span>/</span>
-
-          <Link to="/collections">
-
-            COLLECTIONS
-
-          </Link>
-
-          <span>/</span>
-
-          <strong>
-
-            RETRO COLLECTION
-
-          </strong>
-
-        </div>
-
-        {/* =========================================
-            HERO SECTION
-        ========================================= */}
-
-        <section className="rc-hero">
-
-          <div className="rc-hero-badge">
-
-            ✦ THE FOOTBALL HERITAGE VAULT
-
-          </div>
-
-          <h1>
-
-            THE RETRO <em>REPERTOIRE.</em>
+            Retro Collection
 
           </h1>
 
-          <div className="rc-hero-bottom">
-
-            <p>
-
-              Relive the golden eras of football.
-              Discover iconic club and international
-              jerseys inspired by unforgettable
-              moments, legendary players and the
-              timeless heritage of the beautiful game.
-
-            </p>
-
-            <div className="rc-hero-count">
-
-              <small>
-
-                CLUB 7 RETRO ARCHIVE
-
-              </small>
-
-              <strong>
-
-                {retroProducts.length} RETRO KITS
-
-              </strong>
-
-              <span>
-
-                {new Set(
-                  retroProducts.map(
-                    (product) => product.team
-                  )
-                ).size} CLUBS & NATIONS
-
-              </span>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* =========================================
-            COLLECTION CATEGORY TABS
-        ========================================= */}
-
-        <div className="rc-category-bar">
+          {/* ALL RETRO KITS */}
 
           <button
             type="button"
@@ -817,6 +749,8 @@ export default function RetroCollection() {
 
           </button>
 
+          {/* CLUB LEGENDS */}
+
           <button
             type="button"
             className={
@@ -829,6 +763,8 @@ export default function RetroCollection() {
             CLUB LEGENDS ({clubProducts.length})
 
           </button>
+
+          {/* INTERNATIONAL CLASSICS */}
 
           <button
             type="button"
@@ -1022,9 +958,7 @@ export default function RetroCollection() {
             id="rc-results"
           >
 
-            {/* =========================================
-                RESULTS TOOLBAR
-            ========================================= */}
+            {/* RESULTS TOOLBAR */}
 
             <div className="rc-results-toolbar">
 
@@ -1075,7 +1009,7 @@ export default function RetroCollection() {
 
               <div className="rc-toolbar-controls">
 
-                {/* SEARCH MOVED FROM OLD HEADER */}
+                {/* SEARCH */}
 
                 <div className="rc-page-search">
 
@@ -1284,9 +1218,7 @@ export default function RetroCollection() {
 
               <>
 
-                {/* =========================================
-                    PRODUCT GRID
-                ========================================= */}
+                {/* PRODUCT GRID */}
 
                 <div className="rc-product-grid">
 
