@@ -887,3 +887,103 @@ export async function updateOrderStatus(
     }
   }
 }
+
+
+// ========================================
+// ADMIN - CONFIRM CASH ON DELIVERY PAYMENT
+// ========================================
+
+export async function markCodPaymentPaid(
+  req,
+  res,
+  next
+) {
+  try {
+    const { id } = req.params;
+
+    // Validate order ID
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        message: "Invalid order ID.",
+      });
+    }
+
+    // Atomically record COD payment.
+    // Only delivered and unpaid COD orders are eligible.
+
+    const order = await Order.findOneAndUpdate(
+      {
+        _id: id,
+        paymentMethod: "cod",
+        paymentStatus: "pending",
+        orderStatus: "delivered",
+      },
+      {
+        $set: {
+          paymentStatus: "paid",
+          paidAt: new Date(),
+          paidBy: req.userId,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+    if (order) {
+      return res.status(200).json({
+        message:
+          "Cash on Delivery payment recorded successfully.",
+        order,
+      });
+    }
+
+    // Check why the order could not be updated
+
+    const existingOrder = await Order.findById(id);
+
+    if (!existingOrder) {
+      return res.status(404).json({
+        message: "Order not found.",
+      });
+    }
+
+    // Only COD orders are supported
+
+    if (existingOrder.paymentMethod !== "cod") {
+      return res.status(400).json({
+        message:
+          "This operation is only available for Cash on Delivery orders.",
+      });
+    }
+
+    // Prevent payment confirmation before delivery
+
+    if (existingOrder.orderStatus !== "delivered") {
+      return res.status(409).json({
+        message:
+          "Payment can only be recorded after the order is delivered.",
+      });
+    }
+
+    // Handle duplicate requests without recording twice
+
+    if (existingOrder.paymentStatus === "paid") {
+      return res.status(200).json({
+        message:
+          "Payment has already been recorded.",
+        order: existingOrder,
+      });
+    }
+
+    return res.status(409).json({
+      message:
+        "This order is not eligible for payment confirmation.",
+    });
+
+  } catch (error) {
+    next(error);
+  }
+}

@@ -168,6 +168,21 @@ const orderSchema = new mongoose.Schema(
       default: "pending",
     },
 
+    // Date when payment was received
+
+paidAt: {
+  type: Date,
+  default: null,
+},
+
+// Administrator who recorded the COD payment
+
+paidBy: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "User",
+  default: null,
+},
+
     orderStatus: {
       type: String,
       enum: [

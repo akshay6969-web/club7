@@ -6,7 +6,9 @@ import {
   getOrderById,
   getAdminOrders,
   updateOrderStatus,
+  markCodPaymentPaid,
 } from "../controller/orderController.js";
+
 
 import {
   protect,
@@ -65,6 +67,16 @@ router.get(
   "/:id",
   protect,
   getOrderById
+);
+
+
+// Administrator confirms received COD payment
+
+router.patch(
+  "/admin/:id/payment",
+  protect,
+  adminOnly,
+  markCodPaymentPaid
 );
 
 // ========================================
