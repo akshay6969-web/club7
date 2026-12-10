@@ -73,14 +73,42 @@ app.use(
 // CORS CONFIGURATION
 // ========================================
 
+
+const isProduction =
+  process.env.NODE_ENV === "production";
+
+const configuredOrigins = (
+  process.env.FRONTEND_ORIGINS || ""
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const developmentOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:5175",
+  "http://localhost:5176",
+];
+
+if (isProduction && configuredOrigins.length === 0) {
+  throw new Error(
+    "FRONTEND_ORIGINS must be configured in production."
+  );
+}
+
+const allowedOrigins = isProduction
+  ? configuredOrigins
+  : [
+      ...new Set([
+        ...developmentOrigins,
+        ...configuredOrigins,
+      ]),
+    ];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "http://localhost:5175",
-      "http://localhost:5176",
-    ],
+    origin: allowedOrigins,
   })
 );
 
